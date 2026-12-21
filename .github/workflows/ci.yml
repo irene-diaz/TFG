@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, refactor/supabase-postgres]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: miplan
+          POSTGRES_PASSWORD: miplan
+          POSTGRES_DB: miplan_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U miplan -d miplan_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests (dominio)
+        run: npm test
+
+      - name: API integration tests (Postgres real)
+        run: npm run test:api
+        env:
+          NODE_ENV: test
+          DATABASE_URL_TEST: postgresql://miplan:miplan@localhost:5433/miplan_test
