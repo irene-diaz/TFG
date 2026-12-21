@@ -92,14 +92,15 @@ async function handleAuthSubmit(event, kind) {
   const submitBtn = event.target.querySelector('[type="submit"]');
   if (submitBtn) submitBtn.disabled = true;
   try {
-    const data = kind === 'register' ? await authApi.register(payload) : await authApi.login(payload);
+    const data =
+      kind === 'register' ? await authApi.register(payload) : await authApi.login(payload);
     saveToken(data.token);
     closeModal(kind === 'register' ? 'modalRegister' : 'modalLogin');
     showToast(
       kind === 'register'
         ? 'Registrado y logueado correctamente'
         : `Bienvenido ${data.user.name || data.user.email}`,
-      'success'
+      'success',
     );
     setAuthUI(true);
     await loadProfileToUI();

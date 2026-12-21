@@ -2,7 +2,8 @@
 // (Logica y textos conservados de la version original; extraer los
 // ejercicios a datos puros queda como mejora futura.)
 
-const REST_DAY = 'Descanso / Movilidad: Estiramientos dinámicos (10 min), yoga ligero o caminata suave (20-30 min).';
+const REST_DAY =
+  'Descanso / Movilidad: Estiramientos dinámicos (10 min), yoga ligero o caminata suave (20-30 min).';
 
 export function generarPlanEntrenamiento(formData) {
   const { goal, activityFactor, age, weight, sex } = formData;
@@ -35,7 +36,9 @@ export function generarPlanEntrenamiento(formData) {
           foco = 'Pérdida de peso: Cardio + fuerza ligera';
           if (dia === 1) {
             ejercicios = [
-              ajustarIntensidad('Sentadillas: 3 series de 12 repeticiones (sin peso o con mancuernas ligeras)'),
+              ajustarIntensidad(
+                'Sentadillas: 3 series de 12 repeticiones (sin peso o con mancuernas ligeras)',
+              ),
               'Burpees: 3 series de 10 repeticiones',
               'Plancha: 3 series de 30 segundos',
               'Caminadora o bici: 20-30 min a ritmo moderado',
@@ -73,7 +76,9 @@ export function generarPlanEntrenamiento(formData) {
           foco = 'Ganancia muscular: Fuerza + hipertrofia';
           if (dia === 1) {
             ejercicios = [
-              ajustarIntensidad('Sentadillas: 4 series de 8-10 repeticiones (con barra o mancuernas)'),
+              ajustarIntensidad(
+                'Sentadillas: 4 series de 8-10 repeticiones (con barra o mancuernas)',
+              ),
               ajustarIntensidad('Press de banca: 4 series de 8 repeticiones'),
               'Remo con barra: 3 series de 10 repeticiones',
               'Fondos en paralelas: 3 series de 10 repeticiones',

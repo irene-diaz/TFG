@@ -29,7 +29,7 @@ function initNav() {
         const y = Math.max(-30, -window.scrollY * 0.12);
         bg.style.backgroundPosition = `center ${40 + y}%`;
       },
-      { passive: true }
+      { passive: true },
     );
   }
 
@@ -75,13 +75,19 @@ function initMacrosForm(foodData) {
       caloriesText.textContent = `Calorias diarias: ${res.calories} kcal · (TDEE aprox. ${res.tdee} kcal)`;
     }
     if (macrosList) macrosList.innerHTML = macrosHtml(res);
-    if (planGenerated) planGenerated.innerHTML = menuHtml(menuSemanal) + trainingHtml(planEntrenamiento);
+    if (planGenerated)
+      planGenerated.innerHTML = menuHtml(menuSemanal) + trainingHtml(planEntrenamiento);
     if (resultCard) {
       resultCard.classList.remove('d-none');
       resultCard.scrollIntoView({ behavior: 'smooth' });
     }
 
-    const lastPlan = { form: formData, macros: res, menu: menuSemanal, entrenamiento: planEntrenamiento };
+    const lastPlan = {
+      form: formData,
+      macros: res,
+      menu: menuSemanal,
+      entrenamiento: planEntrenamiento,
+    };
     try {
       localStorage.setItem(LAST_PLAN_KEY, JSON.stringify(lastPlan));
     } catch {

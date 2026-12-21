@@ -21,5 +21,14 @@ export function calcularMacros({ sex, age, weight, height, activityFactor, goal 
   const remainingCal = calories - proteinCal - fatCal;
   const carbsG = Math.max(0, Math.round(remainingCal / 4));
 
-  return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories, proteinG, proteinCal, fatG, fatCal, carbsG };
+  return {
+    bmr: Math.round(bmr),
+    tdee: Math.round(tdee),
+    calories,
+    proteinG,
+    proteinCal,
+    fatG,
+    fatCal,
+    carbsG,
+  };
 }

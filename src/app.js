@@ -25,7 +25,7 @@ function createApp({ query = poolQuery } = {}) {
         if (!origin || config.corsOrigins.includes(origin)) return callback(null, true);
         return callback(new Error(`Origen no permitido: ${origin}`));
       },
-    })
+    }),
   );
 
   app.use(express.json({ limit: '512kb' }));

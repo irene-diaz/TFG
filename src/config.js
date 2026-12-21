@@ -26,7 +26,7 @@ const jwtSecret =
 if (!process.env.JWT_SECRET && !isTest) {
   console.warn(
     '[config] JWT_SECRET no definido: usando secreto de desarrollo. ' +
-      'Define JWT_SECRET en .env antes de desplegar.'
+      'Define JWT_SECRET en .env antes de desplegar.',
   );
 }
 

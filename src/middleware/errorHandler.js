@@ -4,7 +4,7 @@ function notFound(req, res) {
 
 // Centraliza el formato { error } del API. Mapea errores conocidos de Postgres.
 function errorHandler(err, req, res, next) {
-  void next; // eslint-disable-line no-unused-vars
+  void next;
   if (err.code === '23505') {
     // unique_violation
     return res.status(409).json({ error: 'Email ya registrado' });

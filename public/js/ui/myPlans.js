@@ -152,7 +152,8 @@ export function initMyPlans() {
       const json = await resultsApi.list(page, 20);
       const rows = Array.isArray(json.results) ? json.results : [];
       if (rows.length === 0) {
-        listEl.innerHTML = '<div class="text-center py-4 small text-muted">No tienes planes guardados.</div>';
+        listEl.innerHTML =
+          '<div class="text-center py-4 small text-muted">No tienes planes guardados.</div>';
         return;
       }
       listEl.innerHTML = '';

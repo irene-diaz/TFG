@@ -21,7 +21,7 @@ async function main() {
        VALUES ($1, $2, $3)
        ON CONFLICT (email) DO NOTHING
        RETURNING id, email`,
-      [DEMO_EMAIL, hash, 'Usuario demo']
+      [DEMO_EMAIL, hash, 'Usuario demo'],
     );
     if (rows[0]) {
       console.log(`Cuenta demo creada: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`);

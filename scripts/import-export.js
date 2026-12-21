@@ -26,7 +26,7 @@ async function main() {
          VALUES ($1, $2, $3, $4)
          ON CONFLICT (email) DO NOTHING
          RETURNING id`,
-        [u.email, u.password_hash, u.name || null, u.created_at || new Date()]
+        [u.email, u.password_hash, u.name || null, u.created_at || new Date()],
       );
       if (rows[0]) idMap.set(u.id, rows[0].id);
       else {
@@ -40,7 +40,7 @@ async function main() {
       await pool.query(
         `INSERT INTO profiles (user_id, data, updated_at) VALUES ($1, $2, $3)
          ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data`,
-        [userId, JSON.stringify(p.data || {}), p.updated_at || new Date()]
+        [userId, JSON.stringify(p.data || {}), p.updated_at || new Date()],
       );
     }
     for (const r of data.results) {
@@ -48,11 +48,11 @@ async function main() {
       if (!userId) continue;
       await pool.query(
         'INSERT INTO results (user_id, result_data, summary, created_at) VALUES ($1, $2, $3, $4)',
-        [userId, JSON.stringify(r.result_data), r.summary || null, r.created_at || new Date()]
+        [userId, JSON.stringify(r.result_data), r.summary || null, r.created_at || new Date()],
       );
     }
     console.log(
-      `Importado: ${data.users.length} usuarios, ${data.profiles.length} perfiles, ${data.results.length} resultados.`
+      `Importado: ${data.users.length} usuarios, ${data.profiles.length} perfiles, ${data.results.length} resultados.`,
     );
   } finally {
     await pool.end();
