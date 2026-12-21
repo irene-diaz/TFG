@@ -4,7 +4,7 @@ import { generarPlanEntrenamiento } from './domain/training.js';
 import { getToken, resultsApi } from './api/client.js';
 import { initAuth, saveProfile } from './ui/auth.js';
 import { initMyPlans } from './ui/myPlans.js';
-import { macrosHtml, menuHtml, trainingHtml } from './ui/render.js';
+import { macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
 const LAST_PLAN_KEY = 'miplan_lastPlan';
@@ -21,8 +21,9 @@ function initNav() {
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bg = $id('heroBg');
-  if (bg) {
+  if (bg && !reduceMotion) {
     window.addEventListener(
       'scroll',
       () => {
@@ -51,13 +52,15 @@ function initMacrosForm(foodData) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const radio = (name, fallback) =>
+      document.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
     const formData = {
-      sex: $id('sex')?.value || 'male',
-      goal: $id('goal')?.value || 'maintain',
+      sex: radio('sex', 'male'),
+      goal: radio('goal', 'maintain'),
       age: Number($id('age')?.value || 0),
       weight: Number($id('weight')?.value || 0),
       height: Number($id('height')?.value || 0),
-      activityFactor: Number($id('activity')?.value || 1.55),
+      activityFactor: Number(radio('activity', '1.55')),
     };
     if (!formData.age || !formData.weight || !formData.height) {
       return showToast('Introduce edad, peso y altura validos.');
@@ -72,11 +75,10 @@ function initMacrosForm(foodData) {
     const planGenerated = $id('planGenerated');
     const resultCard = $id('resultCard');
     if (caloriesText) {
-      caloriesText.textContent = `Calorias diarias: ${res.calories} kcal · (TDEE aprox. ${res.tdee} kcal)`;
+      caloriesText.innerHTML = `Calorías diarias: <strong>${res.calories} kcal</strong> · TDEE aprox. ${res.tdee} kcal`;
     }
     if (macrosList) macrosList.innerHTML = macrosHtml(res);
-    if (planGenerated)
-      planGenerated.innerHTML = menuHtml(menuSemanal) + trainingHtml(planEntrenamiento);
+    if (planGenerated) planGenerated.innerHTML = planHtml(menuSemanal, planEntrenamiento);
     if (resultCard) {
       resultCard.classList.remove('d-none');
       resultCard.scrollIntoView({ behavior: 'smooth' });
@@ -171,15 +173,37 @@ function initContact() {
   });
 }
 
+// Pestanas Menu / Entrenamiento dentro de #planGenerated (delegacion).
+function initPlanTabs() {
+  const container = $id('planGenerated');
+  if (!container) return;
+  container.addEventListener('click', (e) => {
+    const tab = e.target.closest('.plan-tab');
+    if (!tab) return;
+    const name = tab.dataset.tab;
+    container.querySelectorAll('.plan-tab').forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    container.querySelectorAll('.tab-pane').forEach((pane) => {
+      pane.classList.toggle('d-none', pane.dataset.pane !== name);
+    });
+  });
+}
+
 async function init() {
   const foodData = await loadFoodData();
-  if (typeof AOS !== 'undefined') AOS.init({ duration: 700, once: true, offset: 90 });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof AOS !== 'undefined')
+    AOS.init({ duration: 700, once: true, offset: 90, disable: reduceMotion });
 
   const yearEl = $id('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   initNav();
   initMacrosForm(foodData);
+  initPlanTabs();
   initContact();
   initSavePlan();
   initAuth();

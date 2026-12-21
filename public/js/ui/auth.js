@@ -9,7 +9,9 @@ function setAuthUI(loggedIn) {
     .querySelectorAll('[data-bs-target="#modalLogin"], [data-bs-target="#modalRegister"]')
     .forEach((el) => {
       const item = el.closest('.nav-item') || el;
-      item.style.display = loggedIn ? 'none' : '';
+      // !important inline: gana a la utilidad d-lg-flex de Bootstrap.
+      if (loggedIn) item.style.setProperty('display', 'none', 'important');
+      else item.style.removeProperty('display');
     });
 
   let logoutItem = $id('navLogoutItem');
@@ -65,7 +67,7 @@ async function loadProfileToUI() {
       const macrosList = $id('macrosList');
       const resultCard = $id('resultCard');
       if (caloriesText) {
-        caloriesText.textContent = `Calorias diarias: ${macros.calories} kcal · (TDEE aprox. ${macros.tdee} kcal)`;
+        caloriesText.innerHTML = `Calorías diarias: <strong>${Number(macros.calories)} kcal</strong> · TDEE aprox. ${Number(macros.tdee || 0)} kcal`;
       }
       if (macrosList) macrosList.innerHTML = macrosHtml(macros);
       if (resultCard) resultCard.classList.remove('d-none');

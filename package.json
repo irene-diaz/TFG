@@ -16,7 +16,7 @@
     "db:migrate": "node scripts/migrate.js",
     "db:seed-demo": "node scripts/seed-demo.js",
     "db:test:up": "docker compose up -d db-test",
-    "test": "node --test test/domain.test.js",
+    "test": "node --test test/domain.test.js test/render.test.js",
     "test:api": "node --test test/api.test.js",
     "lint": "eslint src scripts test public/js",
     "format": "prettier --write \"src/**/*.js\" \"scripts/**/*.js\" \"test/**/*.js\" \"public/js/**/*.js\" \"eslint.config.js\""

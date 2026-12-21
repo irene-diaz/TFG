@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
@@ -91,7 +91,7 @@
       <div class="modal-content p-3">
         <div class="modal-header">
           <h5 class="modal-title" id="modalRegisterLabel">Regístrate</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
           <form id="formRegister" novalidate>
@@ -114,7 +114,7 @@
       <div class="modal-content p-3">
         <div class="modal-header">
           <h5 class="modal-title" id="modalLoginLabel">Iniciar sesión</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
           <form id="formLogin" novalidate>
@@ -135,7 +135,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 id="modalMyPlansLabel" class="modal-title">Mis planes guardados</h5>
-          <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
           <div id="myPlansList">
@@ -159,35 +159,41 @@
       <div class="container hero">
         <div class="row align-items-center gy-4">
           <div class="col-12 col-lg-6 order-2 order-lg-1" data-aos="fade-up">
-            <h1 id="heroTitle" class="hero-title">Entrena más inteligente. Transfórmate.</h1>
-            <p class="hero-sub">Planes de entrenamiento y dietas personalizados según tus objetivos y tus macros —
-              práctico, realista y basado en datos.</p>
+            <span class="eyebrow">Entrena · Come · Transforma</span>
+            <h1 id="heroTitle" class="hero-title">Tu plan,<br>tus macros,<br><span class="accent">tu ritmo.</span></h1>
+            <p class="hero-sub">Calcula tus macros, genera tu menú semanal y tu plan de entrenamiento
+              en segundos — personalizado según tu cuerpo y tu objetivo.</p>
 
             <div class="hero-ctas d-flex gap-3 flex-wrap">
               <a href="#macros" class="btn btn-cta">Calcular mis macros</a>
               <a href="#about" class="btn btn-ghost">Conócenos</a>
             </div>
 
-            <div class="row mt-4 hero-cards gx-3">
-              <div class="col-12 col-sm-6">
-                <div class="card p-3">
-                  <h6 class="mb-1">Planes personalizados</h6>
-                  <p class="small mb-0">Entrenamientos adaptados a tu nivel y objetivos.</p>
-                </div>
-              </div>
-              <div class="col-12 col-sm-6 mt-3 mt-sm-0">
-                <div class="card p-3">
-                  <h6 class="mb-1">Soporte real</h6>
-                  <p class="small mb-0">Ajustes según progreso y feedback.</p>
-                </div>
-              </div>
+            <div class="hero-stats">
+              <div class="stat"><strong>72</strong><span>Platos en la base</span></div>
+              <div class="stat"><strong>7 días</strong><span>Menú y entrenamiento</span></div>
+              <div class="stat"><strong>6</strong><span>Comidas al día</span></div>
             </div>
           </div>
 
           <div class="col-12 col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="120">
-            <div class="card p-0 mockup-card" style="overflow:hidden; border-radius:14px;">
-              <img src="src/img/portada.jpg" alt="Gimnasio y entrenamiento" class="w-100 h-100" loading="lazy"
-                style="object-fit:cover; display:block; min-height:220px;">
+            <div class="product-card" aria-hidden="true">
+              <p class="pc-title">Tu objetivo diario</p>
+              <p class="pc-kcal">2.798 <small>kcal / día</small></p>
+              <div class="macro-bars">
+                <div class="macro-bar-row">
+                  <div class="macro-head"><span class="macro-name">Proteínas</span><span class="macro-value">160 g</span></div>
+                  <div class="macro-track"><div class="macro-fill fill-protein" style="width:23%"></div></div>
+                </div>
+                <div class="macro-bar-row">
+                  <div class="macro-head"><span class="macro-name">Grasas</span><span class="macro-value">78 g</span></div>
+                  <div class="macro-track"><div class="macro-fill fill-fat" style="width:25%"></div></div>
+                </div>
+                <div class="macro-bar-row">
+                  <div class="macro-head"><span class="macro-name">Carbohidratos</span><span class="macro-value">365 g</span></div>
+                  <div class="macro-track"><div class="macro-fill fill-carbs" style="width:52%"></div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -195,10 +201,11 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section section--white" aria-labelledby="aboutTitle">
+    <section id="about" class="section section--alt" aria-labelledby="aboutTitle">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6" data-aos="fade-right">
+            <span class="eyebrow">Nosotros</span>
             <h2 id="aboutTitle" class="section-title">Sobre nosotros</h2>
             <p class="small-muted">Creamos planes de entrenamiento y nutrición basados en datos y adaptados a tus
               macros. Nuestro enfoque es práctico: resultados medibles con un plan sostenible.</p>
@@ -212,7 +219,7 @@
                   <p class="small-muted mb-0">Fitness accesible y efectivo.</p>
                 </div>
                 <div class="col-6 d-flex align-items-center justify-content-center">
-                  <img src="src/img/vision.jpg" alt="Imagen sobre visión" style="width:100%; border-radius:8px;"
+                  <img src="src/img/vision.jpg" alt="Imagen sobre visión" class="vision-img"
                     loading="lazy">
                 </div>
               </div>
@@ -225,40 +232,38 @@
     <!-- SERVICES -->
     <section id="services" class="section" aria-labelledby="servicesTitle">
       <div class="container">
+        <span class="eyebrow" data-aos="fade-up">Lo que hacemos</span>
         <h2 id="servicesTitle" class="section-title" data-aos="fade-up">Servicios</h2>
+        <p class="section-lead" data-aos="fade-up">Todo lo que necesitas para entrenar y comer mejor, en un solo sitio.</p>
         <div class="row g-4">
           <!-- Servicios: repite el patrón; imágenes con lazy -->
           <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="40">
-            <article class="service-card text-center h-100" aria-labelledby="s1">
-              <img src="src/img/entrenamiento.jpg" alt="Entrenamiento personal" loading="lazy"
-                style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:.8rem;">
+            <article class="service-card surface-card" aria-labelledby="s1">
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div>
               <h3 id="s1" class="h6 mb-1">Entrenamiento personal</h3>
               <p class="small text-muted">Programas para fuerza y masa.</p>
             </article>
           </div>
 
           <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="80">
-            <article class="service-card text-center h-100" aria-labelledby="s2">
-              <img src="src/img/cardio.jpg" alt="HIIT y cardio" loading="lazy"
-                style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:.8rem;">
+            <article class="service-card surface-card" aria-labelledby="s2">
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
               <h3 id="s2" class="h6 mb-1">HIIT & Cardio</h3>
               <p class="small text-muted">Sesiones de alta intensidad.</p>
             </article>
           </div>
 
           <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="120">
-            <article class="service-card text-center h-100" aria-labelledby="s3">
-              <img src="src/img/nutricion3.jpg" alt="Nutrición adaptable" loading="lazy"
-                style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:.8rem;">
+            <article class="service-card surface-card" aria-labelledby="s3">
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
               <h3 id="s3" class="h6 mb-1">Nutrición adaptable</h3>
               <p class="small text-muted">Dietas realistas basadas en macros.</p>
             </article>
           </div>
 
           <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="160">
-            <article class="service-card text-center h-100" aria-labelledby="s4">
-              <img src="src/img/seguimiento.jpg" alt="Seguimiento" loading="lazy"
-                style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:.8rem;">
+            <article class="service-card surface-card" aria-labelledby="s4">
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
               <h3 id="s4" class="h6 mb-1">Seguimiento</h3>
               <p class="small text-muted">Revisiones y ajustes mensuales.</p>
             </article>
@@ -268,8 +273,9 @@
     </section>
 
     <!-- TESTIMONIOS -->
-    <section id="testimonials" class="section section--white" aria-labelledby="testimonialsTitle">
+    <section id="testimonials" class="section section--alt" aria-labelledby="testimonialsTitle">
       <div class="container">
+        <span class="eyebrow" data-aos="fade-up">Lo que dicen</span>
         <h2 id="testimonialsTitle" class="section-title" data-aos="fade-up">Testimonios</h2>
 
         <div id="carouselTestimonials" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up"
@@ -277,9 +283,9 @@
           <div class="carousel-inner">
             <div class="carousel-item active">
               <div class="testimonial d-flex gap-3 align-items-center">
-                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=60&w=400&auto=format&fit=crop"
-                  class="avatar" alt="Avatar Laura G." loading="lazy">
+                <span class="avatar-initials" aria-hidden="true">LG</span>
                 <div>
+                  <div class="stars" aria-hidden="true">★★★★★</div>
                   <strong>Laura G.</strong>
                   <p class="small text-muted mb-0">"Perdí 6 kg en 3 meses. Plan realista y fácil de seguir."</p>
                 </div>
@@ -288,9 +294,9 @@
 
             <div class="carousel-item">
               <div class="testimonial d-flex gap-3 align-items-center">
-                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=60&w=400&auto=format&fit=crop"
-                  class="avatar" alt="Avatar Carlos M." loading="lazy">
+                <span class="avatar-initials" aria-hidden="true">CM</span>
                 <div>
+                  <div class="stars" aria-hidden="true">★★★★★</div>
                   <strong>Carlos M.</strong>
                   <p class="small text-muted mb-0">"Entrenamientos que se ajustaban a mi horario y macros."</p>
                 </div>
@@ -299,9 +305,9 @@
 
             <div class="carousel-item">
               <div class="testimonial d-flex gap-3 align-items-center">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=60&w=400&auto=format&fit=crop"
-                  class="avatar" alt="Avatar Marina R." loading="lazy">
+                <span class="avatar-initials" aria-hidden="true">MR</span>
                 <div>
+                  <div class="stars" aria-hidden="true">★★★★★</div>
                   <strong>Marina R.</strong>
                   <p class="small text-muted mb-0">"La dieta es variada y me ayudó a mejorar mi energía."</p>
                 </div>
@@ -324,56 +330,55 @@
     <!-- MACROS -->
     <section id="macros" class="section" aria-labelledby="macrosTitle">
       <div class="container">
+        <span class="eyebrow" data-aos="fade-up">Calculadora</span>
         <h2 id="macrosTitle" class="section-title" data-aos="fade-up">Mide tus macros</h2>
+        <p class="section-lead" data-aos="fade-up">Rellena tus datos y obtén calorías, macros, menú semanal y plan de entrenamiento al instante.</p>
         <div class="row g-4 align-items-start">
           <div class="col-lg-6" data-aos="fade-right">
             <div class="glass">
               <form id="macrosForm" novalidate>
-                <div class="row g-2">
-                  <div class="col-6">
-                    <label class="form-label small text-muted" for="sex">Sexo</label>
-                    <select id="sex" class="form-control" required>
-                      <option value="male">Hombre</option>
-                      <option value="female">Mujer</option>
-                    </select>
+                <fieldset class="border-0 p-0 m-0 mb-3">
+                  <legend class="form-label">Sexo</legend>
+                  <div class="segmented" role="radiogroup" aria-label="Sexo">
+                    <label class="segmented-opt"><input type="radio" name="sex" value="male" class="visually-hidden" checked><span>Hombre</span></label>
+                    <label class="segmented-opt"><input type="radio" name="sex" value="female" class="visually-hidden"><span>Mujer</span></label>
                   </div>
-                  <div class="col-6">
-                    <label class="form-label small text-muted" for="goal">Objetivo</label>
-                    <select id="goal" class="form-control">
-                      <option value="maintain">Mantener</option>
-                      <option value="loss">Perder</option>
-                      <option value="gain">Ganar</option>
-                    </select>
-                  </div>
-                </div>
+                </fieldset>
 
-                <div class="row g-2 mt-3">
+                <fieldset class="border-0 p-0 m-0 mb-3">
+                  <legend class="form-label">Objetivo</legend>
+                  <div class="segmented" role="radiogroup" aria-label="Objetivo">
+                    <label class="segmented-opt"><input type="radio" name="goal" value="maintain" class="visually-hidden" checked><span>Mantener</span></label>
+                    <label class="segmented-opt"><input type="radio" name="goal" value="loss" class="visually-hidden"><span>Perder</span></label>
+                    <label class="segmented-opt"><input type="radio" name="goal" value="gain" class="visually-hidden"><span>Ganar</span></label>
+                  </div>
+                </fieldset>
+
+                <div class="row g-2 mb-3">
                   <div class="col-4">
-                    <label class="form-label small text-muted" for="age">Edad</label>
+                    <label class="form-label" for="age">Edad</label>
                     <input id="age" class="form-control" type="number" placeholder="Años" min="10" max="120" required>
                   </div>
                   <div class="col-4">
-                    <label class="form-label small text-muted" for="weight">Peso (kg)</label>
+                    <label class="form-label" for="weight">Peso (kg)</label>
                     <input id="weight" class="form-control" type="number" placeholder="kg" step="0.1" required>
                   </div>
                   <div class="col-4">
-                    <label class="form-label small text-muted" for="height">Altura (cm)</label>
+                    <label class="form-label" for="height">Altura (cm)</label>
                     <input id="height" class="form-control" type="number" placeholder="cm" min="50" max="250" required>
                   </div>
                 </div>
 
-                <div class="row g-2 mt-3">
-                  <div class="col-12">
-                    <label class="form-label small text-muted" for="activity">Nivel de actividad</label>
-                    <select id="activity" class="form-control">
-                      <option value="1.2">Sedentario</option>
-                      <option value="1.375">Ligero</option>
-                      <option value="1.55" selected>Moderado</option>
-                      <option value="1.725">Activo</option>
-                      <option value="1.9">Muy activo</option>
-                    </select>
+                <fieldset class="border-0 p-0 m-0">
+                  <legend class="form-label">Nivel de actividad</legend>
+                  <div class="segmented wrap" role="radiogroup" aria-label="Nivel de actividad">
+                    <label class="segmented-opt"><input type="radio" name="activity" value="1.2" class="visually-hidden"><span>Sedentario</span></label>
+                    <label class="segmented-opt"><input type="radio" name="activity" value="1.375" class="visually-hidden"><span>Ligero</span></label>
+                    <label class="segmented-opt"><input type="radio" name="activity" value="1.55" class="visually-hidden" checked><span>Moderado</span></label>
+                    <label class="segmented-opt"><input type="radio" name="activity" value="1.725" class="visually-hidden"><span>Activo</span></label>
+                    <label class="segmented-opt"><input type="radio" name="activity" value="1.9" class="visually-hidden"><span>Muy activo</span></label>
                   </div>
-                </div>
+                </fieldset>
 
                 <div class="mt-4 d-flex gap-2">
                   <button class="btn btn-cta" type="submit">Calcular</button>
@@ -388,7 +393,7 @@
           <div class="col-lg-6" data-aos="fade-left">
             <div id="resultCard" class="result-card d-none" aria-live="polite">
               <h6>Resultados</h6>
-              <p id="caloriesText" class="mb-2 small text-muted"></p>
+              <p id="caloriesText" class="mb-2"></p>
               <div id="macrosList" class="mb-3"></div>
 
               <!-- Menu semanal y plan de entrenamiento generados por JS -->
@@ -396,7 +401,7 @@
 
               <!-- Botones de guardado / mis planes -->
               <div class="mt-3">
-                <button type="button" class="btn btn-outline-dark btn-sm save-plan-btn"
+                <button type="button" class="btn btn-cta btn-sm save-plan-btn"
                   aria-label="Guardar plan">Guardar plan</button>
                 <button type="button" class="btn btn-link btn-sm" data-bs-toggle="modal"
                   data-bs-target="#modalMyPlans">Ver mis planes</button>
@@ -408,22 +413,23 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section--white" aria-labelledby="contactTitle">
-      <div class="container" style="max-width:980px">
+    <section id="contact" class="section section--alt" aria-labelledby="contactTitle">
+      <div class="container contact-wrap">
+        <span class="eyebrow" data-aos="fade-up">Escríbenos</span>
         <h2 id="contactTitle" class="section-title" data-aos="fade-up">Contacto</h2>
         <div class="row g-4">
           <div class="col-lg-7" data-aos="fade-right">
             <div class="glass">
               <form id="contactForm" method="POST" action="#" novalidate>
                 <div class="row g-2">
-                  <div class="col-md-6"><input type="text" name="name" class="form-control" placeholder="Tu nombre"
+                  <div class="col-md-6"><input type="text" name="name" class="form-control" placeholder="Tu nombre" aria-label="Tu nombre"
                       required></div>
-                  <div class="col-md-6"><input type="email" name="email" class="form-control" placeholder="Tu email"
+                  <div class="col-md-6"><input type="email" name="email" class="form-control" placeholder="Tu email" aria-label="Tu email"
                       required></div>
                 </div>
-                <div class="mt-2"><input type="text" name="subject" class="form-control"
+                <div class="mt-2"><input type="text" name="subject" class="form-control" aria-label="Asunto (opcional)"
                     placeholder="Asunto (opcional)"></div>
-                <div class="mt-2"><textarea name="message" class="form-control" rows="5" placeholder="Tu mensaje"
+                <div class="mt-2"><textarea name="message" class="form-control" rows="5" placeholder="Tu mensaje" aria-label="Tu mensaje"
                     required></textarea></div>
                 <div class="mt-3 d-grid"><button class="btn btn-cta" type="submit">Enviar mensaje</button></div>
               </form>
@@ -460,7 +466,7 @@
   </footer>
 
   <!-- Contenedor de avisos (toasts) usados por el frontend -->
-  <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index:2000"></div>
+  <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
 </body>
 
 </html>
