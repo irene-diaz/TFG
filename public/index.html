@@ -12,8 +12,8 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="src/img/favicon.png">
 
-  <!-- Incluye tu app.js con defer (asegura que tus handlers se registren) -->
-  <script src="/js/app.js" defer></script>
+  <!-- Punto de entrada del frontend (ES modules; los modulos son defer por defecto) -->
+  <script type="module" src="/js/main.js"></script>
 
   <!-- Bootstrap (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -391,18 +391,10 @@
               <p id="caloriesText" class="mb-2 small text-muted"></p>
               <div id="macrosList" class="mb-3"></div>
 
-              <!--<h6>Plan de entrenamiento (ejemplo)</h6>
-              <ul class="small mb-0">
-                <li>Día 1: Full body (fuerza)</li>
-                <li>Día 2: Cardio moderado</li>
-                <li>Día 3: Tren superior (hipertrofia)</li>
-                <li>Día 4: Descanso / movilidad</li>
-                <li>Día 5: Tren inferior (fuerza)</li>
-                <li>Día 6: HIIT corto</li>
-                <li>Día 7: Recuperación</li>
-              </ul>-->
+              <!-- Menu semanal y plan de entrenamiento generados por JS -->
+              <div id="planGenerated"></div>
 
-              <!-- Botón guardar: el JS también intentará crear uno si falta -->
+              <!-- Botones de guardado / mis planes -->
               <div class="mt-3">
                 <button type="button" class="btn btn-outline-dark btn-sm save-plan-btn"
                   aria-label="Guardar plan">Guardar plan</button>
@@ -435,7 +427,7 @@
                     required></textarea></div>
                 <div class="mt-3 d-grid"><button class="btn btn-cta" type="submit">Enviar mensaje</button></div>
               </form>
-              <small class="d-block mt-2 small-muted">Al no tener PHP, el envío ha sido simulado por JavaScript.</small>
+              <small class="d-block mt-2 small-muted">Formulario de demostración: el envío es simulado en el navegador.</small>
             </div>
           </div>
 
@@ -467,43 +459,8 @@
     </div>
   </footer>
 
-  <!-- Pequeño script inline para comportamiento de UI (defer implícito al final) -->
-  <script>
-    // Inicializaciones AOS
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.AOS) AOS.init({ once: true, duration: 700 });
-
-      // Año en footer
-      const y = new Date().getFullYear();
-      document.getElementById('year').textContent = y;
-
-      // Navbar: cambiar a 'solid' al hacer scroll
-      const nav = document.getElementById('siteNav');
-      const threshold = 80;
-      const onScroll = () => {
-        if (window.scrollY > threshold) {
-          nav.classList.add('solid');
-          nav.classList.remove('default');
-        } else {
-          nav.classList.add('default');
-          nav.classList.remove('solid');
-        }
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      // Cerrar collapse al hacer click en link (mejora UX móvil)
-      const navCollapse = document.getElementById('navMain');
-      navCollapse.querySelectorAll('a.nav-link').forEach(a => {
-        a.addEventListener('click', () => {
-          const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
-          if (bsCollapse && window.getComputedStyle(document.querySelector('.navbar-toggler')).display !== 'none') {
-            bsCollapse.hide();
-          }
-        });
-      });
-    });
-  </script>
+  <!-- Contenedor de avisos (toasts) usados por el frontend -->
+  <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3" style="z-index:2000"></div>
 </body>
 
 </html>

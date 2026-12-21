@@ -1,0 +1,62 @@
+// Cliente HTTP del API. Ruta relativa: funciona en cualquier dominio
+// porque el front se sirve desde el mismo origen que el backend.
+export const API_BASE = '/api';
+const TOKEN_KEY = 'miplan_token';
+
+export function getToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveToken(token) {
+  try {
+    localStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    /* almacenamiento no disponible */
+  }
+}
+
+export function clearToken() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* almacenamiento no disponible */
+  }
+}
+
+export async function apiRequest(pathname, { method = 'GET', body, auth = false } = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (auth) {
+    const token = getToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
+  const res = await fetch(`${API_BASE}${pathname}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `Error ${res.status}`);
+  return json;
+}
+
+export const authApi = {
+  register: (payload) => apiRequest('/register', { method: 'POST', body: payload }),
+  login: (payload) => apiRequest('/login', { method: 'POST', body: payload }),
+};
+
+export const profileApi = {
+  get: () => apiRequest('/profile', { auth: true }),
+  save: (data) => apiRequest('/profile', { method: 'POST', body: { data }, auth: true }),
+};
+
+export const resultsApi = {
+  create: (payload) => apiRequest('/results', { method: 'POST', body: payload, auth: true }),
+  list: (page = 1, perPage = 20) =>
+    apiRequest(`/results?page=${page}&perPage=${perPage}`, { auth: true }),
+  get: (id) => apiRequest(`/results/${id}`, { auth: true }),
+  remove: (id) => apiRequest(`/results/${id}`, { method: 'DELETE', auth: true }),
+};

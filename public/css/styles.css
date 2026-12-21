@@ -159,5 +159,5 @@ button:focus, a:focus, input:focus, select:focus, textarea:focus{outline:3px sol
 /*MENUS SEMANALES*/
 .menu-semanal { margin-top: 1rem; }
 .dia-menu { margin-bottom: 1rem; }
-.dia-menu h7 { font-size: 1rem; font-weight: bold; margin-bottom: 0.5rem; }
+.dia-menu .dia-title { font-size: 1rem; font-weight: bold; margin-bottom: 0.5rem; }
 .dia-menu p { margin-bottom: 0.25rem; }
