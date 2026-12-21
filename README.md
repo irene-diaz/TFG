@@ -4,7 +4,7 @@
 ![Express](https://img.shields.io/badge/Express-5-black?logo=express)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169e1?logo=postgresql&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-19%20en%20verde-brightgreen)
-[![CI](https://github.com/irene-diaz/TG/actions/workflows/ci.yml/badge.svg)](https://github.com/irene-diaz/TG/actions/workflows/ci.yml)
+[![CI](https://github.com/irene-diaz/TFG/actions/workflows/ci.yml/badge.svg)](https://github.com/irene-diaz/TFG/actions/workflows/ci.yml)
 
 Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (BMR/TDEE con la fórmula de Mifflin-St Jeor), genera un menú semanal y un plan de entrenamiento según tu objetivo, y guarda tus planes en la base de datos tras registrarte.
 
