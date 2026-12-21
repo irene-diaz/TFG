@@ -13,13 +13,13 @@ const res = {
 };
 
 describe('macrosHtml', () => {
-  test('pinta 3 barras con gramos, kcal y ancho proporcional', () => {
+  test('pinta donut con 3 segmentos, leyenda con gramos y total de kcal', () => {
     const html = macrosHtml(res);
-    assert.equal((html.match(/macro-bar-row/g) || []).length, 3);
+    assert.equal((html.match(/donut-segment/g) || []).length, 3);
     assert.match(html, /160 g · 640 kcal/);
-    assert.match(html, /width:27%/); // 640/2378
-    assert.match(html, /fill-protein/);
-    assert.match(html, /fill-carbs/);
+    assert.match(html, /id="kcalCount"/);
+    assert.match(html, />2378</);
+    assert.match(html, /donut-legend/);
   });
 });
 

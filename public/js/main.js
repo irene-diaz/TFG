@@ -4,6 +4,7 @@ import { generarPlanEntrenamiento } from './domain/training.js';
 import { getToken, resultsApi } from './api/client.js';
 import { initAuth, saveProfile } from './ui/auth.js';
 import { initMyPlans } from './ui/myPlans.js';
+import { initReveal } from './ui/reveal.js';
 import { macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
@@ -46,6 +47,24 @@ function initNav() {
   }
 }
 
+// Contador animado de kcal (respeta prefers-reduced-motion).
+function animateCount(el, target) {
+  const format = (n) => Math.round(n).toLocaleString('es-ES');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = format(target);
+    return;
+  }
+  const duration = 800;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = format(target * eased);
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 function initMacrosForm(foodData) {
   const form = $id('macrosForm');
   if (!form) return;
@@ -78,6 +97,8 @@ function initMacrosForm(foodData) {
       caloriesText.innerHTML = `Calorías diarias: <strong>${res.calories} kcal</strong> · TDEE aprox. ${res.tdee} kcal`;
     }
     if (macrosList) macrosList.innerHTML = macrosHtml(res);
+    const kcalEl = document.getElementById('kcalCount');
+    if (kcalEl) animateCount(kcalEl, res.calories);
     if (planGenerated) planGenerated.innerHTML = planHtml(menuSemanal, planEntrenamiento);
     if (resultCard) {
       resultCard.classList.remove('d-none');
@@ -194,9 +215,7 @@ function initPlanTabs() {
 
 async function init() {
   const foodData = await loadFoodData();
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (typeof AOS !== 'undefined')
-    AOS.init({ duration: 700, once: true, offset: 90, disable: reduceMotion });
+  initReveal();
 
   const yearEl = $id('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

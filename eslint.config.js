@@ -22,7 +22,7 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
-      globals: { ...globals.browser, ...globals.node, bootstrap: 'readonly', AOS: 'readonly' },
+      globals: { ...globals.browser, ...globals.node, bootstrap: 'readonly' },
     },
     rules: {
       'no-undef': 'error',
