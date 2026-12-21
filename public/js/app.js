@@ -268,7 +268,7 @@ function generarPlanEntrenamiento(formData) {
     return semana;
 }
 
-//HELPE Y EVENT LISTENERS DEL DOM(DENTRO DE DOMCONTENTLOADED)
+//HELPER Y EVENT LISTENERS DEL DOM(DENTRO DE DOMCONTENTLOADED)
 
 // Helper seguro (Función helper para obtener elementos del DOM de forma segura (devuelve null si no existe).)
 function $id(id) { return document.getElementById(id) || null; }
@@ -640,6 +640,7 @@ function safeInitAuthAndApi() {
             const json = await res.json();
             if (json.data && json.data.macros) {
                 const caloriesText = $id('caloriesText');
+
                 const macrosList = $id('macrosList');
                 const resultCard = $id('resultCard');
                 if (caloriesText) caloriesText.textContent = `Calorías diarias: ${json.data.macros.calories} kcal · (TDEE aprox. ${json.data.macros.tdee} kcal)`;
