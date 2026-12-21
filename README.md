@@ -1,98 +1,134 @@
-Es una aplicación web full-stack para fitness y nutrición, enfocada en calcular macros, generar planes personalizados y permitir a los usuarios guardar sus progresos.
+# MiplanFitness
 
-1. ¿En qué consiste el proyecto?
-Nombre y propósito: "MiplanFitness" es una aplicación web que ayuda a los usuarios a calcular sus macros nutricionales (proteínas, grasas, carbohidratos y calorías diarias) basándose en datos personales como edad, peso, altura, sexo, nivel de actividad y objetivo (mantener peso, perder o ganar masa). Además, genera un menú semanal sugerido (con platos de diferentes categorías como desayuno, almuerzo, etc.) y un plan de entrenamiento personalizado. Los usuarios pueden registrarse, iniciar sesión y guardar sus planes en una base de datos para revisarlos después.
-Tecnologías principales:
-Frontend: HTML, CSS (con Bootstrap para diseño responsivo), JavaScript vanilla (sin frameworks como React). Usa librerías como AOS para animaciones y Bootstrap para modales y navegación.
-Backend: Node.js con Express.js para el servidor API, SQLite como base de datos (ligera y sin necesidad de servidor externo), JWT para autenticación y bcrypt para encriptar contraseñas.
-Otros: Archivos JSON para datos de alimentos (foodData.json), y un sistema de rutas estáticas para servir archivos desde la carpeta public.
-Funcionalidades clave:
-Calculadora de macros (usando fórmulas como BMR y TDEE).
-Generación automática de menús y entrenamientos basados en el perfil del usuario.
-Autenticación de usuarios (registro/login).
-Guardado y gestión de planes en la base de datos (ver, descargar o eliminar).
-Interfaz responsiva y accesible (con enlaces de skip, labels ocultos, etc.).
-Cómo se ejecuta: El servidor (server.js) corre en el puerto 4000 (por defecto), sirve los archivos estáticos desde public, y maneja las APIs. El frontend se carga en el navegador y se comunica con el backend vía fetch.
-En resumen, es una herramienta práctica para fitness: entrena, come y transforma, como dice el eslogan. Es ideal para principiantes o usuarios que quieren planes personalizados sin complicaciones.
+![Node](https://img.shields.io/badge/Node-20%2B-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-black?logo=express)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169e1?logo=postgresql&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-19%20en%20verde-brightgreen)
 
-2. Estructura general del proyecto
-Carpeta public: Contiene todos los archivos del frontend (visibles al usuario).
-css/: Archivos de estilos (probablemente styles.css, que no has compartido, pero se referencia en index.html).
-js/: Archivos JavaScript (app.js, que has compartido).
-src/: Imágenes y recursos (como logo.png, portada.jpg, etc., referenciados en HTML).
-index.html: La página principal (HTML completo).
-foodData.json: Un archivo JSON con datos de alimentos organizados por categorías (desayuno, almuerzo, etc.), usados para generar menús. Cada plato tiene macros (proteína, grasa, carbohidratos, kcal).
-Archivos en la raíz:
-data.db: La base de datos SQLite (se crea automáticamente al ejecutar el servidor).
-database.sql: Script SQL para crear las tablas (users, profiles, results). Se ejecuta al iniciar el servidor.
-package.json y package-lock.json: Configuración de dependencias de Node.js (Express, sqlite3, bcrypt, jwt, etc.).
-README.md: Probablemente documentación del proyecto (no lo has compartido, pero es común).
-server.js: El archivo principal del backend (servidor Express).
-3. Descripción del Frontend (index.html y app.js)
-index.html: Es la página web principal. Es un HTML5 semántico y accesible, dividido en secciones:
+Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (BMR/TDEE con la fórmula de Mifflin-St Jeor), genera un menú semanal y un plan de entrenamiento según tu objetivo, y guarda tus planes en la base de datos tras registrarte.
 
-Navegación (Nav): Barra superior con enlaces a secciones (Inicio, Sobre, Servicios, etc.) y botones para login/registro. Cambia de estilo al hacer scroll.
-Secciones principales:
-Hero: Presentación con título, subtítulo y llamadas a acción (botones para calcular macros).
-About: Información sobre la app (visión, enfoque práctico).
-Services: Lista de servicios (entrenamiento, HIIT, nutrición, seguimiento) con imágenes.
-Testimonials: Carrusel de testimonios de usuarios.
-Macros: Formulario para calcular macros (campos: sexo, objetivo, edad, peso, altura, actividad). Muestra resultados y genera menú/entrenamiento.
-Contact: Formulario de contacto (simulado por JS, ya que no hay PHP).
-Modales: Para login, registro y "Mis planes" (para ver planes guardados).
-Footer: Información básica y año dinámico.
-Usa CDN para Bootstrap, AOS y fuentes (Poppins, Inter). Incluye scripts defer para cargar JS después del HTML.
-Accesibilidad: Enlaces de skip, labels ocultos, roles ARIA.
-app.js: El archivo JavaScript principal (en public/js/app.js). Maneja toda la lógica del frontend:
+> **Demo:** despliegue público pendiente. Localmente puedes usar la cuenta de demostración que crea el seed: `demo@miplanfitness.app` / `demo1234`.
 
-Carga de datos: Carga foodData.json al inicio para generar menús.
-Funciones de cálculo:
-calcularMacros(): Calcula BMR, TDEE y macros basados en fórmulas estándar (Harris-Benedict adaptada).
-generarMenuDiario() y generarMenuSemanal(): Crea un menú semanal aleatorio basado en categorías de alimentos y macros objetivo.
-generarPlanEntrenamiento(): Genera un plan de 7 días de entrenamiento, ajustado por sexo, edad, actividad y objetivo (ej.: más cardio para perder peso, fuerza para ganar masa).
-Interacciones:
-Envío del formulario de macros: Calcula, muestra resultados, genera menú/entrenamiento y guarda en localStorage.
-Botón "Guardar plan": Envía los datos a la API /api/results (si el usuario está logueado).
-Autenticación: Maneja registro/login vía modales, guarda tokens en localStorage y actualiza la UI (muestra botón de logout).
-Modal "Mis planes": Lista planes guardados, permite ver detalles (con opción de descargar/copiar JSON), eliminar o ver resumen.
-Eventos y UI: Inicializa AOS, parallax en hero, cambios en nav al scroll, reseteo de formularios. Usa helpers como $id() para acceder a elementos DOM de forma segura.
-Integración con backend: Usa fetch para llamadas a APIs (registro, login, guardar perfil, resultados). Maneja errores y estados de carga.
-El frontend es interactivo pero simple: calcula en el cliente y guarda en el servidor solo si el usuario está autenticado.
+## Funcionalidades
 
-4. Descripción del Backend (server.js y database.sql)
-database.sql: Script SQL para inicializar la base de datos SQLite.
+- 🧮 Calculadora de macros (proteínas, grasas, carbohidratos y calorías) por sexo, edad, peso, altura, nivel de actividad y objetivo (perder, mantener, ganar).
+- 🍽️ Menú semanal generado desde `foodData.json` (72 platos en 6 categorías), sin repetir plato en la misma categoría durante la semana y eligiendo opciones cercanas a tus kcal objetivo por comida.
+- 🏋️ Plan de entrenamiento semanal (7 días con descansos) adaptado por objetivo, edad, peso, sexo y nivel de actividad.
+- 🔐 Registro e inicio de sesión con contraseñas hasheadas (bcrypt) y tokens JWT.
+- 💾 Planes guardados por usuario: listar, ver el detalle, descargar/copiar en JSON y eliminar.
+- 📱 Interfaz responsive con Bootstrap, accesible (skip-link, ARIA, foco visible) y con toasts en lugar de `alert()`.
 
-Tablas:
-users: Almacena usuarios (id, email, password_hash, name, created_at). Email único.
-profiles: Datos del perfil (id, user_id, data como JSON para macros/preferencias, updated_at). Un perfil por usuario.
-results: Planes guardados (id, user_id, result_data como JSON con el plan completo, summary, created_at). Índice en user_id para búsquedas rápidas.
-Se ejecuta automáticamente en server.js para crear tablas si no existen.
-server.js: El servidor backend con Express.
+## Stack
 
-Configuración: Usa CORS, body-parser para JSON, y sirve archivos estáticos desde public. Conecta a SQLite (data.db).
-APIs públicas:
-POST /api/register: Registra usuario (hashea contraseña con bcrypt, crea token JWT).
-POST /api/login: Inicia sesión (verifica hash, devuelve token).
-APIs protegidas (requieren token JWT en header Authorization):
-GET /api/profile: Obtiene datos del perfil (macros guardadas).
-POST /api/profile: Guarda/actualiza perfil (datos en JSON).
-GET /api/me: Info básica del usuario.
-POST /api/results: Guarda un plan (resultData como JSON).
-GET /api/results: Lista planes del usuario (paginado).
-GET /api/results/:id: Detalle de un plan específico.
-DELETE /api/results/:id: Elimina un plan.
-Middleware: authMiddleware verifica tokens JWT.
-Seguridad: Contraseñas hasheadas, tokens con expiración (7 días), validación básica de inputs.
-Otros: Manejo de errores, logging en consola. El servidor corre en puerto 4000.
-El backend es RESTful y enfocado en autenticación y almacenamiento de datos. No hay lógica de cálculo aquí (se hace en el frontend).
+| Capa      | Tecnología                                                        |
+| --------- | ----------------------------------------------------------------- |
+| Frontend  | HTML5, CSS + Bootstrap 5, JavaScript vanilla en ES modules        |
+| Backend   | Node.js 20+, Express 5                                            |
+| Base datos| PostgreSQL (hosted en Supabase) vía `pg`                          |
+| Auth      | bcrypt + JSON Web Tokens, validación con zod, rate-limit en login |
+| Tests     | `node:test` + supertest contra Postgres real (docker-compose)     |
 
-5. Cómo funciona la aplicación en conjunto
-Inicio: El usuario abre la página (servida por Express desde public/index.html).
-Cálculo: Llena el formulario de macros → JS calcula y muestra resultados, genera menú/entrenamiento.
-Autenticación: Si quiere guardar, se registra/loguea → Token se guarda en localStorage.
-Guardado: Envía el plan a /api/results → Se guarda en SQLite.
-Gestión: En "Mis planes", lista y gestiona planes guardados vía APIs.
-Persistencia: Datos en SQLite; frontend usa localStorage para estado temporal.
+## Arquitectura y decisiones
 
-6. Ejecucuion
-Ejecución: Instala dependencias (npm install), ejecuta node server.js(npm start), y abre http://localhost:4000. Asegúrate de que foodData.json tenga datos completos para menús variados.
+```mermaid
+flowchart LR
+  Browser --> Express
+  Express -->|API REST + estaticos| Browser
+  Express --> Postgres[(PostgreSQL<br/>Supabase)]
+```
+
+- **Supabase solo como Postgres.** El backend conserva su propia API REST y autenticación (bcrypt + JWT); Supabase aporta la base de datos gestionada. Así el servidor es sin estado y puede desplegarse en cualquier plataforma, y la lógica de auth —parte del valor del proyecto— sigue siendo código propio. Migrar a Supabase Auth/RLS queda como paso futuro (ver Roadmap).
+- **El dominio vive en el cliente, puro y testeable.** `public/js/domain/` (`macros.js`, `menu.js`, `training.js`) no toca DOM ni red, lo que permite testear el cálculo y la generación sin navegador. La API se limita a auth y persistencia.
+- **Una sola fuente del esquema.** `migrations/001_init.sql` (Postgres con `jsonb`, `timestamptz` e identidades) reemplaza a la creación de tablas que hacía el servidor y a un `database.sql` que había divergido. El proyecto nació con SQLite; hay un script (`scripts/import-export.js`) para importar los datos del antiguo `data.db`.
+- **Seguridad práctica:** secretos solo por variables de entorno (fail-fast en producción), `helmet`, CORS con whitelist, límite de tamaño de body, validación de cada entrada con zod, rate-limit en registro/login y paginación acotada.
+
+## Estructura del proyecto
+
+```
+public/                 Frontend (estatico)
+  index.html
+  css/styles.css
+  js/
+    main.js             Arranque e interacciones de la pagina
+    domain/             Logica pura: macros, menus, entrenamiento
+    api/client.js       Cliente HTTP del API
+    ui/                 auth, mis planes, renderizado, toasts
+  foodData.json         Platos por categoria (datos del generador de menus)
+src/
+  server.js             Punto de entrada (listen)
+  app.js                Factory de la app Express (testeable sin puerto)
+  config.js             Variables de entorno
+  db.js                 Pool de Postgres + migraciones
+  middleware/           auth JWT, validacion, errores
+  routes/               /api/register, /login, /profile, /me, /results
+migrations/001_init.sql Esquema Postgres
+scripts/                migrate, seed de cuenta demo, importador SQLite
+test/                   Tests de dominio y de API (Postgres real)
+docker-compose.yml      Postgres local (5432) y de tests (5433)
+```
+
+## Puesta en marcha
+
+Requisitos: Node.js ≥ 20 y Docker (para el Postgres local).
+
+```bash
+git clone <url-del-repo> && cd tfg_daw
+npm install
+cp .env.example .env        # ajusta DATABASE_URL y JWT_SECRET
+docker compose up -d db     # Postgres local en :5432
+npm run db:migrate          # aplica migrations/*.sql
+npm run db:seed-demo        # cuenta demo (opcional)
+npm run dev                 # http://localhost:4000
+```
+
+**En Supabase:** crea un proyecto, copia su connection string del *pooler* (puerto 6543) en `DATABASE_URL` del `.env`, y ejecuta `npm run db:migrate` igual. El `.env` nunca se sube al repo.
+
+### Variables de entorno
+
+| Variable      | Descripción                                                                 |
+| ------------- | --------------------------------------------------------------------------- |
+| `DATABASE_URL`| Cadena de conexión Postgres (obligatoria)                                   |
+| `JWT_SECRET`  | Secreto de firma JWT. Obligatorio en producción. Genera uno con `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `PORT`        | Puerto del servidor (4000 por defecto)                                      |
+| `CORS_ORIGINS`| Orígenes permitidos separados por comas (el front se sirve desde el mismo origen) |
+
+## Scripts
+
+| Comando              | Descripción                                                       |
+| -------------------- | ----------------------------------------------------------------- |
+| `npm run dev`        | Servidor con recarga (`node --watch`)                             |
+| `npm start`          | Servidor en modo normal                                           |
+| `npm run db:up`      | Levanta el Postgres local                                         |
+| `npm run db:migrate` | Aplica las migraciones                                            |
+| `npm run db:seed-demo`| Crea la cuenta demo                                               |
+| `npm test`           | Tests unitarios del dominio                                       |
+| `npm run db:test:up && npm run test:api` | Tests de integración contra Postgres real |
+| `npm run lint`       | ESLint (backend CJS + frontend ESM)                               |
+| `npm run format`     | Prettier sobre el código JS                                       |
+
+## API
+
+| Método y ruta              | Auth | Descripción                                     |
+| -------------------------- | ---- | ----------------------------------------------- |
+| `POST /api/register`       | —    | Crea usuario. Devuelve `{ token, user }`        |
+| `POST /api/login`          | —    | Inicia sesión. Devuelve `{ token, user }`       |
+| `GET  /api/me`             | JWT  | Datos básicos del usuario                       |
+| `GET  /api/profile`        | JWT  | Perfil/macros guardados                         |
+| `POST /api/profile`        | JWT  | Guarda/actualiza el perfil (`{ data }`)         |
+| `POST /api/results`        | JWT  | Guarda un plan (`{ resultData, summary }`)      |
+| `GET  /api/results`        | JWT  | Lista paginada (`?page=&perPage=`)              |
+| `GET  /api/results/:id`    | JWT  | Detalle de un plan propio                       |
+| `DELETE /api/results/:id`  | JWT  | Elimina un plan propio                          |
+| `GET  /health`             | —    | Healthcheck                                     |
+
+## Roadmap
+
+- [ ] Despliegue público (Express + Supabase) y captura/GIF en el portfolio
+- [ ] Mover la generación de planes al servidor (`POST /api/plans`) reutilizando el dominio ya extraído
+- [ ] Tabla `foods` en Postgres con seed desde `foodData.json`
+- [ ] Migración opcional a Supabase Auth con RLS
+- [ ] CI (GitHub Actions): lint + tests en cada push
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE).
