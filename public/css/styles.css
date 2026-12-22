@@ -32,6 +32,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 body {
   margin: 0;
@@ -213,6 +214,7 @@ a {
 .hero-wrap {
   position: relative;
   min-height: 94vh;
+  min-height: 94svh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -238,7 +240,7 @@ a {
 .hero {
   position: relative;
   z-index: 2;
-  padding: 8.5rem 0 5.5rem;
+  padding: 8.5rem 0.75rem 5.5rem;
 }
 .eyebrow {
   display: inline-block;
@@ -250,7 +252,7 @@ a {
   margin-bottom: 1rem;
 }
 .hero-title {
-  font-size: clamp(3.2rem, 7.5vw, 6.2rem);
+  font-size: clamp(2.6rem, 12vw, 6.2rem);
   line-height: 1.02;
   font-weight: 800;
   color: #fff;
@@ -626,7 +628,7 @@ select.form-control {
 /* cards de dias (menu y entrenamiento) */
 .days-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1rem;
 }
 .day-card {
@@ -776,7 +778,7 @@ footer strong {
 }
 @media (max-width: 767px) {
   .hero {
-    padding: 7rem 0 4rem;
+    padding: 7rem 0.75rem 4rem;
   }
   .hero-stats {
     gap: 1.5rem;
@@ -1100,7 +1102,7 @@ body::after {
 }
 /* entrenamiento en cards mas anchas */
 .days-grid-training {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
 
 /* leyenda mini del donut en la tarjeta del hero */
@@ -1141,4 +1143,166 @@ body::after {
   width: 104px;
   height: 104px;
   flex: 0 0 auto;
+}
+
+/* ============================================================
+   Pulido móvil (correcciones de layout < 992px / < 768px)
+   ============================================================ */
+@media (max-width: 991px) {
+  .nav-link {
+    padding: 0.75rem 0.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* hero: texto primero, CTAs a ancho completo, stats en rejilla */
+  .hero-wrap {
+    min-height: auto;
+  }
+  .hero {
+    padding: 6.5rem 0.75rem 3.5rem;
+  }
+  .hero-title {
+    margin-bottom: 1rem;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+  }
+  .hero-ctas .btn {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+  .hero-stats .stat strong {
+    font-size: 1.15rem;
+  }
+  .hero-stats .stat span {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+  }
+  .pc-donut-row {
+    flex-direction: column;
+  }
+  .pc-legend {
+    width: 100%;
+  }
+  .product-card .donut-svg-sm {
+    width: 92px;
+    height: 92px;
+  }
+
+  /* controles segmentados: objetivos táctiles y texto que sí cabe */
+  .segmented-opt span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.55rem 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .segmented.wrap .segmented-opt {
+    flex-basis: calc(50% - 0.2rem);
+  }
+
+  /* tarjetas y formularios con menos aire lateral en pantallas pequeñas */
+  .glass,
+  .result-card {
+    padding: 1.3rem;
+  }
+
+  /* resumen compacto: donut a la izquierda y leyenda a la derecha */
+  .summary-panel {
+    padding: 1.15rem;
+  }
+  .summary-panel .donut-wrap {
+    flex-direction: row;
+    align-items: center;
+  }
+  .summary-panel .donut-svg {
+    width: 112px;
+    height: 112px;
+    flex: 0 0 auto;
+  }
+  .summary-panel .donut-legend {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+  .summary-panel .donut-legend .legend-value {
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+
+  /* filas de comida: etiqueta arriba, nombre y kcal debajo */
+  .meal-row {
+    flex-wrap: wrap;
+  }
+  .meal-label {
+    flex: 1 1 100%;
+  }
+  .meal-name {
+    flex: 1 1 auto;
+  }
+
+  .plan-tab {
+    min-height: 44px;
+  }
+
+  /* decoración que en móvil solo estorba */
+  #about .display-outline {
+    display: none;
+  }
+  .testimonial {
+    padding: 1.35rem;
+  }
+  .testimonial::before {
+    font-size: 3rem;
+    top: 0.2rem;
+    right: 0.9rem;
+  }
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 9%;
+  }
+  .photo-card .photo-caption {
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  footer .row > div {
+    text-align: center;
+  }
+  footer .text-start {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero-stats .stat span {
+    font-size: 0.62rem;
+  }
+  .segmented-opt span {
+    font-size: 0.8rem;
+  }
+  .summary-panel .donut-svg {
+    width: 96px;
+    height: 96px;
+  }
+  .days-grid {
+    gap: 0.8rem;
+  }
+  .day-card {
+    padding: 0.95rem;
+  }
 }
