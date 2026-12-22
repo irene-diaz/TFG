@@ -8,7 +8,7 @@
 
 Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (BMR/TDEE con la fórmula de Mifflin-St Jeor), genera un menú semanal y un plan de entrenamiento según tu objetivo, y guarda tus planes en la base de datos tras registrarte.
 
-> **Demo:** despliegue público pendiente. Localmente puedes usar la cuenta de demostración que crea el seed: `demo@miplanfitness.app` / `demo1234`.
+> **Demo en vivo:** https://miplanfitness.vercel.app — usa la cuenta de demostración `demo@miplanfitness.app` / `demo1234` (el cómputo de Neon se auto-suspende sin uso: la primera petición puede tardar unos segundos).
 
 ## Funcionalidades
 
@@ -124,7 +124,8 @@ npm run dev                 # http://localhost:4000
 
 ## Roadmap
 
-- [ ] Despliegue público (Express + Neon en Vercel) y captura/GIF en el portfolio
+- [x] Despliegue público (Express + Neon en Vercel): https://miplanfitness.vercel.app
+- [ ] Captura/GIF de la app en el portfolio
 - [ ] Mover la generación de planes al servidor (`POST /api/plans`) reutilizando el dominio ya extraído
 - [ ] Tabla `foods` en Postgres con seed desde `foodData.json`
 - [ ] Branching de Neon para entornos de preview/test
