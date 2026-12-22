@@ -1,7 +1,6 @@
 const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
-const cors = require('cors');
 const { rateLimit } = require('express-rate-limit');
 const config = require('./config');
 const { poolQuery } = require('./db');
@@ -16,17 +15,33 @@ function createApp({ query = poolQuery } = {}) {
 
   app.use(helmet({ contentSecurityPolicy: false }));
 
-  // CORS: sin Origin (mismo origen / curl) se permite siempre; con Origin
-  // solo si esta en CORS_ORIGINS. Sirviendo el front desde aqui, en
-  // produccion no hace falta ninguna lista.
-  app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || config.corsOrigins.includes(origin)) return callback(null, true);
-        return callback(new Error(`Origen no permitido: ${origin}`));
-      },
-    }),
-  );
+  // CORS: sin Origin (curl) o mismo origen siempre permitido; otros
+  // origenes solo si estan en CORS_ORIGINS (desarrollo con front separado).
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    let sameOrigin = false;
+    try {
+      sameOrigin = Boolean(origin && new URL(origin).host === req.headers.host);
+    } catch {
+      sameOrigin = false;
+    }
+    if (!origin || sameOrigin || config.corsOrigins.includes(origin)) {
+      if (origin) {
+        res.header('Access-Control-Allow-Origin', origin);
+        res.header('Vary', 'Origin');
+      }
+      if (req.method === 'OPTIONS') {
+        res.header('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS');
+        res.header(
+          'Access-Control-Allow-Headers',
+          req.headers['access-control-request-headers'] || 'Content-Type, Authorization'
+        );
+        return res.sendStatus(204);
+      }
+      return next();
+    }
+    return res.status(403).json({ error: `Origen no permitido: ${origin}` });
+  });
 
   app.use(express.json({ limit: '512kb' }));
 
