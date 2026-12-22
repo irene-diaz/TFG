@@ -2,7 +2,7 @@
 
 ![Node](https://img.shields.io/badge/Node-20%2B-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-black?logo=express)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169e1?logo=postgresql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-00e5a0?logo=postgresql&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-23%20en%20verde-brightgreen)
 [![CI](https://github.com/irene-diaz/TFG/actions/workflows/ci.yml/badge.svg)](https://github.com/irene-diaz/TFG/actions/workflows/ci.yml)
 
@@ -25,7 +25,7 @@ Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (
 | --------- | ----------------------------------------------------------------- |
 | Frontend  | HTML5, CSS + Bootstrap 5, JavaScript vanilla en ES modules        |
 | Backend   | Node.js 20+, Express 5                                            |
-| Base datos| PostgreSQL (hosted en Supabase) vía `pg`                          |
+| Base datos| PostgreSQL serverless (Neon) vía `pg`                          |
 | Auth      | bcrypt + JSON Web Tokens, validación con zod, rate-limit en login |
 | Tests     | `node:test` + supertest contra Postgres real (docker-compose)     |
 
@@ -35,10 +35,10 @@ Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (
 flowchart LR
   Browser --> Express
   Express -->|API REST + estaticos| Browser
-  Express --> Postgres[(PostgreSQL<br/>Supabase)]
+  Express --> Postgres[(PostgreSQL<br/>Neon)]
 ```
 
-- **Supabase solo como Postgres.** El backend conserva su propia API REST y autenticación (bcrypt + JWT); Supabase aporta la base de datos gestionada. Así el servidor es sin estado y puede desplegarse en cualquier plataforma, y la lógica de auth —parte del valor del proyecto— sigue siendo código propio. Migrar a Supabase Auth/RLS queda como paso futuro (ver Roadmap).
+- **Neon solo como Postgres.** El backend conserva su propia API REST y autenticación (bcrypt + JWT); Neon aporta la base de datos gestionada (con cómputo que se auto-suspende sin uso). Así el servidor es sin estado y puede desplegarse en cualquier plataforma, y la lógica de auth —parte del valor del proyecto— sigue siendo código propio. Migrar a una auth gestionada queda como paso futuro (ver Roadmap).
 - **El dominio vive en el cliente, puro y testeable.** `public/js/domain/` (`macros.js`, `menu.js`, `training.js`) no toca DOM ni red, lo que permite testear el cálculo y la generación sin navegador. La API se limita a auth y persistencia.
 - **Una sola fuente del esquema.** `migrations/001_init.sql` (Postgres con `jsonb`, `timestamptz` e identidades) reemplaza a la creación de tablas que hacía el servidor y a un `database.sql` que había divergido. El proyecto nació con SQLite; hay un script (`scripts/import-export.js`) para importar los datos del antiguo `data.db`.
 - **Seguridad práctica:** secretos solo por variables de entorno (fail-fast en producción), `helmet`, CORS con whitelist, límite de tamaño de body, validación de cada entrada con zod, rate-limit en registro/login y paginación acotada.
@@ -82,7 +82,7 @@ npm run db:seed-demo        # cuenta demo (opcional)
 npm run dev                 # http://localhost:4000
 ```
 
-**En Supabase:** crea un proyecto, copia su connection string del *pooler* (puerto 6543) en `DATABASE_URL` del `.env`, y ejecuta `npm run db:migrate` igual. El `.env` nunca se sube al repo.
+**En Neon:** crea un proyecto, copia su connection string (directa para las migraciones; la variante `-pooler` para el runtime en Vercel) en `DATABASE_URL` del `.env`, y ejecuta `npm run db:migrate` igual. El `.env` nunca se sube al repo.
 
 ### Variables de entorno
 
@@ -124,10 +124,10 @@ npm run dev                 # http://localhost:4000
 
 ## Roadmap
 
-- [ ] Despliegue público (Express + Supabase) y captura/GIF en el portfolio
+- [ ] Despliegue público (Express + Neon en Vercel) y captura/GIF en el portfolio
 - [ ] Mover la generación de planes al servidor (`POST /api/plans`) reutilizando el dominio ya extraído
 - [ ] Tabla `foods` en Postgres con seed desde `foodData.json`
-- [ ] Migración opcional a Supabase Auth con RLS
+- [ ] Branching de Neon para entornos de preview/test
 - [ ] CI (GitHub Actions): lint + tests en cada push
 
 ## Licencia

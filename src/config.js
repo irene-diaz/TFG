@@ -2,7 +2,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 
 // Carga .env si existe (en produccion las variables las inyecta la plataforma
-// o Supabase; el fichero .env nunca se sube al repo).
+// de despliegue; el fichero .env nunca se sube al repo).
 const envPath = path.join(__dirname, '..', '.env');
 if (fs.existsSync(envPath)) {
   require('dotenv').config({ path: envPath });

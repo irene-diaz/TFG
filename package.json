@@ -27,7 +27,7 @@
     "macros",
     "express",
     "postgres",
-    "supabase"
+    "neon"
   ],
   "dependencies": {
     "bcrypt": "^6.0.0",

@@ -18,3 +18,4 @@ export.json
 # Logs
 *.log
 npm-debug.log*
+.neon
