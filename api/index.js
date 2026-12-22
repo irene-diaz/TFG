@@ -1,5 +1,5 @@
 // Entrypoint serverless para Vercel: exporta la app Express como handler.
-// En local/desarrollo se sigue usando src/server.js (listen clasico).
-const { createApp } = require('../src/app');
+// En local/desarrollo se sigue usando src/listen.js (listen clasico).
+const { createApp } = require('../src/create-app');
 
 module.exports = createApp();

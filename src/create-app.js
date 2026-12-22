@@ -12,6 +12,9 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 function createApp({ query = poolQuery } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  // Detras del proxy de Vercel: necesario para que express-rate-limit
+  // identifique correctamente la IP del cliente (X-Forwarded-For).
+  app.set('trust proxy', 1);
 
   app.use(helmet({ contentSecurityPolicy: false }));
 

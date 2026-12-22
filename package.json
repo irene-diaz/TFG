@@ -2,15 +2,15 @@
   "name": "miplanfitness",
   "version": "1.0.0",
   "description": "MiplanFitness: planes personalizados de nutricion y entrenamiento (calculadora de macros, menus y rutinas) con registro de usuarios.",
-  "main": "src/server.js",
+  "main": "src/listen.js",
   "author": "iredica",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "start": "node src/listen.js",
+    "dev": "node --watch src/listen.js",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
     "db:migrate": "node scripts/migrate.js",

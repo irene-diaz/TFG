@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const request = require('supertest');
 
 const { createPool, runMigrations } = require('../src/db');
-const { createApp } = require('../src/app');
+const { createApp } = require('../src/create-app');
 
 const TEST_URL =
   process.env.DATABASE_URL_TEST || 'postgresql://miplan:miplan@localhost:5433/miplan_test';

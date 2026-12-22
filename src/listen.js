@@ -1,5 +1,5 @@
 const config = require('./config');
-const { createApp } = require('./app');
+const { createApp } = require('./create-app');
 
 const app = createApp();
 

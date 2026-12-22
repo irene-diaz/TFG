@@ -56,8 +56,8 @@ public/                 Frontend (estatico)
     ui/                 auth, mis planes, renderizado, toasts
   foodData.json         Platos por categoria (datos del generador de menus)
 src/
-  server.js             Punto de entrada (listen)
-  app.js                Factory de la app Express (testeable sin puerto)
+  listen.js             Punto de entrada local (listen)
+  create-app.js         Factory de la app Express (testeable sin puerto)
   config.js             Variables de entorno
   db.js                 Pool de Postgres + migraciones
   middleware/           auth JWT, validacion, errores
