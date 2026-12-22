@@ -22,3 +22,4 @@ npm-debug.log*
 
 # Vercel (estado local del enlace del proyecto)
 .vercel
+.env.local
