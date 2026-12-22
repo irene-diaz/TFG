@@ -22,7 +22,9 @@ function createPool(connectionString = config.databaseUrl) {
   return new Pool({
     connectionString,
     ssl: needsSsl(connectionString) ? { rejectUnauthorized: false } : undefined,
-    max: 10,
+    // En serverless (Vercel) conviene un max bajo por instancia: el pooler
+    // de Neon ya reparte las conexiones. Se controla con PG_POOL_MAX.
+    max: Number(process.env.PG_POOL_MAX) || 10,
   });
 }
 

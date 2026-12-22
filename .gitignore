@@ -19,3 +19,6 @@ export.json
 *.log
 npm-debug.log*
 .neon
+
+# Vercel (estado local del enlace del proyecto)
+.vercel

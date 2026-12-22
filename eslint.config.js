@@ -5,7 +5,7 @@ module.exports = [
     ignores: ['node_modules/**', 'public/src/**'],
   },
   {
-    files: ['src/**/*.js', 'scripts/**/*.js', 'test/api.test.js', 'eslint.config.js'],
+    files: ['src/**/*.js', 'scripts/**/*.js', 'test/api.test.js', 'api/**/*.js', 'eslint.config.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'commonjs',

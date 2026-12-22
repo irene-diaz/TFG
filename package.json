@@ -18,7 +18,7 @@
     "db:test:up": "docker compose up -d db-test",
     "test": "node --test test/domain.test.js test/render.test.js",
     "test:api": "node --test test/api.test.js",
-    "lint": "eslint src scripts test public/js",
+    "lint": "eslint src scripts test api public/js",
     "format": "prettier --write \"src/**/*.js\" \"scripts/**/*.js\" \"test/**/*.js\" \"public/js/**/*.js\" \"eslint.config.js\""
   },
   "keywords": [
