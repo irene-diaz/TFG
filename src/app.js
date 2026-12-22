@@ -49,6 +49,7 @@ function createApp({ query = poolQuery } = {}) {
   app.use(express.static(publicDir));
 
   app.get('/health', (req, res) => res.json({ ok: true }));
+  app.get('/api/health', (req, res) => res.json({ ok: true }));
 
   // Limite de intentos en rutas sensibles (en tests se desactiva).
   const authLimiter = rateLimit({
