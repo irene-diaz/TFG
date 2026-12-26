@@ -25,6 +25,14 @@ import {
   getExercise,
   resumenRutina,
 } from '../public/js/domain/exercises.js';
+import {
+  calcularKcalSesion,
+  calcularVolumen,
+  ejercicioSesionDesdeEntrada,
+  repsIniciales,
+  resumenSesion,
+  setsDesdeEntrada,
+} from '../public/js/domain/sessions.js';
 import { generarPlanEntrenamiento } from '../public/js/domain/training.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -259,6 +267,49 @@ describe('biblioteca de ejercicios', () => {
       resumenRutina([entrada, { sets: 3 }, { sets: 'x' }]),
       { ejercicios: 3, seriesTotales: 7 },
     );
+  });
+});
+
+describe('sesiones (volumen, kcal y conversion rutina->sets)', () => {
+  test('calcularVolumen solo suma series hechas', () => {
+    const ejercicios = [
+      { sets: [{ kg: 60, reps: 10, done: true }, { kg: 60, reps: 8, done: true }, { kg: 60, reps: 5, done: false }] },
+      { sets: [{ kg: null, reps: 20, done: true }] },
+    ];
+    assert.equal(calcularVolumen(ejercicios), 60 * 10 + 60 * 8);
+    assert.equal(calcularVolumen([]), 0);
+  });
+
+  test('calcularKcalSesion por MET segun ubicacion y validacion', () => {
+    // Gimnasio: MET 5 x 80 kg x 1 h = 400 | Casa: MET 5.5
+    assert.equal(calcularKcalSesion({ location: 'gimnasio', weightKg: 80, durationMin: 60 }), 400);
+    assert.equal(calcularKcalSesion({ location: 'casa', weightKg: 80, durationMin: 60 }), 440);
+    assert.equal(calcularKcalSesion({ location: 'gimnasio', weightKg: 0, durationMin: 60 }), null);
+    assert.equal(calcularKcalSesion({ location: 'gimnasio', weightKg: 80, durationMin: 0 }), null);
+  });
+
+  test('repsIniciales: rangos numericos si, textos con unidad no', () => {
+    assert.equal(repsIniciales('8-10'), 8);
+    assert.equal(repsIniciales('12'), 12);
+    assert.equal(repsIniciales('30-45 s'), null);
+    assert.equal(repsIniciales('20-30 min'), null);
+    assert.equal(repsIniciales(null), null);
+  });
+
+  test('setsDesdeEntrada y ejercicioSesionDesdeEntrada', () => {
+    const sets = setsDesdeEntrada({ sets: 3, reps: '8-10', weightKg: 60 });
+    assert.equal(sets.length, 3);
+    assert.deepEqual(sets[0], { kg: 60, reps: 8, rpe: null, done: false });
+
+    const ex = ejercicioSesionDesdeEntrada(
+      crearEntradaRutina(getExercise('press-banca')),
+      getExercise('press-banca'),
+    );
+    assert.equal(ex.grupo, 'Empuje');
+    assert.equal(ex.restSec, 90);
+    assert.equal(ex.sets.length, 4);
+    assert.deepEqual(ex.previous, []);
+    assert.equal(resumenSesion([ex]).ejercicios, 1);
   });
 });
 

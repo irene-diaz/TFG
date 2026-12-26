@@ -3,7 +3,7 @@ import {
   calcularKcalActividad,
   resumenDia,
 } from '../domain/activity.js';
-import { activitiesApi, getToken } from '../api/client.js';
+import { activitiesApi, sessionsApi, getToken } from '../api/client.js';
 import { $id, escapeHtml, showToast } from './dom.js';
 import { hoyISO } from './render.js';
 
@@ -14,6 +14,9 @@ import { hoyISO } from './render.js';
 let actividades = [];
 let objetivoKcal = 0;
 let comidoKcal = 0;
+// Totales de sesiones de entrenamiento del dia seleccionado (Fase 3):
+// se suman al quemado sin crear filas en activities.
+let sessionTotals = { kcal: 0, minutes: 0 };
 
 function fmt(n) {
   return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -34,7 +37,14 @@ export function activitiesHtml(list = []) {
 }
 
 function renderBalance() {
-  const r = resumenDia({ objetivoKcal, comidoKcal, actividades });
+  const r = resumenDia({
+    objetivoKcal,
+    comidoKcal,
+    actividades: [
+      ...actividades,
+      ...(sessionTotals.kcal ? [{ kcal_est: sessionTotals.kcal, minutes: sessionTotals.minutes }] : []),
+    ],
+  });
   const set = (id, val) => {
     const el = $id(id);
     if (el) el.textContent = val;
@@ -74,19 +84,28 @@ export function setActivityWeight(kg) {
 async function loadActivities() {
   if (!getToken()) {
     actividades = [];
+    sessionTotals = { kcal: 0, minutes: 0 };
     renderList();
     renderBalance();
     return;
   }
   const date = $id('actDate')?.value || hoyISO();
-  try {
-    const data = await activitiesApi.listByDate(date);
-    actividades = data.activities || [];
-  } catch {
-    actividades = [];
-  }
+  const [actRes, sessRes] = await Promise.allSettled([
+    activitiesApi.listByDate(date),
+    sessionsApi.listByDate(date),
+  ]);
+  actividades = actRes.status === 'fulfilled' ? actRes.value.activities || [] : [];
+  sessionTotals =
+    sessRes.status === 'fulfilled' && sessRes.value.totals
+      ? { kcal: sessRes.value.totals.kcal || 0, minutes: sessRes.value.totals.minutes || 0 }
+      : { kcal: 0, minutes: 0 };
   renderList();
   renderBalance();
+}
+
+// Lo llama la vista de sesiones tras guardar/borrar una sesion.
+export async function refreshHoy() {
+  return loadActivities();
 }
 
 function readActivityForm() {

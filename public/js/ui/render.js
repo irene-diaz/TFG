@@ -85,9 +85,9 @@ export function macrosHtml(res, extras = {}) {
   const weight = Number(extras.weight) || (res.proteinG ? res.proteinG / 2 : 0);
   const C = 213.63; // circunferencia r=34
   const parts = [
-    { key: 'protein', name: 'Proteínas', grams: res.proteinG, kcal: proteinCal },
-    { key: 'fat', name: 'Grasas', grams: res.fatG, kcal: fatCal },
-    { key: 'carbs', name: 'Carbohidratos', grams: res.carbsG, kcal: carbsCal },
+    { key: 'protein', name: 'Proteínas', grams: res.proteinG || 0, kcal: proteinCal },
+    { key: 'fat', name: 'Grasas', grams: res.fatG || 0, kcal: fatCal },
+    { key: 'carbs', name: 'Carbohidratos', grams: res.carbsG ?? Math.round(carbsCal / 4), kcal: carbsCal },
   ];
 
   let offset = 0;

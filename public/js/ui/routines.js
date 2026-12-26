@@ -166,6 +166,7 @@ async function handleSave() {
     renderDraft();
     showToast('Rutina guardada.', 'success');
     await loadMyRoutines();
+    window.dispatchEvent(new CustomEvent('miplan-routines-changed'));
   } catch (err) {
     showToast(err.message || 'No se pudo guardar la rutina.');
   }
@@ -282,6 +283,7 @@ export function initRoutines() {
         saveDraft();
         renderDraft();
         await loadMyRoutines();
+        window.dispatchEvent(new CustomEvent('miplan-routines-changed'));
         showToast('Rutina borrada.', 'success');
       } catch (err) {
         showToast(err.message || 'No se pudo borrar la rutina.');

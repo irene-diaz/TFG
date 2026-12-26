@@ -8,6 +8,7 @@ import { initMyPlans } from './ui/myPlans.js';
 import { initReveal } from './ui/reveal.js';
 import { initActivities, setHoyDatos, setActivityWeight } from './ui/activities.js';
 import { initRoutines } from './ui/routines.js';
+import { initSessions, setSessionWeight } from './ui/sessions.js';
 import { hoyISO, macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
@@ -108,6 +109,7 @@ function renderPlan(plan, { scroll = false } = {}) {
     consumidoKcal: totalesConsumido(consumedHoy).kcal,
   });
   setActivityWeight(plan.form?.weight);
+  setSessionWeight(plan.form?.weight);
   if (resultCard) {
     resultCard.classList.remove('d-none');
     $id('weekEmpty')?.classList.add('d-none');
@@ -379,6 +381,7 @@ async function init() {
   initRestoreLastPlan();
   initActivities();
   initRoutines();
+  initSessions();
   window.addEventListener('miplan-auth-change', (e) => {
     if (e.detail?.loggedIn) loadConsumedHoy();
     else {

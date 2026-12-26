@@ -309,8 +309,8 @@
         <p class="eyebrow">Entrenar</p>
         <h2 id="entrenarTitle" class="section-title">Biblioteca y tus rutinas</h2>
         <p class="section-lead">72 ejercicios de gimnasio y de casa. Filtra, añade a tu rutina, ajusta series,
-          repeticiones y peso, y guárdala con tu cuenta. Registrar la sesión entrenamiento a entrenamiento
-          llegará en la siguiente fase.</p>
+          repeticiones y peso, y guárdala con tu cuenta. Abajo registras la sesión en directo, con descanso,
+          volumen e historial.</p>
 
         <div class="hoy-grid">
           <div class="hoy-card">
@@ -369,6 +369,92 @@
             </div>
           </div>
         </div>
+
+    <!-- SESION EN DIRECTO + HISTORIAL -->
+    <div style="margin-top:1.2rem">
+      <div class="hoy-card" id="sessionPanel">
+        <h3>Sesión en directo</h3>
+        <div id="sessionStartControls">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-5">
+              <label class="form-label" for="sessionRoutineSelect">Empezar desde una rutina</label>
+              <select id="sessionRoutineSelect" class="form-control">
+                <option value="">En blanco (sin rutina)</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="sessionLocation">Dónde entrenas</label>
+              <select id="sessionLocation" class="form-control">
+                <option value="gimnasio">Gimnasio</option>
+                <option value="casa">Casa</option>
+                <option value="mixta">Mixta</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="button" class="btn btn-primary-ink" id="sessionStartBtn">Empezar sesión</button>
+            </div>
+          </div>
+          <p class="small-muted mt-2 mb-0">Primero elige rutina (o deja «En blanco») y pulsa empezar. Podrás añadir ejercicios durante la sesión.</p>
+        </div>
+
+        <div id="sessionActive" class="d-none">
+          <div class="d-flex flex-wrap align-items-end gap-2 mb-2">
+            <div class="flex-grow-1" style="min-width:180px">
+              <label class="form-label" for="sessionName">Nombre de la sesión</label>
+              <input id="sessionName" class="form-control" type="text" maxlength="120">
+            </div>
+            <div>
+              <span class="form-label d-block">Tiempo</span>
+              <strong id="sessionClock" class="session-clock">00:00</strong>
+            </div>
+            <div style="width:110px">
+              <label class="form-label" for="sessionWeight">Tu peso (kg)</label>
+              <input id="sessionWeight" class="form-control" type="number" step="0.1" min="20" max="500" placeholder="kg">
+            </div>
+          </div>
+
+          <div id="restTimer" class="rest-timer d-none mb-3">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <strong>Descanso <span id="restClock">00:00</span></strong>
+              <div class="macro-track flex-grow-1"><span class="macro-fill fill-protein" id="restBarFill" style="width:100%"></span></div>
+              <button type="button" class="btn btn-sm btn-outline-ink" id="restPlus">+15 s</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" id="restSkip">Saltar</button>
+            </div>
+          </div>
+
+          <div id="sessionExercises"></div>
+
+          <div class="row g-2 align-items-end mt-3">
+            <div class="col-md-6">
+              <label class="form-label" for="sessionExerciseSelect">Añadir ejercicio a la sesión</label>
+              <select id="sessionExerciseSelect" class="form-control"></select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="button" class="btn btn-outline-ink" id="sessionAddExercise">+ Añadir ejercicio</button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-end gap-2 mt-3">
+            <div style="width:150px">
+              <label class="form-label" for="sessionDurationMin">Duración (min)</label>
+              <input id="sessionDurationMin" class="form-control" type="number" min="1" max="1440" placeholder="Auto">
+            </div>
+            <span id="sessionVolumePreview" class="small-muted pb-2" aria-live="polite"></span>
+            <span class="flex-grow-1"></span>
+            <button type="button" class="btn btn-outline-dark" id="sessionCancel">Cancelar</button>
+            <button type="button" class="btn btn-primary-ink" id="sessionFinish">Terminar y guardar sesión</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hoy-card mt-3">
+        <h3>Historial de sesiones</h3>
+        <div id="sessionWeek"></div>
+        <div id="sessionHistory" class="mt-2">
+          <p class="small-muted mb-0">Inicia sesión para ver tu historial.</p>
+        </div>
+      </div>
+    </div>
       </div>
     </section>
 

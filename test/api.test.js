@@ -31,7 +31,7 @@ async function waitForDb(retries = 60) {
 before(async () => {
   await waitForDb();
   await runMigrations(queryFn);
-  await pool.query('TRUNCATE users, profiles, results, activities, daily_logs, routines RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE users, profiles, results, activities, daily_logs, routines, sessions RESTART IDENTITY CASCADE');
 });
 
 after(async () => {
@@ -334,4 +334,113 @@ test('rutinas: CRUD completo con ownership y validacion', async () => {
 
   await request(app).delete(`/api/routines/${rid}`).set(authA).expect(200);
   await request(app).get('/api/routines').expect(401);
+});
+
+test('sesiones: crear calcula volumen/kcal en servidor, previous, listados por fecha/rango y ownership', async () => {
+  const tokenA = await loginToken(validUser.email, validUser.password);
+  const other = await request(app)
+    .post('/api/register')
+    .send({ email: 'quinta@example.com', password: 'secreto123' })
+    .expect(201);
+  const tokenB = other.body.token;
+  const authA = { Authorization: `Bearer ${tokenA}` };
+
+  const payload = {
+    name: 'Empuje en casa (test)',
+    routineId: null,
+    location: 'casa',
+    startedAt: '2026-01-15T17:00:00+01:00',
+    finishedAt: '2026-01-15T18:00:00+01:00',
+    weightKg: 80,
+    exercises: [
+      {
+        exerciseId: 'flexiones',
+        nombre: 'Flexiones',
+        restSec: 60,
+        sets: [
+          { kg: null, reps: 15, rpe: 8, done: true },
+          { kg: null, reps: 12, rpe: null, done: false },
+        ],
+      },
+      {
+        exerciseId: 'press-hombro-mancuernas',
+        nombre: 'Press de hombro con mancuernas',
+        sets: [{ kg: 10, reps: 10, rpe: 9, done: true }],
+      },
+    ],
+  };
+
+  const created = await request(app).post('/api/sessions').set(authA).send(payload).expect(201);
+  // Volumen solo series hechas con kg: 10x10=100. Kcal casa: MET 5.5 x 80 x 1h = 440.
+  assert.equal(Number(created.body.total_volume), 100);
+  assert.equal(created.body.kcal_est, 440);
+  assert.equal(created.body.duration_min, 60);
+  assert.equal(created.body.local_date, '2026-01-15');
+  const sid = created.body.id;
+
+  // Anterior por ejercicio: devuelve los sets hechos de la ultima sesion
+  const prev = await request(app)
+    .get('/api/sessions/previous/flexiones')
+    .set(authA)
+    .expect(200);
+  assert.deepEqual(prev.body.sets, [{ kg: null, reps: 15, rpe: 8 }]);
+  const prevEmpty = await request(app)
+    .get('/api/sessions/previous/press-banca')
+    .set(authA)
+    .expect(200);
+  assert.deepEqual(prevEmpty.body.sets, []);
+
+  // Listado por fecha (Europe/Madrid) con totales para Hoy
+  const byDate = await request(app).get('/api/sessions?date=2026-01-15').set(authA).expect(200);
+  assert.equal(byDate.body.sessions.length, 1);
+  assert.deepEqual(byDate.body.totals, { count: 1, minutes: 60, kcal: 440 });
+
+  // Rango semanal para los dots del historial
+  const range = await request(app)
+    .get('/api/sessions?from=2026-01-12&to=2026-01-18')
+    .set(authA)
+    .expect(200);
+  assert.equal(range.body.sessions.length, 1);
+  assert.equal(range.body.sessions[0].exercises, undefined);
+  assert.equal(range.body.sessions[0].exercise_count, 2);
+
+  // Ownership
+  await request(app).get(`/api/sessions/${sid}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+  await request(app).delete(`/api/sessions/${sid}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+
+  const detail = await request(app).get(`/api/sessions/${sid}`).set(authA).expect(200);
+  assert.equal(detail.body.exercises.length, 2);
+  assert.equal(detail.body.exercises[0].sets[0].done, true);
+
+  await request(app).delete(`/api/sessions/${sid}`).set(authA).expect(200);
+  await request(app).get('/api/sessions').expect(401);
+});
+
+test('sesiones: validaciones (sin ejercicios, sets vacios, fechas invalidas)', async () => {
+  const token = await loginToken(validUser.email, validUser.password);
+  const auth = { Authorization: `Bearer ${token}` };
+  const base = {
+    name: 'Test',
+    startedAt: '2026-01-15T17:00:00+01:00',
+    finishedAt: '2026-01-15T18:00:00+01:00',
+    weightKg: 80,
+    exercises: [{ exerciseId: 'flexiones', nombre: 'Flexiones', sets: [{ reps: 10, done: true }] }],
+  };
+
+  await request(app)
+    .post('/api/sessions')
+    .set(auth)
+    .send({ ...base, exercises: [] })
+    .expect(400);
+  await request(app)
+    .post('/api/sessions')
+    .set(auth)
+    .send({ ...base, exercises: [{ exerciseId: 'flexiones', nombre: 'Flexiones', sets: [] }] })
+    .expect(400);
+  await request(app)
+    .post('/api/sessions')
+    .set(auth)
+    .send({ ...base, startedAt: 'ayer' })
+    .expect(400);
+  await request(app).get('/api/sessions?date=15-01-2026').set(auth).expect(400);
 });

@@ -5,6 +5,13 @@ import { macrosHtml, menuHtml, trainingHtml, planHtml, shoppingHtml } from '../p
 import { activitiesHtml } from '../public/js/ui/activities.js';
 import { draftHtml, exerciseCardHtml, routinesListHtml } from '../public/js/ui/routines.js';
 import { getExercise } from '../public/js/domain/exercises.js';
+import {
+  activeExerciseHtml,
+  historyHtml,
+  mondayOfWeek,
+  sessionSummaryHtml,
+  weekDotsHtml,
+} from '../public/js/ui/sessions.js';
 
 const res = {
   calories: 2378,
@@ -44,6 +51,12 @@ describe('macrosHtml', () => {
     const html = macrosHtml(res);
     assert.equal((html.match(/macro-fill fill-/g) || []).length, 3);
     assert.match(html, /macro-bars/);
+  });
+
+  test('perfil incompleto (solo kcal) no pinta undefined', () => {
+    const html = macrosHtml({ calories: 2000 });
+    assert.doesNotMatch(html, /undefined/);
+    assert.doesNotMatch(html, /NaN/);
   });
 
   test('sin bmr/tdee (perfiles antiguos) no rompe ni pinta tablas vacías', () => {
@@ -153,6 +166,46 @@ describe('rutinas UI', () => {
     assert.match(html, /4 ejercicios/);
     assert.ok(!html.includes('<b>casa</b>'));
     assert.match(routinesListHtml([]), /Todavia no tienes rutinas/);
+  });
+});
+
+describe('sesiones UI', () => {
+  const ex = {
+    exerciseId: 'press-banca',
+    nombre: 'Press <b>banca</b>',
+    grupo: 'Empuje',
+    restSec: 120,
+    previous: [{ kg: 60, reps: 10, rpe: 8 }],
+    sets: [{ kg: 60, reps: 10, rpe: 8, done: true }, { kg: null, reps: null, rpe: null, done: false }],
+  };
+
+  test('activeExerciseHtml pinta sets, anterior, descanso y checkbox escapados', () => {
+    const html = activeExerciseHtml(ex, 0);
+    assert.match(html, /Anterior: 60 kg × 10/);
+    assert.match(html, /sess-done" data-ex="0" data-set="0" checked/);
+    assert.match(html, /sess-rest" data-ex="0" value="120"/);
+    assert.match(html, /sess-add-set/);
+    assert.ok(!html.includes('<b>banca</b>'));
+  });
+
+  test('historyHtml y sessionSummaryHtml', () => {
+    const html = historyHtml([
+      { id: 4, name: 'Torso', duration_min: 55, exercise_count: 3, total_volume: 2500, kcal_est: 367, local_date: '2026-01-15' },
+    ]);
+    assert.match(html, /session-view" data-id="4"/);
+    assert.match(html, /2\.500 kg/);
+    assert.match(historyHtml([]), /Todavia no hay sesiones/);
+
+    const detail = sessionSummaryHtml({ exercises: [ex] });
+    assert.match(detail, /sess-summary/);
+    assert.match(detail, /✓/);
+  });
+
+  test('weekDotsHtml marca los dias con sesion desde el lunes', () => {
+    assert.equal(mondayOfWeek('2026-01-15'), '2026-01-12'); // jueves -> lunes anterior
+    const html = weekDotsHtml(new Set(['2026-01-12', '2026-01-15']), '2026-01-12');
+    assert.equal((html.match(/week-dot done/g) || []).length, 2);
+    assert.match(html, />L</);
   });
 });
 

@@ -74,6 +74,16 @@ export const routinesApi = {
   remove: (id) => apiRequest(`/routines/${id}`, { method: 'DELETE', auth: true }),
 };
 
+export const sessionsApi = {
+  create: (payload) => apiRequest('/sessions', { method: 'POST', body: payload, auth: true }),
+  listRecent: () => apiRequest('/sessions', { auth: true }),
+  listByDate: (date) => apiRequest(`/sessions?date=${date}`, { auth: true }),
+  listRange: (from, to) => apiRequest(`/sessions?from=${from}&to=${to}`, { auth: true }),
+  previous: (exerciseId) => apiRequest(`/sessions/previous/${exerciseId}`, { auth: true }),
+  get: (id) => apiRequest(`/sessions/${id}`, { auth: true }),
+  remove: (id) => apiRequest(`/sessions/${id}`, { method: 'DELETE', auth: true }),
+};
+
 export const resultsApi = {
   create: (payload) => apiRequest('/results', { method: 'POST', body: payload, auth: true }),
   list: (page = 1, perPage = 20) =>
