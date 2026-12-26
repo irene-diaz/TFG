@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 
 import { macrosHtml, menuHtml, trainingHtml, planHtml, shoppingHtml } from '../public/js/ui/render.js';
 import { activitiesHtml } from '../public/js/ui/activities.js';
-import { draftHtml, exerciseCardHtml, routinesListHtml } from '../public/js/ui/routines.js';
+import {
+  decodeRoutineShare,
+  draftHtml,
+  encodeRoutineShare,
+  exerciseCardHtml,
+  normalizeImportedRoutine,
+  routinesListHtml,
+} from '../public/js/ui/routines.js';
 import { getExercise } from '../public/js/domain/exercises.js';
 import {
   activeExerciseHtml,
@@ -244,6 +251,64 @@ describe('progreso UI', () => {
     const bars = weekVolumeHtml([{ semana: '2026-01-05', volumen: 1000 }, { semana: '2026-01-12', volumen: 0 }]);
     assert.match(bars, /week-bars/);
     assert.match(bars, /height:100%/);
+  });
+});
+
+describe('compartir rutinas (Fase 7)', () => {
+  const routine = {
+    name: 'Tirón en casa ñandú',
+    location: 'casa',
+    exercises: [
+      { exerciseId: 'remo-banda', nombre: 'Remo con banda elástica', sets: 3, reps: '12-15', weightKg: null },
+      { exerciseId: 'curl-mancuernas', nombre: 'Curl con mancuernas', sets: 99, reps: 12, weightKg: 7.5 },
+    ],
+  };
+
+  test('encode/decode roundtrip conserva nombre con unicode y normaliza sets', () => {
+    const decoded = decodeRoutineShare(encodeRoutineShare(routine));
+    assert.equal(decoded.name, 'Tirón en casa ñandú');
+    assert.equal(decoded.location, 'casa');
+    assert.equal(decoded.exercises.length, 2);
+    assert.equal(decoded.exercises[1].sets, 10); // clamp 1..10
+    assert.equal(decoded.exercises[1].reps, '12');
+  });
+
+  test('decode invalido -> null y normalize valida estructura', () => {
+    assert.equal(decodeRoutineShare('esto-no-es-valido!!!'), null);
+    assert.equal(decodeRoutineShare(''), null);
+    assert.equal(normalizeImportedRoutine(null), null);
+    assert.equal(normalizeImportedRoutine({ name: 'X' }), null);
+    assert.equal(
+      normalizeImportedRoutine({ exercises: [{ exerciseId: 'MAL ID', nombre: 'X', sets: 3 }] }),
+      null,
+    );
+    const ok = normalizeImportedRoutine({ exercises: [{ exerciseId: 'flexiones', nombre: 'Flexiones', sets: 'x' }] });
+    assert.equal(ok.name, 'Rutina importada');
+    assert.equal(ok.exercises[0].sets, 3);
+    assert.equal(ok.exercises[0].weightKg, null);
+  });
+
+  test('routinesListHtml incluye botones exportar y compartir', () => {
+    const html = routinesListHtml([{ id: 9, name: 'R', location: 'casa', exercise_count: 2 }]);
+    assert.match(html, /routine-export" data-id="9"/);
+    assert.match(html, /routine-share" data-id="9"/);
+  });
+});
+
+describe('PWA (Fase 7)', () => {
+  test('manifest valido con iconos y sw sin cachear la API', async () => {
+    const fs = await import('node:fs');
+    const manifest = JSON.parse(fs.readFileSync(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
+    assert.equal(manifest.display, 'standalone');
+    assert.equal(manifest.theme_color, '#0b1220');
+    assert.ok(manifest.icons.some((i) => i.sizes === '192x192'));
+    assert.ok(manifest.icons.some((i) => i.sizes === '512x512'));
+    for (const icon of manifest.icons) {
+      assert.ok(fs.existsSync(new URL(`../public${icon.src}`, import.meta.url)), icon.src);
+    }
+    const sw = fs.readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+    assert.match(sw, /startsWith\('\/api\/'\)/);
+    assert.match(sw, /miplan-v1/);
   });
 });
 

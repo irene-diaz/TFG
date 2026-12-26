@@ -184,6 +184,16 @@ function startRest(seconds) {
   renderRest();
 }
 
+function notifyRestEnd() {
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('Descanso terminado', { body: 'A por la siguiente serie.', tag: 'miplan-rest', icon: '/icons/icon-192.png' });
+    }
+  } catch {
+    /* notificaciones no disponibles */
+  }
+}
+
 function tickClock() {
   if (!active) return;
   const elapsedSec = Math.max(0, Math.floor((Date.now() - new Date(active.startedAt)) / 1000));
@@ -195,6 +205,7 @@ function tickClock() {
     active.restEndsAt = null;
     persistActive();
     beep();
+    notifyRestEnd();
     showToast('Descanso terminado. A por la siguiente serie.', 'success');
   }
   renderRest();
@@ -444,6 +455,25 @@ export function initSessions() {
     persistActive();
     renderActive();
   });
+  const notifyBtn = $id('restNotifyBtn');
+  if (notifyBtn && 'Notification' in window) {
+    if (Notification.permission === 'granted') {
+      notifyBtn.textContent = 'Avisos activados';
+      notifyBtn.disabled = true;
+    }
+    notifyBtn.classList.remove('d-none');
+    notifyBtn.addEventListener('click', async () => {
+      const perm = await Notification.requestPermission().catch(() => 'denied');
+      if (perm === 'granted') {
+        notifyBtn.textContent = 'Avisos activados';
+        notifyBtn.disabled = true;
+        showToast('Te avisaré cuando termine cada descanso.', 'success');
+      } else {
+        showToast('Sin permiso de notificaciones: seguiremos avisando con sonido y en pantalla.');
+      }
+    });
+  }
+
   $id('restSkip')?.addEventListener('click', () => {
     if (!active) return;
     active.restEndsAt = null;

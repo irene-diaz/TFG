@@ -387,7 +387,29 @@ function initRestoreLastPlan() {
   if (plan) renderPlan(plan);
 }
 
+// PWA (Fase 7): registra el service worker y ofrece instalar la app
+// cuando el navegador dispara beforeinstallprompt.
+function initPwa() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    $id('installAppItem')?.classList.remove('d-none');
+  });
+  $id('installAppBtn')?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    $id('installAppItem')?.classList.add('d-none');
+  });
+}
+
 async function init() {
+  initPwa();
   foodDataCache = await loadFoodData();
   initReveal();
   initNav();

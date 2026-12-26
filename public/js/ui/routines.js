@@ -76,10 +76,107 @@ export function routinesListHtml(list = []) {
       const lugar = { gimnasio: 'Gimnasio', casa: 'Casa', mixta: 'Mixta' }[r.location] || r.location;
       return `<div class="routine-row"><span class="routine-info"><strong>${escapeHtml(r.name)}</strong>` +
         `<span class="ex-meta">${r.exercise_count} ejercicios · ${lugar}${fecha ? ` · ${fecha}` : ''}</span></span>` +
-        `<span class="d-flex gap-2"><button type="button" class="btn btn-sm btn-primary-ink routine-load" data-id="${r.id}">Editar</button>` +
+        `<span class="d-flex gap-2 flex-wrap"><button type="button" class="btn btn-sm btn-outline-ink routine-export" data-id="${r.id}">Exportar</button>` +
+        `<button type="button" class="btn btn-sm btn-outline-ink routine-share" data-id="${r.id}">Compartir</button>` +
+        `<button type="button" class="btn btn-sm btn-primary-ink routine-load" data-id="${r.id}">Editar</button>` +
         `<button type="button" class="btn btn-sm btn-outline-dark routine-delete" data-id="${r.id}">Borrar</button></span></div>`;
     })
     .join('');
+}
+
+// --- Compartir / importar rutinas (Fase 7) ---
+// El enlace lleva la rutina codificada (base64url del JSON) en el hash:
+// sin servidor de por medio y sin tocar la BD de quien la abre.
+
+export function normalizeImportedRoutine(input) {
+  if (!input || typeof input !== 'object' || !Array.isArray(input.exercises)) return null;
+  if (input.exercises.length < 1 || input.exercises.length > 30) return null;
+  const exercises = [];
+  for (const e of input.exercises) {
+    if (!e || typeof e !== 'object') return null;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(e.exerciseId || ''))) return null;
+    const nombre = String(e.nombre || '').trim().slice(0, 100);
+    if (!nombre) return null;
+    const setsNum = Math.trunc(Number(e.sets));
+    exercises.push({
+      exerciseId: String(e.exerciseId),
+      nombre,
+      sets: Number.isFinite(setsNum) ? Math.min(10, Math.max(1, setsNum)) : 3,
+      reps: String(e.reps ?? '10').slice(0, 20) || '10',
+      weightKg: Number(e.weightKg) >= 0 && e.weightKg !== null && e.weightKg !== '' ? Number(e.weightKg) : null,
+    });
+  }
+  const location = ['gimnasio', 'casa', 'mixta'].includes(input.location) ? input.location : 'gimnasio';
+  const name = String(input.name || 'Rutina importada').trim().slice(0, 80) || 'Rutina importada';
+  return { name, location, exercises };
+}
+
+export function encodeRoutineShare(routine) {
+  const payload = JSON.stringify({
+    name: routine.name,
+    location: routine.location,
+    exercises: routine.exercises,
+  });
+  const bytes = new TextEncoder().encode(payload);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+export function decodeRoutineShare(code) {
+  try {
+    if (!code || code.length > 30000) return null;
+    const b64 = code.replaceAll('-', '+').replaceAll('_', '/');
+    const padded = b64.padEnd(Math.ceil(b64.length / 4) * 4, '=');
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return normalizeImportedRoutine(JSON.parse(new TextDecoder().decode(bytes)));
+  } catch {
+    return null;
+  }
+}
+
+function downloadRoutineJson(routine) {
+  const slug =
+    routine.name
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'rutina';
+  const blob = new Blob(
+    [JSON.stringify({ name: routine.name, location: routine.location, exercises: routine.exercises }, null, 2)],
+    { type: 'application/json' },
+  );
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${slug}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function shareRoutine(id) {
+  try {
+    const routine = await routinesApi.get(id);
+    const url = `${window.location.origin}${window.location.pathname}#/rutina/${encodeRoutineShare(routine)}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: routine.name, url });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    await navigator.clipboard.writeText(url);
+    showToast('Enlace para compartir copiado. Quien lo abra verá esta rutina en el creador.', 'success');
+  } catch (err) {
+    showToast(err.message || 'No se pudo compartir la rutina.');
+  }
 }
 
 function renderLibrary() {
@@ -177,6 +274,19 @@ export function initRoutines() {
   if (!section) return;
   loadDraft();
 
+  // Enlace compartido #/rutina/<codigo>: carga la rutina en el creador.
+  if (window.location.hash.startsWith('#/rutina/')) {
+    const shared = decodeRoutineShare(window.location.hash.slice('#/rutina/'.length));
+    if (shared) {
+      draft = { name: shared.name, location: shared.location, editingId: null, entries: shared.exercises };
+      saveDraft();
+      showToast(`Rutina compartida cargada (${shared.exercises.length} ejercicios): revísala y guárdala.`, 'success');
+    } else {
+      showToast('El enlace de rutina compartida no es valido.');
+    }
+    window.history.replaceState(null, '', `${window.location.pathname}#entrenar`);
+  }
+
   const groupSelect = $id('exGroup');
   if (groupSelect) {
     groupSelect.innerHTML =
@@ -253,7 +363,40 @@ export function initRoutines() {
     renderDraft();
   });
 
+  $id('routineImportFile')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const normalized = normalizeImportedRoutine(parsed);
+      if (!normalized) return showToast('Ese archivo no es una rutina valida.');
+      draft = { name: normalized.name, location: normalized.location, editingId: null, entries: normalized.exercises };
+      if ($id('routineName')) $id('routineName').value = draft.name;
+      if ($id('routineLocation')) $id('routineLocation').value = draft.location;
+      saveDraft();
+      renderDraft();
+      showToast('Rutina importada en el creador: revísala y guárdala.', 'success');
+    } catch {
+      showToast('No se pudo leer el archivo de rutina.');
+    }
+  });
+
   $id('myRoutines')?.addEventListener('click', async (e) => {
+    const exportBtn = e.target.closest('.routine-export');
+    const shareBtn = e.target.closest('.routine-share');
+    if (exportBtn) {
+      try {
+        downloadRoutineJson(await routinesApi.get(exportBtn.dataset.id));
+      } catch (err) {
+        showToast(err.message || 'No se pudo exportar la rutina.');
+      }
+      return;
+    }
+    if (shareBtn) {
+      await shareRoutine(shareBtn.dataset.id);
+      return;
+    }
     const loadBtn = e.target.closest('.routine-load');
     const deleteBtn = e.target.closest('.routine-delete');
     if (loadBtn) {
