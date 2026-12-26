@@ -9,6 +9,7 @@ import { initReveal } from './ui/reveal.js';
 import { initActivities, setHoyDatos, setActivityWeight } from './ui/activities.js';
 import { initRoutines } from './ui/routines.js';
 import { initSessions, setSessionWeight } from './ui/sessions.js';
+import { initRoutineGenerator } from './ui/routineGenerator.js';
 import { hoyISO, macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
@@ -382,6 +383,7 @@ async function init() {
   initActivities();
   initRoutines();
   initSessions();
+  initRoutineGenerator();
   window.addEventListener('miplan-auth-change', (e) => {
     if (e.detail?.loggedIn) loadConsumedHoy();
     else {

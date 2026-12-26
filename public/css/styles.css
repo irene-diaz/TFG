@@ -556,6 +556,15 @@ body::after {
 }
 .routine-info strong { display: block; }
 
+/* ---------- Generador de rutinas (Fase 4) ---------- */
+.gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem; }
+.gen-card { background: var(--card-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.gen-card h4 { font-size: 1rem; margin-bottom: 0.55rem; }
+.gen-card ul { list-style: none; margin: 0; padding: 0; }
+.gen-card li { display: flex; justify-content: space-between; gap: 0.7rem; padding: 0.32rem 0; border-bottom: 1px dashed var(--line); font-size: 0.88rem; }
+.gen-card li:last-child { border-bottom: 0; }
+.gen-card li strong { color: var(--accent-2); white-space: nowrap; }
+
 /* ---------- Sesion en directo + historial ---------- */
 .session-clock { font-family: "Archivo", sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--accent); }
 .sess-exercise {

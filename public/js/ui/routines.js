@@ -294,5 +294,8 @@ export function initRoutines() {
   window.addEventListener('miplan-auth-change', () => {
     loadMyRoutines();
   });
+  window.addEventListener('miplan-routines-changed', () => {
+    loadMyRoutines();
+  });
   loadMyRoutines();
 }

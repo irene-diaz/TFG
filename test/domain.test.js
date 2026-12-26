@@ -33,6 +33,7 @@ import {
   resumenSesion,
   setsDesdeEntrada,
 } from '../public/js/domain/sessions.js';
+import { generarRutinaSemana } from '../public/js/domain/routineGenerator.js';
 import { generarPlanEntrenamiento } from '../public/js/domain/training.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -310,6 +311,73 @@ describe('sesiones (volumen, kcal y conversion rutina->sets)', () => {
     assert.equal(ex.sets.length, 4);
     assert.deepEqual(ex.previous, []);
     assert.equal(resumenSesion([ex]).ejercicios, 1);
+  });
+});
+
+describe('generador de rutina semanal', () => {
+  test('auto con 4 dias genera Torso/Pierna x2 con 4 rutinas', () => {
+    const { split, rutinas } = generarRutinaSemana({ dias: 4, ubicacion: 'gimnasio' });
+    assert.equal(split, 'Torso / Pierna');
+    assert.equal(rutinas.length, 4);
+    assert.match(rutinas[0].name, /Torso/);
+    assert.match(rutinas[1].name, /Pierna/);
+    assert.equal(rutinas[0].location, 'gimnasio');
+    assert.ok(rutinas.every((r) => r.exercises.length === 5)); // intermedio
+  });
+
+  test('auto con 1-3 dias es full body; con 6 es PPL x2', () => {
+    assert.equal(generarRutinaSemana({ dias: 1 }).split, 'Full body');
+    assert.equal(generarRutinaSemana({ dias: 3 }).rutinas.length, 3);
+    const seis = generarRutinaSemana({ dias: 6, preferencia: 'ppl' });
+    assert.equal(seis.split, 'Push / Pull / Legs');
+    assert.match(seis.rutinas[3].name, /Empuje 2/);
+  });
+
+  test('casa sin material: solo ejercicios de peso corporal/muebles', () => {
+    const { rutinas } = generarRutinaSemana({
+      dias: 3,
+      ubicacion: 'casa',
+      equipCasa: 'sin-material',
+      preferencia: 'fullbody',
+    });
+    const permitidos = new Set(['Peso corporal', 'Banco o silla', 'Mesa o barra baja']);
+    for (const r of rutinas) {
+      assert.equal(r.location, 'casa');
+      for (const e of r.exercises) {
+        assert.ok(permitidos.has(getExercise(e.exerciseId).equipo), `${e.nombre}: ${getExercise(e.exerciseId).equipo}`);
+      }
+    }
+  });
+
+  test('sin ejercicios repetidos dentro de una sesion y nivel ajusta el volumen', () => {
+    const principiante = generarRutinaSemana({ dias: 2, nivel: 'principiante' });
+    assert.equal(principiante.rutinas[0].exercises.length, 4);
+    const avanzado = generarRutinaSemana({ dias: 2, nivel: 'avanzado' });
+    assert.equal(avanzado.rutinas[0].exercises.length, 6);
+    for (const r of avanzado.rutinas) {
+      assert.equal(new Set(r.exercises.map((e) => e.exerciseId)).size, r.exercises.length);
+    }
+  });
+
+  test('objetivo manda en las reps salvo ejercicios cronometrados', () => {
+    const esCronometrado = (e) => /(?:s|min)$/.test(String(getExercise(e.exerciseId).reps).trim());
+    const perder = generarRutinaSemana({ dias: 1, objetivo: 'loss' });
+    assert.ok(
+      perder.rutinas[0].exercises.every((e) => esCronometrado(e) || e.reps === '12-15'),
+    );
+    const ganar = generarRutinaSemana({ dias: 1, objetivo: 'gain' });
+    assert.ok(
+      ganar.rutinas[0].exercises.every(
+        (e) => (esCronometrado(e) || e.reps === '8-12') && e.sets >= 3,
+      ),
+    );
+    // Una plancha generada conserva segundos, no reps inventadas
+    const casa = generarRutinaSemana({ dias: 3, ubicacion: 'casa', equipCasa: 'sin-material' });
+    for (const r of casa.rutinas) {
+      for (const e of r.exercises) {
+        if (getExercise(e.exerciseId).reps.includes(' s')) assert.match(e.reps, /s$/);
+      }
+    }
   });
 });
 

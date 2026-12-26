@@ -312,6 +312,70 @@
           repeticiones y peso, y guárdala con tu cuenta. Abajo registras la sesión en directo, con descanso,
           volumen e historial.</p>
 
+        <div class="hoy-card mb-3">
+          <h3>Generador de rutina semanal</h3>
+          <p class="small-muted">Responde esto y te monto la semana. Luego la guardas en «Mis rutinas» o la ajustas
+            a mano con el creador de abajo.</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <span class="form-label d-block">Días por semana</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Días por semana">
+                <label class="segmented-opt"><input type="radio" name="genDays" value="1" class="visually-hidden"><span>1</span></label>
+                <label class="segmented-opt"><input type="radio" name="genDays" value="2" class="visually-hidden"><span>2</span></label>
+                <label class="segmented-opt"><input type="radio" name="genDays" value="3" class="visually-hidden" checked><span>3</span></label>
+                <label class="segmented-opt"><input type="radio" name="genDays" value="4" class="visually-hidden"><span>4</span></label>
+                <label class="segmented-opt"><input type="radio" name="genDays" value="5" class="visually-hidden"><span>5</span></label>
+                <label class="segmented-opt"><input type="radio" name="genDays" value="6" class="visually-hidden"><span>6</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <span class="form-label d-block">Objetivo</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Objetivo del entrenamiento">
+                <label class="segmented-opt"><input type="radio" name="genGoal" value="loss" class="visually-hidden"><span>Perder</span></label>
+                <label class="segmented-opt"><input type="radio" name="genGoal" value="maintain" class="visually-hidden" checked><span>Mantener</span></label>
+                <label class="segmented-opt"><input type="radio" name="genGoal" value="gain" class="visually-hidden"><span>Ganar</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <span class="form-label d-block">Nivel</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Nivel">
+                <label class="segmented-opt"><input type="radio" name="genLevel" value="principiante" class="visually-hidden"><span>Principiante</span></label>
+                <label class="segmented-opt"><input type="radio" name="genLevel" value="intermedio" class="visually-hidden" checked><span>Intermedio</span></label>
+                <label class="segmented-opt"><input type="radio" name="genLevel" value="avanzado" class="visually-hidden"><span>Avanzado</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <span class="form-label d-block">Dónde entrenas</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Ubicación">
+                <label class="segmented-opt"><input type="radio" name="genLocation" value="gimnasio" class="visually-hidden" checked><span>Gimnasio</span></label>
+                <label class="segmented-opt"><input type="radio" name="genLocation" value="casa" class="visually-hidden"><span>Casa</span></label>
+                <label class="segmented-opt"><input type="radio" name="genLocation" value="mixta" class="visually-hidden"><span>Mixta</span></label>
+              </div>
+            </div>
+            <div class="col-md-4 d-none" id="genEquipWrap">
+              <span class="form-label d-block">En casa tienes</span>
+              <div class="segmented segmented-compact" role="radiogroup" aria-label="Equipamiento en casa">
+                <label class="segmented-opt"><input type="radio" name="genEquip" value="sin-material" class="visually-hidden"><span>Sin material</span></label>
+                <label class="segmented-opt"><input type="radio" name="genEquip" value="con-material" class="visually-hidden" checked><span>Mancuernas/bandas</span></label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="genSplit">Reparto preferido</label>
+              <select id="genSplit" class="form-control">
+                <option value="auto">Automático (según días)</option>
+                <option value="fullbody">Full body</option>
+                <option value="ppl">Push / Pull / Legs</option>
+                <option value="torso-pierna">Torso / Pierna</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap mt-3">
+            <button type="button" class="btn btn-primary-ink" id="genGenerate">Generar mi semana</button>
+            <button type="button" class="btn btn-outline-ink" id="genSaveAll" disabled>Guardar todas en Mis rutinas</button>
+          </div>
+          <div id="generatedWeek" class="mt-3"></div>
+        </div>
+
         <div class="hoy-grid">
           <div class="hoy-card">
             <h3>Biblioteca de ejercicios</h3>

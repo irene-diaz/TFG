@@ -12,6 +12,7 @@ import {
   sessionSummaryHtml,
   weekDotsHtml,
 } from '../public/js/ui/sessions.js';
+import { generatedHtml } from '../public/js/ui/routineGenerator.js';
 
 const res = {
   calories: 2378,
@@ -206,6 +207,18 @@ describe('sesiones UI', () => {
     const html = weekDotsHtml(new Set(['2026-01-12', '2026-01-15']), '2026-01-12');
     assert.equal((html.match(/week-dot done/g) || []).length, 2);
     assert.match(html, />L</);
+  });
+});
+
+describe('generatedHtml', () => {
+  test('pinta una card por rutina con ejercicios y series x reps escapados', () => {
+    const html = generatedHtml([
+      { name: 'Día 1 · <b>Full</b>', exercises: [{ nombre: 'Sentadilla <i>x</i>', sets: 4, reps: '8-12' }] },
+    ]);
+    assert.match(html, /gen-card/);
+    assert.match(html, /4×8-12/);
+    assert.ok(!html.includes('<b>Full</b>'));
+    assert.equal(generatedHtml([]), '');
   });
 });
 
