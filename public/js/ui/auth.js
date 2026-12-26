@@ -2,6 +2,7 @@ import { authApi, profileApi, getToken, saveToken, clearToken } from '../api/cli
 import { $id, showToast, closeModal } from './dom.js';
 import { macrosHtml } from './render.js';
 import { setHoyDatos, setActivityWeight } from './activities.js';
+import { setProgresoContext } from './progress.js';
 
 // Muestra/oculta los botones de Entrar/Registrarse y el item de logout
 // en la navbar segun haya sesion iniciada o no.
@@ -82,6 +83,7 @@ async function loadProfileToUI() {
       }
       if (macrosList) macrosList.innerHTML = macrosHtml(macros);
       setHoyDatos({ objetivoKcal: macros.calories });
+      setProgresoContext({ objetivo: json.data?.form?.goal, kcalActual: macros.calories });
       if (macros.proteinG) setActivityWeight(macros.proteinG / 2);
       if (resultCard) {
         resultCard.classList.remove('d-none');

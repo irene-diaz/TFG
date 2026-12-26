@@ -11,6 +11,7 @@ const { createActivitiesRouter } = require('./routes/activities');
 const { createDailyLogsRouter } = require('./routes/dailyLogs');
 const { createRoutinesRouter } = require('./routes/routines');
 const { createSessionsRouter } = require('./routes/sessions');
+const { createWeightLogsRouter } = require('./routes/weightLogs');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 function createApp({ query = poolQuery } = {}) {
@@ -77,6 +78,7 @@ function createApp({ query = poolQuery } = {}) {
   app.use('/api', createDailyLogsRouter({ query }));
   app.use('/api', createRoutinesRouter({ query }));
   app.use('/api', createSessionsRouter({ query }));
+  app.use('/api', createWeightLogsRouter({ query }));
 
   app.use('/api', notFound);
   app.use(errorHandler);

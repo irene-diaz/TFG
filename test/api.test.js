@@ -31,7 +31,7 @@ async function waitForDb(retries = 60) {
 before(async () => {
   await waitForDb();
   await runMigrations(queryFn);
-  await pool.query('TRUNCATE users, profiles, results, activities, daily_logs, routines, sessions RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE users, profiles, results, activities, daily_logs, routines, sessions, weight_logs RESTART IDENTITY CASCADE');
 });
 
 after(async () => {
@@ -443,4 +443,51 @@ test('sesiones: validaciones (sin ejercicios, sets vacios, fechas invalidas)', a
     .send({ ...base, startedAt: 'ayer' })
     .expect(400);
   await request(app).get('/api/sessions?date=15-01-2026').set(auth).expect(400);
+});
+
+test('weight-logs: upsert por fecha, ownership, validacion y listed por fecha recorre sessions con ejercicios', async () => {
+  const tokenA = await loginToken(validUser.email, validUser.password);
+  const other = await request(app)
+    .post('/api/register')
+    .send({ email: 'sexta@example.com', password: 'secreto123' })
+    .expect(201);
+  const tokenB = other.body.token;
+  const authA = { Authorization: `Bearer ${tokenA}` };
+
+  const first = await request(app)
+    .post('/api/weight-logs')
+    .set(authA)
+    .send({ weightKg: 80.5, loggedOn: '2026-01-10' })
+    .expect(201);
+  assert.equal(first.body.logged_on, '2026-01-10');
+  assert.equal(first.body.weight_kg, 80.5);
+
+  // Upsert mismo dia: sustituye, no duplica
+  const second = await request(app)
+    .post('/api/weight-logs')
+    .set(authA)
+    .send({ weightKg: 80.1, loggedOn: '2026-01-10' })
+    .expect(201);
+  assert.equal(second.body.id, first.body.id);
+
+  await request(app).post('/api/weight-logs').set(authA).send({ weightKg: 79.8, loggedOn: '2026-01-17' }).expect(201);
+
+  const list = await request(app).get('/api/weight-logs').set(authA).expect(200);
+  assert.equal(list.body.logs.length, 2);
+  assert.equal(list.body.logs[0].logged_on, '2026-01-17'); // desc
+
+  const listB = await request(app).get('/api/weight-logs').set('Authorization', `Bearer ${tokenB}`).expect(200);
+  assert.equal(listB.body.logs.length, 0);
+  await request(app).delete(`/api/weight-logs/${first.body.id}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+
+  await request(app).post('/api/weight-logs').set(authA).send({ weightKg: 5, loggedOn: '2026-01-18' }).expect(400);
+  await request(app).post('/api/weight-logs').set(authA).send({ weightKg: 80, loggedOn: '18-01-2026' }).expect(400);
+  await request(app).get('/api/weight-logs').expect(401);
+
+  await request(app).delete(`/api/weight-logs/${first.body.id}`).set(authA).expect(200);
+
+  // withExercises devuelve sesiones con detalle (para records/volumen de Progreso)
+  const withEx = await request(app).get('/api/sessions?withExercises=1').set(authA).expect(200);
+  assert.ok(Array.isArray(withEx.body.sessions));
+  if (withEx.body.sessions.length) assert.ok(Array.isArray(withEx.body.sessions[0].exercises));
 });

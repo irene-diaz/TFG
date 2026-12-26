@@ -161,6 +161,14 @@ function createSessionsRouter({ query }) {
     asyncHandler(async (req, res) => {
       const { date, from, to } = req.query;
 
+      if (req.query.withExercises === '1') {
+        const { rows } = await query(
+          `SELECT ${FULL_COLS} FROM sessions WHERE user_id = $1 ORDER BY finished_at DESC LIMIT 100`,
+          [req.user.id],
+        );
+        return res.json({ sessions: rows.map((r) => sessionRow(r)) });
+      }
+
       if (date) {
         if (!isValidDate(date)) return res.status(400).json({ error: 'Fecha invalida (AAAA-MM-DD)' });
         const { rows } = await query(

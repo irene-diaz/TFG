@@ -13,6 +13,7 @@ import {
   weekDotsHtml,
 } from '../public/js/ui/sessions.js';
 import { generatedHtml } from '../public/js/ui/routineGenerator.js';
+import { recordsHtml, weekVolumeHtml, weightChartHtml } from '../public/js/ui/progress.js';
 
 const res = {
   calories: 2378,
@@ -219,6 +220,30 @@ describe('generatedHtml', () => {
     assert.match(html, /4×8-12/);
     assert.ok(!html.includes('<b>Full</b>'));
     assert.equal(generatedHtml([]), '');
+  });
+});
+
+describe('progreso UI', () => {
+  test('weightChartHtml pinta polyline con puntos y textos escapados', () => {
+    const html = weightChartHtml([
+      { logged_on: '2026-01-01', weight_kg: 80 },
+      { logged_on: '2026-01-08', weight_kg: 79.5 },
+    ]);
+    assert.match(html, /weight-chart/);
+    assert.match(html, /<polyline/);
+    assert.match(weightChartHtml([]), /Registra al menos 2 pesos/);
+  });
+
+  test('recordsHtml y weekVolumeHtml', () => {
+    assert.match(
+      recordsHtml([{ nombre: 'Press <b>x</b>', maxKg: 60, maxVolumenSet: 600 }]),
+      /600 kg/,
+    );
+    assert.ok(!recordsHtml([{ nombre: 'Press <b>x</b>', maxKg: 60, maxVolumenSet: 600 }]).includes('<b>x</b>'));
+    assert.match(recordsHtml([]), /records por ejercicio/);
+    const bars = weekVolumeHtml([{ semana: '2026-01-05', volumen: 1000 }, { semana: '2026-01-12', volumen: 0 }]);
+    assert.match(bars, /week-bars/);
+    assert.match(bars, /height:100%/);
   });
 });
 

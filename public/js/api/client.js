@@ -80,8 +80,15 @@ export const sessionsApi = {
   listByDate: (date) => apiRequest(`/sessions?date=${date}`, { auth: true }),
   listRange: (from, to) => apiRequest(`/sessions?from=${from}&to=${to}`, { auth: true }),
   previous: (exerciseId) => apiRequest(`/sessions/previous/${exerciseId}`, { auth: true }),
+  listWithExercises: () => apiRequest('/sessions?withExercises=1', { auth: true }),
   get: (id) => apiRequest(`/sessions/${id}`, { auth: true }),
   remove: (id) => apiRequest(`/sessions/${id}`, { method: 'DELETE', auth: true }),
+};
+
+export const weightApi = {
+  upsert: (payload) => apiRequest('/weight-logs', { method: 'POST', body: payload, auth: true }),
+  list: (limit = 90) => apiRequest(`/weight-logs?limit=${limit}`, { auth: true }),
+  remove: (id) => apiRequest(`/weight-logs/${id}`, { method: 'DELETE', auth: true }),
 };
 
 export const resultsApi = {

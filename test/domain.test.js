@@ -36,6 +36,13 @@ import {
   setsDesdeEntrada,
 } from '../public/js/domain/sessions.js';
 import { generarRutinaSemana } from '../public/js/domain/routineGenerator.js';
+import {
+  rachaActiva,
+  recordsPersonales,
+  sugerenciaAjuste,
+  tendenciaPeso,
+  volumenPorSemana,
+} from '../public/js/domain/progress.js';
 import { generarPlanEntrenamiento } from '../public/js/domain/training.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -465,6 +472,82 @@ describe('foodData ampliado y filtros (Fase 5)', () => {
     assert.equal(pollo.veces, 2);
     assert.equal(arroz.cantidad, 160);
     assert.deepEqual(generarListaCompra(menu, null), []);
+  });
+});
+
+describe('progreso (tendencia, ajuste, records, volumen, racha)', () => {
+  const log = (fecha, kg) => ({ logged_on: fecha, weight_kg: kg });
+
+  test('tendenciaPeso calcula la pendiente semanal por regresion', () => {
+    // -0.5 kg/semana exacto en 15 dias, 4 registros
+    const t = tendenciaPeso([
+      log('2026-01-01', 80),
+      log('2026-01-06', 79.6),
+      log('2026-01-11', 79.3),
+      log('2026-01-16', 78.9),
+    ]);
+    assert.ok(t.pendienteKgSemana < -0.4 && t.pendienteKgSemana > -0.6, JSON.stringify(t));
+    assert.equal(t.dias, 15);
+    assert.equal(tendenciaPeso([log('2026-01-01', 80)]), null);
+    assert.equal(tendenciaPeso([]), null);
+  });
+
+  test('sugerenciaAjuste: datos insuficientes manda primero', () => {
+    const s = sugerenciaAjuste({
+      logs: [log('2026-01-01', 80), log('2026-01-03', 79.8)],
+      objetivo: 'loss',
+      kcalActual: 2000,
+    });
+    assert.equal(s.accion, 'datos-insuficientes');
+  });
+
+  test('sugerenciaAjuste: perder estancado baja 5%, buen ritmo mantiene', () => {
+    const plano = [log('2026-01-01', 80), log('2026-01-08', 80), log('2026-01-15', 79.9), log('2026-01-22', 80)];
+    const s1 = sugerenciaAjuste({ logs: plano, objetivo: 'loss', kcalActual: 2000 });
+    assert.equal(s1.accion, 'bajar');
+    assert.equal(s1.kcalSugerida, 1900);
+
+    const bajando = [log('2026-01-01', 80), log('2026-01-08', 79.5), log('2026-01-15', 79), log('2026-01-22', 78.5)];
+    const s2 = sugerenciaAjuste({ logs: bajando, objetivo: 'loss', kcalActual: 2000 });
+    assert.equal(s2.accion, 'mantener');
+  });
+
+  test('sugerenciaAjuste: ganar sin subir sube 5%, mantener inestable corrige y nunca <1200', () => {
+    const plano = [log('2026-01-01', 70), log('2026-01-08', 70), log('2026-01-15', 70.1), log('2026-01-22', 70)];
+    assert.equal(sugerenciaAjuste({ logs: plano, objetivo: 'gain', kcalActual: 3000 }).accion, 'subir');
+    const subiendo = [log('2026-01-01', 70), log('2026-01-08', 70.4), log('2026-01-15', 70.8), log('2026-01-22', 71.2)];
+    const s = sugerenciaAjuste({ logs: subiendo, objetivo: 'maintain', kcalActual: 1100 });
+    assert.equal(s.accion, 'bajar');
+    assert.equal(s.kcalSugerida, 1200);
+  });
+
+  test('recordsPersonales: max kg y volumen de serie solo con hechas', () => {
+    const records = recordsPersonales([
+      {
+        exercises: [
+          { exerciseId: 'press-banca', nombre: 'Press banca', sets: [{ kg: 60, reps: 10, done: true }, { kg: 70, reps: 5, done: false }] },
+          { exerciseId: 'flexiones', nombre: 'Flexiones', sets: [{ kg: null, reps: 20, done: true }] },
+        ],
+      },
+    ]);
+    const banca = records.find((r) => r.exerciseId === 'press-banca');
+    assert.equal(banca.maxKg, 60);
+    assert.equal(banca.maxVolumenSet, 600);
+  });
+
+  test('volumenPorSemana agrupa por lunes y rachaActiva cuenta hasta hoy/ayer', () => {
+    const weeks = volumenPorSemana(
+      [
+        { finished_at: '2026-01-13T18:00:00Z', total_volume: 1000 },
+        { finished_at: '2026-01-14T18:00:00Z', total_volume: 500 },
+        { finished_at: '2026-01-06T18:00:00Z', total_volume: 300 },
+      ],
+      { semanas: 2, hoy: '2026-01-15' },
+    );
+    assert.deepEqual(weeks.map((w) => w.volumen), [300, 1500]);
+    assert.equal(rachaActiva(['2026-01-13', '2026-01-14', '2026-01-15'], '2026-01-15'), 3);
+    assert.equal(rachaActiva(['2026-01-13', '2026-01-14'], '2026-01-15'), 2); // ayer aun cuenta
+    assert.equal(rachaActiva(['2026-01-10'], '2026-01-15'), 0);
   });
 });
 
