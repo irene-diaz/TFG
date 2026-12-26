@@ -53,6 +53,18 @@ export const profileApi = {
   save: (data) => apiRequest('/profile', { method: 'POST', body: { data }, auth: true }),
 };
 
+export const activitiesApi = {
+  create: (payload) => apiRequest('/activities', { method: 'POST', body: payload, auth: true }),
+  listByDate: (date) => apiRequest(`/activities?date=${date}`, { auth: true }),
+  remove: (id) => apiRequest(`/activities/${id}`, { method: 'DELETE', auth: true }),
+};
+
+export const dailyLogsApi = {
+  get: (date) => apiRequest(`/daily-logs/${date}`, { auth: true }),
+  put: (date, consumed) =>
+    apiRequest(`/daily-logs/${date}`, { method: 'PUT', body: { consumed }, auth: true }),
+};
+
 export const resultsApi = {
   create: (payload) => apiRequest('/results', { method: 'POST', body: payload, auth: true }),
   list: (page = 1, perPage = 20) =>

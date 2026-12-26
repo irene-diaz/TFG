@@ -1,7 +1,8 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { macrosHtml, menuHtml, trainingHtml, planHtml } from '../public/js/ui/render.js';
+import { macrosHtml, menuHtml, trainingHtml, planHtml, shoppingHtml } from '../public/js/ui/render.js';
+import { activitiesHtml } from '../public/js/ui/activities.js';
 
 const res = {
   calories: 2378,
@@ -21,6 +22,33 @@ describe('macrosHtml', () => {
     assert.match(html, />2378</);
     assert.match(html, /donut-legend/);
   });
+
+  test('con bmr/tdee pinta la cadena BMR→TDEE→objetivo y ambas tablas comparativas', () => {
+    const html = macrosHtml(
+      { ...res, bmr: 1805, tdee: 2798 },
+      { weight: 80, goal: 'loss', activityFactor: 1.55 },
+    );
+    assert.match(html, /BMR 1\.805 kcal/);
+    assert.match(html, /TDEE 2\.798 kcal/);
+    assert.match(html, /Objetivo 2\.378 kcal/);
+    assert.match(html, /Según tu objetivo/);
+    assert.match(html, /Tu TDEE según actividad/);
+    assert.match(html, /2,0 g\/kg/);
+    // La fila del objetivo/actividad elegido va marcada.
+    assert.equal((html.match(/is-selected/g) || []).length, 2);
+  });
+
+  test('pinta barras de macros con el % de kcal de cada macro', () => {
+    const html = macrosHtml(res);
+    assert.equal((html.match(/macro-fill fill-/g) || []).length, 3);
+    assert.match(html, /macro-bars/);
+  });
+
+  test('sin bmr/tdee (perfiles antiguos) no rompe ni pinta tablas vacías', () => {
+    const html = macrosHtml(res);
+    assert.doesNotMatch(html, /calc-chain/);
+    assert.doesNotMatch(html, /NaN/);
+  });
 });
 
 describe('menuHtml', () => {
@@ -34,6 +62,80 @@ describe('menuHtml', () => {
     assert.match(html, /300 kcal/);
     assert.ok(!html.includes('<script>alert(1)</script>'));
     assert.match(html, /&lt;script&gt;/);
+  });
+
+  test('muestra macros del plato, botón de cambio con datos y total del día vs objetivo', () => {
+    const html = menuHtml(
+      {
+        'Día 1': {
+          desayuno: [{ nombre: 'Tostadas', macros: { kcal: 300, protein: 18, fat: 12, carbs: 30 } }],
+          cena: [{ nombre: 'Merluza', macros: { kcal: 260, protein: 26, fat: 4, carbs: 32 } }],
+        },
+      },
+      2378,
+    );
+    assert.match(html, /P 18 · G 12 · C 30/);
+    assert.match(html, /swap-btn/);
+    assert.match(html, /data-dia="Día 1"/);
+    assert.match(html, /data-comida="desayuno"/);
+    assert.match(html, /Total 560 kcal/);
+    assert.match(html, /vs objetivo/);
+    assert.match(html, /day-progress/);
+    assert.match(html, /width:24%/);
+  });
+});
+
+describe('menuHtml con fechaInicio y checklist', () => {
+  const menu = {
+    'Día 1': { desayuno: [{ nombre: 'Tostadas', macros: { kcal: 300, protein: 18, fat: 12, carbs: 30 } }] },
+    'Día 2': { desayuno: [{ nombre: 'Avena', macros: { kcal: 310, protein: 12, fat: 8, carbs: 45 } }] },
+  };
+
+  test('muestra fecha real por columna y marca la columna de hoy', () => {
+    const html = menuHtml(menu, 2000, { fechaInicio: '2026-01-15', hoy: '2026-01-15' });
+    assert.match(html, /day-date/);
+    assert.match(html, /is-today[^"]*"[^>]*><h6[^>]*>Día 1/);
+    // Sin checklist no hay checkboxes
+    assert.doesNotMatch(html, /meal-consumed/);
+  });
+
+  test('con checklist solo la columna de hoy lleva checkbox, marcado si esta en consumed', () => {
+    const html = menuHtml(menu, 2000, {
+      fechaInicio: '2026-01-15',
+      hoy: '2026-01-15',
+      checklist: true,
+      consumed: { desayuno: { nombre: 'Tostadas', kcal: 300 } },
+    });
+    assert.equal((html.match(/meal-consumed/g) || []).length, 1);
+    assert.match(html, /data-fecha="2026-01-15" checked/);
+  });
+});
+
+describe('activitiesHtml', () => {
+  test('pinta label, minutos, intensidad, kcal y boton de borrado escapados', () => {
+    const html = activitiesHtml([
+      { id: 3, label: '<script>x</script>', minutes: 90, intensity: 'normal', kcal_est: 840, occurred_on: '2026-01-15T00:00:00.000Z' },
+    ]);
+    assert.match(html, /activity-delete/);
+    assert.match(html, /data-id="3"/);
+    assert.match(html, /840 kcal/);
+    assert.ok(!html.includes('<script>x</script>'));
+  });
+
+  test('lista vacia -> mensaje de estado', () => {
+    assert.match(activitiesHtml([]), /Aun no hay actividades/);
+  });
+});
+
+describe('shoppingHtml', () => {
+  test('agrupa platos únicos por comida con su conteo semanal', () => {
+    const html = shoppingHtml({
+      'Día 1': { desayuno: [{ nombre: 'Tostadas', macros: { kcal: 300 } }] },
+      'Día 2': { desayuno: [{ nombre: 'Tostadas', macros: { kcal: 300 } }] },
+    });
+    assert.match(html, /Desayuno/);
+    assert.match(html, /Tostadas/);
+    assert.match(html, /×2/);
   });
 });
 
@@ -52,7 +154,7 @@ describe('trainingHtml', () => {
 });
 
 describe('planHtml', () => {
-  test('pestanas Menu (activa) y Entrenamiento (oculta)', () => {
+  test('pestanas Menu (activa), Entrenamiento y Lista (ocultas)', () => {
     const html = planHtml({}, {});
     assert.match(html, /plan-tab active/);
     assert.match(html, /data-pane="menu"/);
@@ -60,5 +162,7 @@ describe('planHtml', () => {
       html,
       /data-pane="training" class="tab-pane d-none"|class="tab-pane d-none" data-pane="training"/,
     );
+    assert.match(html, /data-tab="shopping"/);
+    assert.match(html, /data-pane="shopping"/);
   });
 });

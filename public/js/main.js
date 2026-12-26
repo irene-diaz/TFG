@@ -1,42 +1,24 @@
 import { calcularMacros } from './domain/macros.js';
-import { generarMenuSemanal, loadFoodData } from './domain/menu.js';
+import { MEAL_SHARE, generarMenuSemanal, loadFoodData, sustituirPlato } from './domain/menu.js';
 import { generarPlanEntrenamiento } from './domain/training.js';
-import { getToken, resultsApi } from './api/client.js';
+import { getToken, resultsApi, dailyLogsApi } from './api/client.js';
+import { totalesConsumido } from './domain/activity.js';
 import { initAuth, saveProfile } from './ui/auth.js';
 import { initMyPlans } from './ui/myPlans.js';
 import { initReveal } from './ui/reveal.js';
-import { macrosHtml, planHtml } from './ui/render.js';
+import { initActivities, setHoyDatos, setActivityWeight } from './ui/activities.js';
+import { hoyISO, macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
 const LAST_PLAN_KEY = 'miplan_lastPlan';
+let foodDataCache = null;
+let consumedHoy = {};
+
+function fmt(n) {
+  return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
 
 function initNav() {
-  const nav = $id('siteNav');
-  if (nav) {
-    const onScroll = () => {
-      const solid = window.scrollY > 40;
-      nav.classList.toggle('solid', solid);
-      nav.classList.toggle('default', !solid);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bg = $id('heroBg');
-  if (bg && !reduceMotion) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        const y = Math.max(-30, -window.scrollY * 0.12);
-        bg.style.backgroundPosition = `center ${40 + y}%`;
-      },
-      { passive: true },
-    );
-  }
-
-  // Cerrar el menu movil al pulsar un enlace (antes estaba duplicado en un
-  // script inline de index.html, junto con otro listener de scroll y de AOS).
   const navMain = $id('navMain');
   if (navMain && typeof bootstrap !== 'undefined') {
     navMain.querySelectorAll('a.nav-link').forEach((a) => {
@@ -45,11 +27,17 @@ function initNav() {
       });
     });
   }
+
+  $id('navMyPlansBtn')?.addEventListener('click', () => {
+    const modal = $id('modalMyPlans');
+    if (modal && typeof bootstrap !== 'undefined') new bootstrap.Modal(modal).show();
+  });
 }
 
 // Contador animado de kcal (respeta prefers-reduced-motion).
 function animateCount(el, target) {
-  const format = (n) => Math.round(n).toLocaleString('es-ES');
+  const format = (n) =>
+    String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     el.textContent = format(target);
     return;
@@ -65,64 +53,170 @@ function animateCount(el, target) {
   requestAnimationFrame(tick);
 }
 
+function readLastPlan() {
+  try {
+    const raw = localStorage.getItem(LAST_PLAN_KEY);
+    const plan = raw ? JSON.parse(raw) : null;
+    return plan && plan.macros && plan.menu && plan.entrenamiento ? plan : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLastPlan(plan) {
+  try {
+    localStorage.setItem(LAST_PLAN_KEY, JSON.stringify(plan));
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+// Pinta ficha + semana de un plan (recién calculado o restaurado).
+function renderPlan(plan, { scroll = false } = {}) {
+  const { macros: res, menu, entrenamiento } = plan;
+  const caloriesText = $id('caloriesText');
+  const macrosList = $id('macrosList');
+  const planGenerated = $id('planGenerated');
+  const resultCard = $id('resultCard');
+
+  if (caloriesText) {
+    caloriesText.textContent =
+      `Objetivo: ${fmt(res.calories)} kcal/día · TDEE aprox. ${fmt(res.tdee)} kcal` +
+      (res.bmr ? ` · BMR ${fmt(res.bmr)} kcal` : '');
+  }
+  if (macrosList) {
+    macrosList.innerHTML = macrosHtml(res, {
+      weight: plan.form?.weight,
+      goal: plan.form?.goal,
+      activityFactor: plan.form?.activityFactor,
+    });
+  }
+  const kcalEl = document.getElementById('kcalCount');
+  if (kcalEl) animateCount(kcalEl, res.calories);
+  if (planGenerated) {
+    planGenerated.innerHTML = planHtml(menu, entrenamiento, {
+      targetKcal: res.calories,
+      fechaInicio: plan.fechaInicio || null,
+      consumed: consumedHoy,
+      checklist: true,
+      hoy: hoyISO(),
+    });
+  }
+  setHoyDatos({
+    objetivoKcal: res.calories,
+    consumidoKcal: totalesConsumido(consumedHoy).kcal,
+  });
+  setActivityWeight(plan.form?.weight);
+  if (resultCard) {
+    resultCard.classList.remove('d-none');
+    $id('weekEmpty')?.classList.add('d-none');
+    if (scroll) resultCard.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function readFormData() {
+  const radio = (name, fallback) =>
+    document.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
+  return {
+    sex: radio('sex', 'male'),
+    goal: radio('goal', 'maintain'),
+    age: Number($id('age')?.value || 0),
+    weight: Number($id('weight')?.value || 0),
+    height: Number($id('height')?.value || 0),
+    activityFactor: Number(radio('activity', '1.55')),
+  };
+}
+
+// Preview en vivo: recalcula BMR/TDEE/macros al teclear, sin enviar el form.
+function updatePreview() {
+  const set = (id, val) => {
+    const el = $id(id);
+    if (el) el.textContent = val;
+  };
+  const setBar = (id, pct) => {
+    const el = $id(id);
+    if (el) el.style.width = `${Math.max(0, Math.min(100, Math.round(pct)))}%`;
+  };
+  const fd = readFormData();
+  if (!fd.age || !fd.weight || !fd.height) {
+    set('prevKcal', '—'); set('prevBmr', '—'); set('prevTdee', '—'); set('prevProtein', '—');
+    set('prevProteinG', '—'); set('prevFatG', '—'); set('prevCarbsG', '—');
+    setBar('prevBarProtein', 0); setBar('prevBarFat', 0); setBar('prevBarCarbs', 0);
+    set('prevNote', 'Rellena edad, peso y altura y verás tu objetivo al instante, sin botón.');
+    return;
+  }
+  const res = calcularMacros(fd);
+  const goalLabel = { loss: 'perder', gain: 'ganar', maintain: 'mantener' }[fd.goal] || 'mantener';
+  set('prevKcal', fmt(res.calories));
+  set('prevBmr', fmt(res.bmr));
+  set('prevTdee', fmt(res.tdee));
+  set('prevProtein', `${res.proteinG} g`);
+  set('prevProteinG', `${res.proteinG} g`);
+  set('prevFatG', `${res.fatG} g`);
+  set('prevCarbsG', `${res.carbsG} g`);
+  setBar('prevBarProtein', (res.proteinCal / res.calories) * 100);
+  setBar('prevBarFat', (res.fatCal / res.calories) * 100);
+  setBar('prevBarCarbs', (res.carbsG * 4 * 100) / res.calories);
+  set(
+    'prevNote',
+    `Objetivo para ${goalLabel}: ${fmt(res.calories)} kcal · TDEE ${fmt(res.tdee)} · BMR ${fmt(res.bmr)}. ` +
+      'Pulsa «Calcular mi plan» para ver menú y entrenamiento.',
+  );
+}
+
+function initExamples(form) {
+  document.querySelectorAll('[data-example]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const d = btn.dataset;
+      const setRadio = (name, value) => {
+        const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (input) input.checked = true;
+      };
+      setRadio('sex', d.sex || 'male');
+      setRadio('goal', d.goal || 'maintain');
+      setRadio('activity', d.activity || '1.55');
+      if ($id('age')) $id('age').value = d.age || '';
+      if ($id('weight')) $id('weight').value = d.weight || '';
+      if ($id('height')) $id('height').value = d.height || '';
+      updatePreview();
+      form.requestSubmit();
+    });
+  });
+}
+
 function initMacrosForm(foodData) {
   const form = $id('macrosForm');
   if (!form) return;
+  initExamples(form);
+  form.addEventListener('input', updatePreview);
+  form.addEventListener('change', updatePreview);
+  updatePreview();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const radio = (name, fallback) =>
-      document.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
-    const formData = {
-      sex: radio('sex', 'male'),
-      goal: radio('goal', 'maintain'),
-      age: Number($id('age')?.value || 0),
-      weight: Number($id('weight')?.value || 0),
-      height: Number($id('height')?.value || 0),
-      activityFactor: Number(radio('activity', '1.55')),
-    };
+    const formData = readFormData();
     if (!formData.age || !formData.weight || !formData.height) {
       return showToast('Introduce edad, peso y altura validos.');
     }
 
     const res = calcularMacros(formData);
-    const menuSemanal = generarMenuSemanal(res, foodData);
-    const planEntrenamiento = generarPlanEntrenamiento(formData);
-
-    const caloriesText = $id('caloriesText');
-    const macrosList = $id('macrosList');
-    const planGenerated = $id('planGenerated');
-    const resultCard = $id('resultCard');
-    if (caloriesText) {
-      caloriesText.innerHTML = `Calorías diarias: <strong>${res.calories} kcal</strong> · TDEE aprox. ${res.tdee} kcal`;
-    }
-    if (macrosList) macrosList.innerHTML = macrosHtml(res);
-    const kcalEl = document.getElementById('kcalCount');
-    if (kcalEl) animateCount(kcalEl, res.calories);
-    if (planGenerated) planGenerated.innerHTML = planHtml(menuSemanal, planEntrenamiento);
-    if (resultCard) {
-      resultCard.classList.remove('d-none');
-      resultCard.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    const lastPlan = {
+    const plan = {
       form: formData,
+      fechaInicio: hoyISO(),
       macros: res,
-      menu: menuSemanal,
-      entrenamiento: planEntrenamiento,
+      menu: generarMenuSemanal(res, foodData),
+      entrenamiento: generarPlanEntrenamiento(formData),
     };
-    try {
-      localStorage.setItem(LAST_PLAN_KEY, JSON.stringify(lastPlan));
-    } catch {
-      /* sin almacenamiento local */
-    }
+    renderPlan(plan, { scroll: true });
+    writeLastPlan(plan);
 
-    if (getToken()) await saveProfile({ macros: res });
+    if (getToken()) await saveProfile({ macros: res, form: formData });
   });
 
   $id('resetBtn')?.addEventListener('click', () => {
     form.reset();
     $id('resultCard')?.classList.add('d-none');
+    $id('weekEmpty')?.classList.remove('d-none');
     const planGenerated = $id('planGenerated');
     if (planGenerated) planGenerated.innerHTML = '';
     try {
@@ -139,21 +233,8 @@ function initSavePlan() {
   btn.addEventListener('click', async () => {
     if (btn.disabled) return;
 
-    const raw = (() => {
-      try {
-        return localStorage.getItem(LAST_PLAN_KEY);
-      } catch {
-        return null;
-      }
-    })();
-    if (!raw) return showToast('Calcula un plan primero antes de guardarlo.');
-
-    let lastPlan;
-    try {
-      lastPlan = JSON.parse(raw);
-    } catch {
-      return showToast('Plan corrupto. Calcula de nuevo.');
-    }
+    const lastPlan = readLastPlan();
+    if (!lastPlan) return showToast('Calcula un plan primero antes de guardarlo.');
 
     if (!getToken()) {
       showToast('Para guardar un plan debes iniciar sesion.');
@@ -168,7 +249,7 @@ function initSavePlan() {
     try {
       const json = await resultsApi.create({
         resultData: lastPlan,
-        summary: `Plan ${lastPlan.form.goal} — ${new Date().toLocaleString()}`,
+        summary: `Plan ${lastPlan.form?.goal || ''} — ${fmt(lastPlan.macros.calories)} kcal — ${new Date().toLocaleString()}`,
       });
       try {
         localStorage.setItem('miplan_lastSavedResultId', String(json.id || ''));
@@ -186,19 +267,20 @@ function initSavePlan() {
   });
 }
 
-function initContact() {
-  $id('contactForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    showToast('Gracias — tu mensaje ha sido enviado (simulado).', 'success');
-    e.target.reset();
-  });
-}
-
-// Pestanas Menu / Entrenamiento dentro de #planGenerated (delegacion).
-function initPlanTabs() {
+// Pestañas Menu / Entrenamiento / Lista, botón ↻ y checkbox "Comido" (delegación).
+function initPlanInteractions() {
   const container = $id('planGenerated');
   if (!container) return;
+  container.addEventListener('change', (e) => {
+    const cb = e.target.closest('.meal-consumed');
+    if (cb) handleConsumed(cb);
+  });
   container.addEventListener('click', (e) => {
+    const swapBtn = e.target.closest('.swap-btn');
+    if (swapBtn) {
+      handleSwap(swapBtn);
+      return;
+    }
     const tab = e.target.closest('.plan-tab');
     if (!tab) return;
     const name = tab.dataset.tab;
@@ -213,20 +295,103 @@ function initPlanTabs() {
   });
 }
 
+function handleSwap(btn) {
+  const lastPlan = readLastPlan();
+  if (!lastPlan || !foodDataCache) return showToast('Calcula un plan primero.');
+  const { dia, comida } = btn.dataset;
+  const targetKcal = (lastPlan.macros.calories || 0) * (MEAL_SHARE[comida] || 0);
+  const menuNuevo = sustituirPlato(lastPlan.menu, dia, comida, foodDataCache, targetKcal);
+  if (menuNuevo[dia]?.[comida]?.[0]?.nombre === lastPlan.menu[dia]?.[comida]?.[0]?.nombre) {
+    return showToast('No hay otro plato disponible para esa comida esta semana.');
+  }
+  lastPlan.menu = menuNuevo;
+  writeLastPlan(lastPlan);
+  renderPlan(lastPlan);
+  showToast('Plato cambiado. Recuerda volver a guardar el plan si quieres la nueva versión.', 'success');
+}
+
+// Comido hoy: marca/desmarca platos de la columna de hoy (daily-logs).
+async function handleConsumed(cb) {
+  if (!getToken()) {
+    cb.checked = !cb.checked;
+    showToast('Para registrar las comidas debes iniciar sesion.');
+    const modal = $id('modalLogin');
+    if (modal && typeof bootstrap !== 'undefined') new bootstrap.Modal(modal).show();
+    return;
+  }
+  const lastPlan = readLastPlan();
+  const plato = lastPlan?.menu?.[cb.dataset.dia]?.[cb.dataset.comida]?.[0];
+  if (!plato) return;
+  const comida = cb.dataset.comida;
+  if (cb.checked) {
+    consumedHoy = {
+      ...consumedHoy,
+      [comida]: {
+        nombre: plato.nombre,
+        kcal: plato.macros?.kcal || 0,
+        protein: plato.macros?.protein || 0,
+        fat: plato.macros?.fat || 0,
+        carbs: plato.macros?.carbs || 0,
+      },
+    };
+  } else {
+    consumedHoy = { ...consumedHoy };
+    delete consumedHoy[comida];
+  }
+  try {
+    await dailyLogsApi.put(hoyISO(), consumedHoy);
+    setHoyDatos({ consumidoKcal: totalesConsumido(consumedHoy).kcal });
+  } catch (err) {
+    showToast(err.message || 'No se pudo guardar el registro de comida.');
+    if (lastPlan) renderPlan(lastPlan);
+  }
+}
+
+async function loadConsumedHoy() {
+  if (!getToken()) {
+    consumedHoy = {};
+    return;
+  }
+  try {
+    const data = await dailyLogsApi.get(hoyISO());
+    consumedHoy = data.consumed || {};
+  } catch {
+    consumedHoy = {};
+  }
+  setHoyDatos({ consumidoKcal: totalesConsumido(consumedHoy).kcal });
+  const plan = readLastPlan();
+  if (plan) renderPlan(plan);
+}
+
+function initRestoreLastPlan() {
+  const plan = readLastPlan();
+  if (plan) renderPlan(plan);
+}
+
 async function init() {
-  const foodData = await loadFoodData();
+  foodDataCache = await loadFoodData();
   initReveal();
+  initNav();
+  initMacrosForm(foodDataCache);
+  initPlanInteractions();
+  initSavePlan();
+  initRestoreLastPlan();
+  initActivities();
+  window.addEventListener('miplan-auth-change', (e) => {
+    if (e.detail?.loggedIn) loadConsumedHoy();
+    else {
+      consumedHoy = {};
+      setHoyDatos({ consumidoKcal: 0 });
+      const plan = readLastPlan();
+      if (plan) renderPlan(plan);
+    }
+  });
+  loadConsumedHoy();
+  initAuth();
+  initMyPlans();
 
   const yearEl = $id('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  initNav();
-  initMacrosForm(foodData);
-  initPlanTabs();
-  initContact();
-  initSavePlan();
-  initAuth();
-  initMyPlans();
 }
 
 document.addEventListener('DOMContentLoaded', init);

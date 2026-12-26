@@ -146,3 +146,129 @@ test('perfil: guardar y recuperar', async () => {
     .expect(200);
   assert.equal(res.body.data.macros.calories, 2000);
 });
+
+test('actividades: crear recalcula kcal en servidor, listar por fecha, ownership y borrar', async () => {
+  const tokenA = await loginToken(validUser.email, validUser.password);
+  const other = await request(app)
+    .post('/api/register')
+    .send({ email: 'otra@example.com', password: 'secreto123' })
+    .expect(201);
+  const tokenB = other.body.token;
+
+  // Pádel normal: 7 MET x 80 kg x 1.5 h = 840. El kcal que mande el cliente se ignora.
+  const created = await request(app)
+    .post('/api/activities')
+    .set('Authorization', `Bearer ${tokenA}`)
+    .send({
+      type: 'padel',
+      intensity: 'normal',
+      minutes: 90,
+      weightKg: 80,
+      occurredOn: '2026-01-15',
+      kcal: 99999,
+    })
+    .expect(201);
+  assert.equal(created.body.kcal_est, 840);
+  assert.equal(created.body.occurred_on, '2026-01-15');
+  assert.equal(created.body.label, 'Pádel');
+  assert.equal(created.body.met, 7);
+  const actId = created.body.id;
+
+  const list = await request(app)
+    .get('/api/activities?date=2026-01-15')
+    .set('Authorization', `Bearer ${tokenA}`)
+    .expect(200);
+  assert.equal(list.body.activities.length, 1);
+  assert.deepEqual(list.body.totals, { count: 1, minutes: 90, kcal: 840 });
+
+  // Otro usuario no ve la actividad ni puede borrarla
+  const listB = await request(app)
+    .get('/api/activities?date=2026-01-15')
+    .set('Authorization', `Bearer ${tokenB}`)
+    .expect(200);
+  assert.equal(listB.body.activities.length, 0);
+  await request(app)
+    .delete(`/api/activities/${actId}`)
+    .set('Authorization', `Bearer ${tokenB}`)
+    .expect(404);
+
+  await request(app)
+    .delete(`/api/activities/${actId}`)
+    .set('Authorization', `Bearer ${tokenA}`)
+    .expect(200);
+});
+
+test('actividades: validaciones (tipo desconocido, custom sin MET, minutos fuera de rango)', async () => {
+  const token = await loginToken(validUser.email, validUser.password);
+  const auth = { Authorization: `Bearer ${token}` };
+
+  await request(app)
+    .post('/api/activities')
+    .set(auth)
+    .send({ type: 'inventado', minutes: 30, weightKg: 70 })
+    .expect(400);
+  await request(app)
+    .post('/api/activities')
+    .set(auth)
+    .send({ type: 'custom', label: 'Mi deporte', minutes: 30, weightKg: 70 })
+    .expect(400);
+  await request(app)
+    .post('/api/activities')
+    .set(auth)
+    .send({ type: 'padel', minutes: 0, weightKg: 70 })
+    .expect(400);
+
+  const custom = await request(app)
+    .post('/api/activities')
+    .set(auth)
+    .send({ type: 'custom', label: 'Mi deporte', met: 6, minutes: 60, weightKg: 70, occurredOn: '2026-01-16' })
+    .expect(201);
+  assert.equal(custom.body.kcal_est, 420);
+  assert.equal(custom.body.label, 'Mi deporte');
+
+  await request(app).get('/api/activities').expect(401);
+});
+
+test('daily-logs: PUT upsert + GET por fecha, ownership y fecha invalida', async () => {
+  const token = await loginToken(validUser.email, validUser.password);
+  const other = await request(app)
+    .post('/api/register')
+    .send({ email: 'tercera@example.com', password: 'secreto123' })
+    .expect(201);
+
+  await request(app)
+    .put('/api/daily-logs/2026-01-15')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ consumed: { desayuno: { nombre: 'Tostadas', kcal: 300 } } })
+    .expect(200);
+
+  const got = await request(app)
+    .get('/api/daily-logs/2026-01-17')
+    .set('Authorization', `Bearer ${token}`)
+    .expect(200);
+  assert.deepEqual(got.body.consumed, {});
+
+  const got2 = await request(app)
+    .get('/api/daily-logs/2026-01-15')
+    .set('Authorization', `Bearer ${token}`)
+    .expect(200);
+  assert.equal(got2.body.consumed.desayuno.nombre, 'Tostadas');
+
+  // Upsert: segunda escritura sustituye, no duplica
+  await request(app)
+    .put('/api/daily-logs/2026-01-15')
+    .set('Authorization', `Bearer ${token}`)
+    .send({ consumed: {} })
+    .expect(200);
+
+  const ajeno = await request(app)
+    .get('/api/daily-logs/2026-01-15')
+    .set('Authorization', `Bearer ${other.body.token}`)
+    .expect(200);
+  assert.deepEqual(ajeno.body.consumed, {});
+
+  await request(app)
+    .get('/api/daily-logs/15-01-2026')
+    .set('Authorization', `Bearer ${token}`)
+    .expect(400);
+});

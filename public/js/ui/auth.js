@@ -1,6 +1,7 @@
 import { authApi, profileApi, getToken, saveToken, clearToken } from '../api/client.js';
 import { $id, showToast, closeModal } from './dom.js';
 import { macrosHtml } from './render.js';
+import { setHoyDatos, setActivityWeight } from './activities.js';
 
 // Muestra/oculta los botones de Entrar/Registrarse y el item de logout
 // en la navbar segun haya sesion iniciada o no.
@@ -34,6 +35,9 @@ function setAuthUI(loggedIn) {
     ul.appendChild(logoutItem);
   }
   if (logoutItem) logoutItem.style.display = loggedIn ? '' : 'none';
+
+  // Avisa a otros modulos (Hoy/actividades, comido diario) del cambio de sesion.
+  window.dispatchEvent(new CustomEvent('miplan-auth-change', { detail: { loggedIn } }));
 }
 
 function logout() {
@@ -62,15 +66,27 @@ async function loadProfileToUI() {
   try {
     const json = await profileApi.get();
     const macros = json.data?.macros;
-    if (macros && typeof macros.calories === 'number') {
+    // Si ya hay un plan calculado/restaurado en pantalla, no lo pisamos con
+    // el resumen del perfil (quedarían ficha y semana desincronizados).
+    const hayPlanEnPantalla = Boolean($id('planGenerated')?.firstElementChild);
+    if (macros && typeof macros.calories === 'number' && !hayPlanEnPantalla) {
       const caloriesText = $id('caloriesText');
       const macrosList = $id('macrosList');
       const resultCard = $id('resultCard');
       if (caloriesText) {
-        caloriesText.innerHTML = `Calorías diarias: <strong>${Number(macros.calories)} kcal</strong> · TDEE aprox. ${Number(macros.tdee || 0)} kcal`;
+        const fmt = (n) =>
+          String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        caloriesText.textContent =
+          `Objetivo: ${fmt(macros.calories)} kcal/día · TDEE aprox. ${fmt(macros.tdee)} kcal` +
+          (macros.bmr ? ` · BMR ${fmt(macros.bmr)} kcal` : '');
       }
       if (macrosList) macrosList.innerHTML = macrosHtml(macros);
-      if (resultCard) resultCard.classList.remove('d-none');
+      setHoyDatos({ objetivoKcal: macros.calories });
+      if (macros.proteinG) setActivityWeight(macros.proteinG / 2);
+      if (resultCard) {
+        resultCard.classList.remove('d-none');
+        $id('weekEmpty')?.classList.add('d-none');
+      }
     }
     setAuthUI(true);
   } catch {

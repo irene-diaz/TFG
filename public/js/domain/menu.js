@@ -5,17 +5,123 @@
 // - Elige, entre varias opciones aleatorias, el plato cuyo kcal se acerca
 //   mas al objetivo de esa comida (antes los macros objetivo se ignoraban).
 
-export const MEAL_ORDER = ['desayuno', 'almuerzo', 'media_manana', 'cena', 'merienda', 'snacks'];
+export const MEAL_ORDER = ['desayuno', 'media_manana', 'almuerzo', 'merienda', 'cena', 'snacks'];
 
 // Reparto orientativo de calorias entre comidas (suma 1).
-const MEAL_SHARE = {
-  desayuno: 0.25,
-  media_manana: 0.1,
-  almuerzo: 0.3,
-  merienda: 0.1,
-  cena: 0.25,
-  snacks: 0,
+export const MEAL_SHARE = {
+  desayuno: 0.24,
+  media_manana: 0.09,
+  almuerzo: 0.29,
+  merienda: 0.09,
+  cena: 0.24,
+  snacks: 0.05,
 };
+
+export const MEAL_LABELS = {
+  desayuno: 'Desayuno',
+  media_manana: 'Media mañana',
+  almuerzo: 'Almuerzo',
+  merienda: 'Merienda',
+  cena: 'Cena',
+  snacks: 'Snacks',
+};
+
+function nombrePlato(key) {
+  return key.replaceAll('_', ' ');
+}
+
+// Ajusta la racion de un plato a las kcal objetivo de esa comida.
+// Los platos de foodData son raciones de referencia (~150-520 kcal): sin
+// este escalado, un objetivo de 3.300 kcal nunca se alcanzaria con platos
+// de 300 kcal. El factor se limita a 0,5-2,5 y queda registrado en
+// `porciones` para poder mostrarlo en la interfaz.
+export function escalarAObjetivo(plato, targetKcal) {
+  const kcalBase = Number(plato?.macros?.kcal) || 0;
+  const objetivo = Number(targetKcal) || 0;
+  if (!plato || !kcalBase || !objetivo) return plato ? { ...plato, macros: { ...(plato.macros || {}) } } : plato;
+  const factor = Math.min(2.5, Math.max(0.5, objetivo / kcalBase));
+  const round = (n) => Math.round(Number(n) || 0);
+  const m = plato.macros;
+  return {
+    nombre: plato.nombre,
+    porciones: Math.round(factor * 100) / 100,
+    macros: {
+      kcal: round(m.kcal * factor),
+      protein: round(m.protein * factor),
+      fat: round(m.fat * factor),
+      carbs: round(m.carbs * factor),
+    },
+  };
+}
+
+// Suma kcal y macros de todas las comidas de un dia (gobierna vacios con 0).
+export function totalesDia(comidas) {
+  const totales = { kcal: 0, protein: 0, fat: 0, carbs: 0 };
+  for (const platos of Object.values(comidas || {})) {
+    for (const plato of platos || []) {
+      const m = plato?.macros || {};
+      totales.kcal += Number(m.kcal) || 0;
+      totales.protein += Number(m.protein) || 0;
+      totales.fat += Number(m.fat) || 0;
+      totales.carbs += Number(m.carbs) || 0;
+    }
+  }
+  return totales;
+}
+
+// Platos unicos de la semana agrupados por comida, con cuantas veces salen.
+// foodData no trae ingredientes, asi que la lista es de platos, no inventada.
+export function generarListaPlatos(menuSemanal) {
+  const grupos = {};
+  for (const categoria of MEAL_ORDER) grupos[categoria] = new Map();
+  for (const comidas of Object.values(menuSemanal || {})) {
+    for (const [categoria, platos] of Object.entries(comidas || {})) {
+      if (!grupos[categoria]) grupos[categoria] = new Map();
+      for (const plato of platos || []) {
+        if (!plato?.nombre || plato.nombre === '-') continue;
+        const grupo = grupos[categoria];
+        grupo.set(plato.nombre, (grupo.get(plato.nombre) || 0) + 1);
+      }
+    }
+  }
+  const lista = {};
+  for (const [categoria, grupo] of Object.entries(grupos)) {
+    lista[categoria] = [...grupo.entries()]
+      .map(([nombre, veces]) => ({ nombre, veces }))
+      .sort((a, b) => b.veces - a.veces || a.nombre.localeCompare(b.nombre));
+  }
+  return lista;
+}
+
+// Cambia un plato por otro de la misma categoria, sin repetir ninguno de los
+// que ya salen esa semana en esa categoria. Elige el de kcal mas cercano a
+// targetKcal (o al plato actual si no se pasa objetivo). Devuelve un menu
+// nuevo; nunca muta el recibido. Si no hay alternativa, devuelve copia igual.
+export function sustituirPlato(menuSemanal, dia, comida, foodData, targetKcal) {
+  const copia = JSON.parse(JSON.stringify(menuSemanal || {}));
+  const platos = foodData?.[comida];
+  const actual = copia[dia]?.[comida]?.[0];
+  if (!platos || !actual) return copia;
+
+  const usados = new Set();
+  for (const comidas of Object.values(copia)) {
+    const nombre = comidas?.[comida]?.[0]?.nombre;
+    if (nombre) usados.add(nombre);
+  }
+
+  const objetivo = Number(targetKcal) || Number(actual.macros?.kcal) || 0;
+  let mejor = null;
+  for (const [key, macros] of Object.entries(platos)) {
+    const nombre = nombrePlato(key);
+    if (usados.has(nombre)) continue;
+    const distancia = Math.abs((Number(macros.kcal) || 0) - objetivo);
+    if (!mejor || distancia < mejor.distancia) mejor = { nombre, macros, distancia };
+  }
+  if (!mejor) return copia;
+
+  copia[dia][comida][0] = escalarAObjetivo({ nombre: mejor.nombre, macros: mejor.macros }, objetivo);
+  return copia;
+}
 
 const FALLBACK_FOOD_DATA = {
   desayuno: { tostadas_tomate_jamon: { protein: 18, fat: 12, carbs: 30, kcal: 330 } },
@@ -56,7 +162,7 @@ function pickDish(categoria, foodData, usedInCategory, targetKcal) {
     }
   }
   usedInCategory.add(best);
-  return { nombre: best.replace(/_/g, ' '), macros: platos[best] };
+  return escalarAObjetivo({ nombre: nombrePlato(best), macros: platos[best] }, targetKcal);
 }
 
 export function generarMenuDiario(macrosObjetivo, foodData, usedByCategory = {}) {

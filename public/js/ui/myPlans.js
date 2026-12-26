@@ -16,32 +16,33 @@ function fmtDate(iso) {
 }
 
 function planSummaryHtml(rd) {
-  let html = '<h6>Resumen del plan:</h6>';
+  let html = '';
   if (rd.form) {
     const f = rd.form;
-    html += '<div class="mb-3"><strong>Datos del formulario:</strong><br>';
-    html += `Sexo: ${escapeHtml(f.sex === 'male' ? 'Hombre' : 'Mujer')}<br>`;
-    html += `Objetivo: ${escapeHtml(f.goal === 'loss' ? 'Perder peso' : f.goal === 'gain' ? 'Ganar masa' : 'Mantener')}<br>`;
-    html += `Edad: ${escapeHtml(f.age)} años<br>`;
-    html += `Peso: ${escapeHtml(f.weight)} kg<br>`;
-    html += `Altura: ${escapeHtml(f.height)} cm<br>`;
-    html += `Nivel de actividad: ${escapeHtml(ACTIVITY_LABELS[f.activityFactor] || f.activityFactor)}</div>`;
+    html += '<table class="data-table mb-3"><tbody>' +
+      `<tr><th scope="row">Perfil</th><td>${escapeHtml(f.sex === 'male' ? 'Hombre' : 'Mujer')} · ${escapeHtml(f.age)} años · ${escapeHtml(f.weight)} kg · ${escapeHtml(f.height)} cm</td></tr>` +
+      `<tr><th scope="row">Objetivo</th><td>${escapeHtml(f.goal === 'loss' ? 'Perder peso' : f.goal === 'gain' ? 'Ganar masa' : 'Mantener')}</td></tr>` +
+      `<tr><th scope="row">Actividad</th><td>${escapeHtml(ACTIVITY_LABELS[f.activityFactor] || f.activityFactor)}</td></tr>` +
+      '</tbody></table>';
   }
   if (rd.macros) {
     const m = rd.macros;
-    const carbsG = Math.round((m.calories - m.proteinCal - m.fatCal) / 4);
-    const carbsKcal = Math.round(m.calories - m.proteinCal - m.fatCal);
-    html += '<div class="mb-3"><strong>Resultados calculados:</strong><br>';
-    html += `Calorias diarias: ${escapeHtml(m.calories)} kcal (TDEE aprox. ${escapeHtml(m.tdee)} kcal)<br>`;
-    html += `Proteinas: ${escapeHtml(m.proteinG)} g (${escapeHtml(m.proteinCal)} kcal)<br>`;
-    html += `Grasas: ${escapeHtml(m.fatG)} g (${escapeHtml(m.fatCal)} kcal)<br>`;
-    html += `Carbohidratos: ${escapeHtml(carbsG)} g (${escapeHtml(carbsKcal)} kcal)</div>`;
+    const proteinCal = m.proteinCal ?? (m.proteinG || 0) * 4;
+    const fatCal = m.fatCal ?? (m.fatG || 0) * 9;
+    const carbsKcal = Math.max(0, (m.calories || 0) - proteinCal - fatCal);
+    const carbsG = m.carbsG ?? Math.round(carbsKcal / 4);
+    html += '<table class="data-table mb-3"><tbody>' +
+      `<tr><th scope="row">Objetivo diario</th><td>${escapeHtml(m.calories)} kcal${m.tdee ? ` (TDEE aprox. ${escapeHtml(m.tdee)} kcal)` : ''}</td></tr>` +
+      `<tr><th scope="row">Proteínas</th><td>${escapeHtml(m.proteinG)} g (${escapeHtml(Math.round(proteinCal))} kcal)</td></tr>` +
+      `<tr><th scope="row">Grasas</th><td>${escapeHtml(m.fatG)} g (${escapeHtml(Math.round(fatCal))} kcal)</td></tr>` +
+      `<tr><th scope="row">Carbohidratos</th><td>${escapeHtml(carbsG)} g (${escapeHtml(Math.round(carbsKcal))} kcal)</td></tr>` +
+      '</tbody></table>';
   }
-  if (rd.menu) html += menuHtml(rd.menu);
-  if (rd.entrenamiento) html += trainingHtml(rd.entrenamiento);
-  html += `<div class="mt-2 d-flex gap-2">
-    <button class="btn btn-sm btn-outline-secondary download-json">Descargar JSON completo</button>
-    <button class="btn btn-sm btn-outline-dark copy-json">Copiar JSON completo</button></div>`;
+  if (rd.menu) html += '<h6>Menú semanal</h6>' + menuHtml(rd.menu, rd.macros?.calories, { fechaInicio: rd.fechaInicio || null });
+  if (rd.entrenamiento) html += '<h6 class="mt-3">Entrenamiento</h6>' + trainingHtml(rd.entrenamiento);
+  html += `<div class="mt-3 d-flex gap-2 flex-wrap">
+    <button class="btn btn-sm btn-outline-secondary download-json">Exportar JSON</button>
+    <button class="btn btn-sm btn-outline-dark copy-json">Copiar JSON</button></div>`;
   return html;
 }
 

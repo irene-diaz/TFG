@@ -12,12 +12,13 @@ Aplicación web full-stack de fitness y nutrición: calcula tus macros diarios (
 
 ## Funcionalidades
 
-- 🧮 Calculadora de macros (proteínas, grasas, carbohidratos y calorías) por sexo, edad, peso, altura, nivel de actividad y objetivo (perder, mantener, ganar).
-- 🍽️ Menú semanal generado desde `foodData.json` (72 platos en 6 categorías), sin repetir plato en la misma categoría durante la semana y eligiendo opciones cercanas a tus kcal objetivo por comida.
+- 🧮 Calculadora de macros (proteínas, grasas, carbohidratos y calorías) por sexo, edad, peso, altura, nivel de actividad y objetivo (perder, mantener, ganar). La ficha muestra la cadena BMR → TDEE → objetivo, tablas comparativas por objetivo y nivel de actividad, y el reparto en g/kg; la sección «Cómo se calcula» documenta la fórmula exacta.
+- 🍽️ Menú semanal generado desde `foodData.json` (72 platos en 6 categorías), sin repetir plato en la misma categoría durante la semana. Cada ración se escala a las kcal objetivo de su comida (factor 0,5–2,5 indicado por plato), el total diario se compara con el objetivo, se puede cambiar cualquier plato y hay una lista de platos de la semana por comida.
 - 🏋️ Plan de entrenamiento semanal (7 días con descansos) adaptado por objetivo, edad, peso, sexo y nivel de actividad.
+- 🏃 Vista «Hoy» (con cuenta): registra actividades (gimnasio, entrenamiento en casa, pádel, correr, ciclismo u otro deporte) con minutos, intensidad y fecha; las kcal se estiman por MET en el servidor. Marca las comidas de tu menú como comidas y consulta el balance del día (objetivo − comido + quemado).
 - 🔐 Registro e inicio de sesión con contraseñas hasheadas (bcrypt) y tokens JWT.
-- 💾 Planes guardados por usuario: listar, ver el detalle, descargar/copiar en JSON y eliminar.
-- 📱 Interfaz responsive con Bootstrap, accesible (skip-link, ARIA, foco visible) y con toasts en lugar de `alert()`.
+- 💾 Planes guardados por usuario: listar, ver el detalle, exportar/copiar en JSON y eliminar.
+- 📱 Interfaz de herramienta (sin secciones de relleno): tema oscuro marino/naranja con cabecera fotográfica, vista previa en vivo de BMR/TDEE/macros mientras rellenas el formulario, responsive, accesible (skip-link, ARIA, foco visible) y con toasts en lugar de `alert()`.
 
 ## Stack
 

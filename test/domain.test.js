@@ -5,7 +5,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { calcularMacros } from '../public/js/domain/macros.js';
-import { generarMenuSemanal } from '../public/js/domain/menu.js';
+import {
+  generarMenuSemanal,
+  generarListaPlatos,
+  sustituirPlato,
+  totalesDia,
+} from '../public/js/domain/menu.js';
+import {
+  ACTIVITY_CATALOG,
+  calcularKcalActividad,
+  getActivity,
+  resumenDia,
+  totalesConsumido,
+} from '../public/js/domain/activity.js';
 import { generarPlanEntrenamiento } from '../public/js/domain/training.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -99,6 +111,107 @@ describe('generarMenuSemanal', () => {
   test('categoria sin datos -> plato no disponible, sin romper', () => {
     const semana = generarMenuSemanal(macros, {});
     assert.equal(semana['Día 1'].almuerzo[0].nombre, 'Plato no disponible');
+  });
+
+  test('las raciones se escalan al objetivo: un dia suma cerca de las kcal buscadas', () => {
+    for (const objetivo of [1600, 2800, 3300]) {
+      const semana = generarMenuSemanal({ calories: objetivo }, foodData);
+      const total = totalesDia(semana['Día 1']).kcal;
+      assert.ok(
+        Math.abs(total - objetivo) / objetivo < 0.15,
+        `objetivo ${objetivo}, dia suma ${total}`,
+      );
+    }
+  });
+
+  test('totalesDia suma kcal y macros de todo el dia', () => {
+    const totales = totalesDia({
+      desayuno: [{ nombre: 'A', macros: { kcal: 300, protein: 18, fat: 12, carbs: 30 } }],
+      cena: [{ nombre: 'B', macros: { kcal: 260, protein: 26, fat: 4, carbs: 32 } }],
+    });
+    assert.deepEqual(totales, { kcal: 560, protein: 44, fat: 16, carbs: 62 });
+    assert.deepEqual(totalesDia({}), { kcal: 0, protein: 0, fat: 0, carbs: 0 });
+  });
+
+  test('generarListaPlatos cuenta repeticiones por comida', () => {
+    const semana = generarMenuSemanal(macros, foodData);
+    const lista = generarListaPlatos(semana);
+    const totalVeces = Object.values(lista).flat().reduce((sum, p) => sum + p.veces, 0);
+    assert.equal(totalVeces, 7 * 6);
+    assert.ok(lista.desayuno.every((p) => p.veces === 1));
+  });
+
+  test('sustituirPlato cambia el plato sin repetir en la semana ni mutar el original', () => {
+    const semana = generarMenuSemanal(macros, foodData);
+    const original = semana['Día 1'].desayuno[0].nombre;
+    const nueva = sustituirPlato(semana, 'Día 1', 'desayuno', foodData, 330);
+    assert.notEqual(nueva['Día 1'].desayuno[0].nombre, original);
+    assert.equal(semana['Día 1'].desayuno[0].nombre, original);
+    const nombresDesayuno = Object.values(nueva).map((d) => d.desayuno[0].nombre);
+    assert.equal(new Set(nombresDesayuno).size, 7);
+  });
+
+  test('sustituirPlato sin alternativas devuelve copia igual, sin romper', () => {
+    const semana = { 'Día 1': { desayuno: [{ nombre: 'unico', macros: { kcal: 100 } }] } };
+    const nueva = sustituirPlato(semana, 'Día 1', 'desayuno', { desayuno: { unico: { kcal: 100 } } }, 100);
+    assert.equal(nueva['Día 1'].desayuno[0].nombre, 'unico');
+    assert.deepEqual(sustituirPlato(semana, 'Día 9', 'cena', foodData), semana);
+  });
+});
+
+describe('actividades (catalogo, kcal y balance)', () => {
+  test('el catalogo incluye padel y entrenamiento en casa con METs por intensidad', () => {
+    assert.equal(getActivity('padel').label, 'Pádel');
+    assert.equal(getActivity('padel').mets.normal, 7);
+    assert.equal(getActivity('casa').label, 'Entrenamiento en casa');
+    assert.equal(getActivity('custom').mets, null);
+    assert.equal(getActivity('no-existe'), null);
+    assert.ok(ACTIVITY_CATALOG.length >= 15);
+  });
+
+  test('calcularKcalActividad: MET x peso x horas, redondeando', () => {
+    // Pádel normal (7 MET) 90 min a 80 kg -> 7 * 80 * 1.5 = 840
+    assert.deepEqual(
+      calcularKcalActividad({ tipo: 'padel', intensidad: 'normal', minutos: 90, pesoKg: 80 }),
+      { kcal: 840, met: 7 },
+    );
+    // Intensidad por defecto: normal
+    assert.equal(calcularKcalActividad({ tipo: 'casa', minutos: 30, pesoKg: 70 }).met, 5.5);
+  });
+
+  test('custom exige MET manual en rango; entradas invalidas -> null', () => {
+    assert.equal(calcularKcalActividad({ tipo: 'custom', minutos: 60, pesoKg: 70 }), null);
+    assert.equal(
+      calcularKcalActividad({ tipo: 'custom', minutos: 60, pesoKg: 70, met: 6 }).kcal,
+      420,
+    );
+    assert.equal(calcularKcalActividad({ tipo: 'padel', minutos: 0, pesoKg: 70 }), null);
+    assert.equal(calcularKcalActividad({ tipo: 'padel', minutos: 60, pesoKg: 0 }), null);
+    assert.equal(calcularKcalActividad({ tipo: 'inventado', minutos: 60, pesoKg: 70 }), null);
+    assert.equal(
+      calcularKcalActividad({ tipo: 'padel', intensidad: 'extrema', minutos: 60, pesoKg: 70 }),
+      null,
+    );
+  });
+
+  test('resumenDia: restante = objetivo - comido + quemado', () => {
+    const r = resumenDia({
+      objetivoKcal: 2500,
+      comidoKcal: 900,
+      actividades: [{ kcal_est: 840, minutes: 90 }, { kcal: 200, minutes: 30 }],
+    });
+    assert.equal(r.quemadoKcal, 1040);
+    assert.equal(r.minutos, 120);
+    assert.equal(r.restanteKcal, 2640);
+  });
+
+  test('totalesConsumido suma los snapshots marcados', () => {
+    const t = totalesConsumido({
+      desayuno: { nombre: 'A', kcal: 300, protein: 18, fat: 12, carbs: 30 },
+      cena: { nombre: 'B', kcal: 260, protein: 26, fat: 4, carbs: 32 },
+    });
+    assert.deepEqual(t, { kcal: 560, protein: 44, fat: 16, carbs: 62 });
+    assert.deepEqual(totalesConsumido(null), { kcal: 0, protein: 0, fat: 0, carbs: 0 });
   });
 });
 

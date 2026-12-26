@@ -1,8 +1,8 @@
-// Reveals al hacer scroll con IntersectionObserver (sustituye a AOS).
-// Respeta prefers-reduced-motion: si esta activado no se oculta nada.
+// Reveal al hacer scroll con IntersectionObserver (estático, sin librerías).
+// Solo se aplica a bloques ya presentes en el DOM al cargar; respeta
+// prefers-reduced-motion y nunca oculta nada si no hay IntersectionObserver.
 const REVEAL_SELECTOR =
-  '.eyebrow, .hero-title, .hero-sub, .hero-ctas, .hero-stats, .product-card, .section-title, ' +
-  '.section-lead, .service-card, .testimonial, .glass, .photo-card, .display-outline';
+  '.tool-lead, .live-preview, .tool-panel, .photo-band, .week-empty, .calc-steps-list li, .limitsNow';
 
 export function initReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -11,7 +11,7 @@ export function initReveal() {
   const elements = [...document.querySelectorAll(REVEAL_SELECTOR)];
   elements.forEach((el, i) => {
     el.classList.add('reveal');
-    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    el.style.transitionDelay = `${(i % 4) * 60}ms`;
   });
 
   const observer = new IntersectionObserver(
@@ -23,7 +23,7 @@ export function initReveal() {
         }
       }
     },
-    { threshold: 0.12 },
+    { threshold: 0.08 },
   );
   elements.forEach((el) => observer.observe(el));
 }

@@ -7,6 +7,8 @@ const { poolQuery } = require('./db');
 const { createAuthRouter } = require('./routes/auth');
 const { createProfileRouter } = require('./routes/profile');
 const { createResultsRouter } = require('./routes/results');
+const { createActivitiesRouter } = require('./routes/activities');
+const { createDailyLogsRouter } = require('./routes/dailyLogs');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 function createApp({ query = poolQuery } = {}) {
@@ -69,6 +71,8 @@ function createApp({ query = poolQuery } = {}) {
   app.use('/api', createAuthRouter({ query }));
   app.use('/api', createProfileRouter({ query }));
   app.use('/api', createResultsRouter({ query }));
+  app.use('/api', createActivitiesRouter({ query }));
+  app.use('/api', createDailyLogsRouter({ query }));
 
   app.use('/api', notFound);
   app.use(errorHandler);
