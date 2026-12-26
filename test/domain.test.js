@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { calcularMacros } from '../public/js/domain/macros.js';
 import {
   generarMenuSemanal,
+  generarListaCompra,
   generarListaPlatos,
+  platoCumpleFiltros,
   sustituirPlato,
   totalesDia,
 } from '../public/js/domain/menu.js';
@@ -378,6 +380,91 @@ describe('generador de rutina semanal', () => {
         if (getExercise(e.exerciseId).reps.includes(' s')) assert.match(e.reps, /s$/);
       }
     }
+  });
+});
+
+describe('foodData ampliado y filtros (Fase 5)', () => {
+  const datosDe = (categoria, nombre) =>
+    Object.entries(foodData[categoria]).find(([k]) => k.replaceAll('_', ' ') === nombre)?.[1];
+
+  test('el dataset tiene 140 platos, todos con ingredientes, tiempo y tags', () => {
+    const platos = Object.values(foodData).flatMap((cat) => Object.values(cat));
+    assert.ok(platos.length >= 140, `solo hay ${platos.length}`);
+    for (const p of platos) {
+      assert.ok(p.kcal > 0 && p.tiempo >= 1 && Array.isArray(p.tags));
+      assert.ok(Array.isArray(p.ingredientes) && p.ingredientes.length >= 1);
+      for (const ing of p.ingredientes) {
+        assert.ok(ing.nombre && ing.cantidad > 0 && ing.unidad);
+      }
+    }
+    // Ninguna categoria queda corta para una semana sin repetir
+    for (const [cat, dishes] of Object.entries(foodData)) {
+      assert.ok(Object.keys(dishes).length >= 14, `${cat} tiene ${Object.keys(dishes).length}`);
+    }
+  });
+
+  test('filtro vegetariano: toda la semana cumple', () => {
+    const semana = generarMenuSemanal({ calories: 2200 }, foodData, { vegetariano: true });
+    for (const [dia, comidas] of Object.entries(semana)) {
+      for (const [cat, platos] of Object.entries(comidas)) {
+        assert.ok(
+          platoCumpleFiltros(datosDe(cat, platos[0].nombre), { vegetariano: true }),
+          `${dia}/${cat}: ${platos[0].nombre}`,
+        );
+      }
+    }
+  });
+
+  test('filtros sin gluten + max 20 min se respetan en las 6 comidas', () => {
+    const semana = generarMenuSemanal({ calories: 1800 }, foodData, {
+      sinGluten: true,
+      maxMinutos: 20,
+    });
+    for (const comidas of Object.values(semana)) {
+      for (const [cat, platos] of Object.entries(comidas)) {
+        assert.ok(
+          platoCumpleFiltros(datosDe(cat, platos[0].nombre), { sinGluten: true, maxMinutos: 20 }),
+          `${cat}: ${platos[0].nombre}`,
+        );
+      }
+    }
+  });
+
+  test('sustituirPlato respeta los filtros guardados', () => {
+    const semana = generarMenuSemanal({ calories: 2200 }, foodData, { vegetariano: true });
+    const nueva = sustituirPlato(semana, 'Día 1', 'cena', foodData, 500, { vegetariano: true });
+    assert.ok(
+      platoCumpleFiltros(datosDe('cena', nueva['Día 1'].cena[0].nombre), { vegetariano: true }),
+    );
+  });
+
+  test('generarListaCompra agrega y escala ingredientes por racion', () => {
+    const food = {
+      cena: {
+        plato_a: {
+          kcal: 300, protein: 10, fat: 5, carbs: 20, tiempo: 10, tags: [],
+          ingredientes: [
+            { nombre: 'Pollo', cantidad: 100, unidad: 'g' },
+            { nombre: 'Arroz', cantidad: 80, unidad: 'g' },
+          ],
+        },
+        plato_b: {
+          kcal: 300, protein: 10, fat: 5, carbs: 20, tiempo: 10, tags: [],
+          ingredientes: [{ nombre: 'Pollo', cantidad: 50, unidad: 'g' }],
+        },
+      },
+    };
+    const menu = {
+      'Día 1': { cena: [{ nombre: 'plato a', macros: { kcal: 600 }, porciones: 2 }] },
+      'Día 2': { cena: [{ nombre: 'plato b', macros: { kcal: 150 }, porciones: 0.5 }] },
+    };
+    const lista = generarListaCompra(menu, food);
+    const pollo = lista.find((i) => i.nombre === 'Pollo');
+    const arroz = lista.find((i) => i.nombre === 'Arroz');
+    assert.equal(pollo.cantidad, 100 * 2 + 50 * 0.5);
+    assert.equal(pollo.veces, 2);
+    assert.equal(arroz.cantidad, 160);
+    assert.deepEqual(generarListaCompra(menu, null), []);
   });
 });
 

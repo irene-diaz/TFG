@@ -4,73 +4,727 @@
             "protein": 18,
             "fat": 12,
             "carbs": 30,
-            "kcal": 330
+            "kcal": 330,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Jamon serrano",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 5.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 8,
+            "tags": []
         },
         "yogurt_griego_miel_nueces": {
             "protein": 15,
             "fat": 14,
             "carbs": 28,
-            "kcal": 330
+            "kcal": 330,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur griego",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "avena_frutas_chia": {
             "protein": 12,
             "fat": 8,
             "carbs": 45,
-            "kcal": 310
+            "kcal": 310,
+            "ingredientes": [
+                {
+                    "nombre": "Avena",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Semillas de chia",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 150.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 8,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "tortilla_espinacas": {
             "protein": 20,
             "fat": 10,
             "carbs": 8,
-            "kcal": 250
+            "kcal": 250,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 5.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "batido_proteico_platano": {
             "protein": 25,
             "fat": 4,
             "carbs": 30,
-            "kcal": 280
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Platano",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 250.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "pan_integral_aguacate_huevo": {
             "protein": 20,
             "fat": 18,
             "carbs": 28,
-            "kcal": 360
+            "kcal": 360,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "creps_integrales_fruta": {
             "protein": 12,
             "fat": 6,
             "carbs": 48,
-            "kcal": 330
+            "kcal": 330,
+            "ingredientes": [
+                {
+                    "nombre": "Harina integral",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 100.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "muesli_yogurt_frutos_rojos": {
             "protein": 11,
             "fat": 6,
             "carbs": 42,
-            "kcal": 310
+            "kcal": 310,
+            "ingredientes": [
+                {
+                    "nombre": "Muesli",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Frutos rojos",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "pudin_chia": {
             "protein": 10,
             "fat": 9,
             "carbs": 36,
-            "kcal": 300
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Semillas de chia",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "tostada_salmón_aguacate": {
             "protein": 22,
             "fat": 16,
             "carbs": 24,
-            "kcal": 360
+            "kcal": 360,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salmon ahumado",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 8,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "huevos_revueltos_pavo": {
             "protein": 25,
             "fat": 12,
             "carbs": 4,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Pechuga de pavo",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 30.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "smoothie_espinaca_mango": {
             "protein": 10,
             "fat": 2,
             "carbs": 40,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mango",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "yogurt_bowl_avena": {
+            "protein": 16,
+            "fat": 9,
+            "carbs": 38,
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "tostadas_integrales_huevo": {
+            "protein": 22,
+            "fat": 11,
+            "carbs": 32,
+            "kcal": 320,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "batido_avena_cacahuete": {
+            "protein": 14,
+            "fat": 13,
+            "carbs": 46,
+            "kcal": 350,
+            "ingredientes": [
+                {
+                    "nombre": "Leche",
+                    "cantidad": 250.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mantequilla de cacahuete",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "tortitas_avena_platano": {
+            "protein": 11,
+            "fat": 7,
+            "carbs": 44,
+            "kcal": 290,
+            "ingredientes": [
+                {
+                    "nombre": "Avena",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 80.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "queso_fresco_tomate": {
+            "protein": 19,
+            "fat": 6,
+            "carbs": 28,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 5.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "muesli_leche_fruta": {
+            "protein": 13,
+            "fat": 8,
+            "carbs": 52,
+            "kcal": 330,
+            "ingredientes": [
+                {
+                    "nombre": "Muesli",
+                    "cantidad": 65.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 220.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Manzana",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "cafe_proteico_avena": {
+            "protein": 24,
+            "fat": 4,
+            "carbs": 26,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Cafe",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 100.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "tostada_queso_huevo": {
+            "protein": 21,
+            "fat": 12,
+            "carbs": 30,
+            "kcal": 310,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "porridge_manzana_canela": {
+            "protein": 9,
+            "fat": 6,
+            "carbs": 48,
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Avena",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 220.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Manzana",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Canela",
+                    "cantidad": 2.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "yogurt_kefir_miel": {
+            "protein": 15,
+            "fat": 7,
+            "carbs": 24,
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Kefir",
+                    "cantidad": 250.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "huevos_pochados_espinacas": {
+            "protein": 17,
+            "fat": 10,
+            "carbs": 5,
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "batido_mango_chia": {
+            "protein": 8,
+            "fat": 8,
+            "carbs": 40,
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Mango",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Semillas de chia",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         }
     },
     "media_manana": {
@@ -78,55 +732,496 @@
             "protein": 20,
             "fat": 4,
             "carbs": 35,
-            "kcal": 280
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Pan",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pechuga de pavo",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": []
         },
         "fruta_nueces": {
             "protein": 6,
             "fat": 12,
             "carbs": 25,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Manzana",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         },
         "yogurt_con_fruta": {
             "protein": 10,
             "fat": 4,
             "carbs": 22,
-            "kcal": 170
+            "kcal": 170,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pera",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "hummus_pan_integral": {
             "protein": 10,
             "fat": 8,
             "carbs": 30,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Hummus",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "manzana_almendras": {
             "protein": 4,
             "fat": 9,
             "carbs": 28,
-            "kcal": 210
+            "kcal": 210,
+            "ingredientes": [
+                {
+                    "nombre": "Manzana",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Almendras",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         },
         "barrita_casera_avena": {
             "protein": 6,
             "fat": 5,
             "carbs": 22,
-            "kcal": 170
+            "kcal": 170,
+            "ingredientes": [
+                {
+                    "nombre": "Avena",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Datiles",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mantequilla de cacahuete",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "batido_pequeno_proteinas": {
             "protein": 22,
             "fat": 3,
             "carbs": 10,
-            "kcal": 160
+            "kcal": 160,
+            "ingredientes": [
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "queso_fresco_frutos_rojos": {
             "protein": 10,
             "fat": 4,
             "carbs": 16,
-            "kcal": 130
+            "kcal": 130,
+            "ingredientes": [
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Frutos rojos",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 8.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "galletas_arroz_aguacate": {
             "protein": 4,
             "fat": 8,
             "carbs": 20,
-            "kcal": 160
+            "kcal": 160,
+            "ingredientes": [
+                {
+                    "nombre": "Galletas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "bocadillo_atun_pequeno": {
+            "protein": 17,
+            "fat": 7,
+            "carbs": 30,
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Pan",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Atun en conserva",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "queso_y_membrillo": {
+            "protein": 11,
+            "fat": 8,
+            "carbs": 22,
+            "kcal": 210,
+            "ingredientes": [
+                {
+                    "nombre": "Queso curado",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Membrillo",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "leche_galletas_integrales": {
+            "protein": 9,
+            "fat": 6,
+            "carbs": 34,
+            "kcal": 230,
+            "ingredientes": [
+                {
+                    "nombre": "Leche",
+                    "cantidad": 250.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Galletas integrales",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "fruta_yogur_natural": {
+            "protein": 12,
+            "fat": 4,
+            "carbs": 28,
+            "kcal": 200,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Kiwi",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "palitos_zanahoria_hummus": {
+            "protein": 7,
+            "fat": 8,
+            "carbs": 20,
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Hummus",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegano"
+            ]
+        },
+        "tortitas_queso_tierno": {
+            "protein": 13,
+            "fat": 6,
+            "carbs": 22,
+            "kcal": 200,
+            "ingredientes": [
+                {
+                    "nombre": "Tortitas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso tierno",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "batido_cafe_proteico": {
+            "protein": 23,
+            "fat": 3,
+            "carbs": 6,
+            "kcal": 150,
+            "ingredientes": [
+                {
+                    "nombre": "Cafe",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 100.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "pan_centeno_jamon": {
+            "protein": 16,
+            "fat": 6,
+            "carbs": 28,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Pan de centeno",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Jamon serrano",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "frutos_secos_platano": {
+            "protein": 7,
+            "fat": 12,
+            "carbs": 32,
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Platano",
+                    "cantidad": 110.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Frutos secos",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "skyr_frutos_rojos": {
+            "protein": 19,
+            "fat": 3,
+            "carbs": 14,
+            "kcal": 170,
+            "ingredientes": [
+                {
+                    "nombre": "Skyr",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Frutos rojos",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "bocadillo_salmon_queso": {
+            "protein": 18,
+            "fat": 9,
+            "carbs": 27,
+            "kcal": 270,
+            "ingredientes": [
+                {
+                    "nombre": "Pan",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salmon ahumado",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "sin-lactosa"
+            ]
         }
     },
     "almuerzo": {
@@ -134,121 +1229,1140 @@
             "protein": 38,
             "fat": 12,
             "carbs": 42,
-            "kcal": 420
+            "kcal": 420,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 45,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "pasta_integral_tomate_atun": {
             "protein": 35,
             "fat": 10,
             "carbs": 60,
-            "kcal": 470
+            "kcal": 470,
+            "ingredientes": [
+                {
+                    "nombre": "Pasta integral",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Atun",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "lentejas_estofadas": {
             "protein": 28,
             "fat": 8,
             "carbs": 55,
-            "kcal": 420
+            "kcal": 420,
+            "ingredientes": [
+                {
+                    "nombre": "Lentejas cocidas",
+                    "cantidad": 250.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 35,
+            "tags": [
+                "vegano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "salmon_plancha_arroz": {
             "protein": 32,
             "fat": 18,
             "carbs": 45,
-            "kcal": 480
+            "kcal": 480,
+            "ingredientes": [
+                {
+                    "nombre": "Salmon",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Brocoli",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "pavo_arroz_brocoli": {
             "protein": 36,
             "fat": 6,
             "carbs": 50,
-            "kcal": 410
+            "kcal": 410,
+            "ingredientes": [
+                {
+                    "nombre": "Pavo",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Brocoli",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "ternera_guisada_verduras": {
             "protein": 34,
             "fat": 14,
             "carbs": 32,
-            "kcal": 390
+            "kcal": 390,
+            "ingredientes": [
+                {
+                    "nombre": "Ternera",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Guisantes",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 50,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "tortilla_patata_ensalada": {
             "protein": 22,
             "fat": 14,
             "carbs": 38,
-            "kcal": 380
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 3.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "quinoa_verduras_garbanzos": {
             "protein": 24,
             "fat": 10,
             "carbs": 50,
-            "kcal": 390
+            "kcal": 390,
+            "ingredientes": [
+                {
+                    "nombre": "Quinoa cocida",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Garbanzos cocidos",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "vegano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "albondigas_arroz": {
             "protein": 30,
             "fat": 15,
             "carbs": 48,
-            "kcal": 450
+            "kcal": 450,
+            "ingredientes": [
+                {
+                    "nombre": "Carne picada mixta",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 40,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "berenjenas_rellenas_ternera": {
             "protein": 28,
             "fat": 16,
             "carbs": 30,
-            "kcal": 420
+            "kcal": 420,
+            "ingredientes": [
+                {
+                    "nombre": "Berenjena",
+                    "cantidad": 250.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ternera picada",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso rallado",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 45,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "pollo_mediterraneo_olivas": {
             "protein": 40,
             "fat": 14,
             "carbs": 28,
-            "kcal": 430
+            "kcal": 430,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate cherry",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Olivas",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso feta",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "paella_pollo_verduras": {
             "protein": 30,
             "fat": 12,
             "carbs": 65,
-            "kcal": 520
+            "kcal": 520,
+            "ingredientes": [
+                {
+                    "nombre": "Arroz",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Guisantes",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 300.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 40,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "garbanzos_con_bacalao": {
             "protein": 32,
             "fat": 8,
             "carbs": 40,
-            "kcal": 380
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Garbanzos cocidos",
+                    "cantidad": 220.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Bacalao",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "sandwich_integral_pollo": {
             "protein": 32,
             "fat": 10,
             "carbs": 45,
-            "kcal": 400
+            "kcal": 400,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo a la plancha",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "pescado_horno_boniato": {
             "protein": 30,
             "fat": 8,
             "carbs": 48,
-            "kcal": 390
+            "kcal": 390,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Boniato",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 35,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "tacos_pollo_verduras": {
             "protein": 28,
             "fat": 10,
             "carbs": 42,
-            "kcal": 380
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Tortillas de maiz",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "pasta_pesto_pollo_ligero": {
             "protein": 35,
             "fat": 12,
             "carbs": 58,
-            "kcal": 480
+            "kcal": 480,
+            "ingredientes": [
+                {
+                    "nombre": "Pasta integral",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pesto",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate cherry",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "cuscus_pollo_verduras": {
             "protein": 30,
             "fat": 8,
             "carbs": 55,
-            "kcal": 420
+            "kcal": 420,
+            "ingredientes": [
+                {
+                    "nombre": "Cuscus",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "poke_bowl_salmon": {
             "protein": 34,
             "fat": 14,
             "carbs": 60,
-            "kcal": 520
+            "kcal": 520,
+            "ingredientes": [
+                {
+                    "nombre": "Salmon",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Edamame",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Soja",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "hamburguesa_pavo_casera": {
             "protein": 36,
             "fat": 12,
             "carbs": 40,
-            "kcal": 430
+            "kcal": 430,
+            "ingredientes": [
+                {
+                    "nombre": "Carne de pavo picada",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan de hamburguesa integral",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "arroz_negro_marisco": {
+            "protein": 34,
+            "fat": 11,
+            "carbs": 58,
+            "kcal": 480,
+            "ingredientes": [
+                {
+                    "nombre": "Arroz",
+                    "cantidad": 95.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calamar",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Gambas",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 300.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 40,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "lentejas_curry_coco": {
+            "protein": 20,
+            "fat": 12,
+            "carbs": 48,
+            "kcal": 390,
+            "ingredientes": [
+                {
+                    "nombre": "Lentejas cocidas",
+                    "cantidad": 240.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche de coco ligera",
+                    "cantidad": 120.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Curry",
+                    "cantidad": 8.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 35,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "pollo_teriyaki_arroz": {
+            "protein": 40,
+            "fat": 9,
+            "carbs": 52,
+            "kcal": 460,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 190.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salsa teriyaki",
+                    "cantidad": 20.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Brocoli",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "ensalada_cesar_pollo": {
+            "protein": 38,
+            "fat": 16,
+            "carbs": 18,
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso parmesano",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan integral tostado",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "sin-gluten"
+            ]
+        },
+        "fideua_verduras": {
+            "protein": 15,
+            "fat": 10,
+            "carbs": 60,
+            "kcal": 400,
+            "ingredientes": [
+                {
+                    "nombre": "Fideos gordos",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 320.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 35,
+            "tags": [
+                "vegano"
+            ]
+        },
+        "merluza_salsa_verde": {
+            "protein": 34,
+            "fat": 12,
+            "carbs": 14,
+            "kcal": 320,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Guisantes",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Esparragos",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 150.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "burrito_pollo_arroz": {
+            "protein": 36,
+            "fat": 13,
+            "carbs": 46,
+            "kcal": 460,
+            "ingredientes": [
+                {
+                    "nombre": "Tortilla de trigo grande",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Frijoles",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "wok_fideos_pollo": {
+            "protein": 35,
+            "fat": 11,
+            "carbs": 55,
+            "kcal": 470,
+            "ingredientes": [
+                {
+                    "nombre": "Fideos de arroz",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salsa de soja",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "dorada_horno_verduras": {
+            "protein": 36,
+            "fat": 10,
+            "carbs": 16,
+            "kcal": 310,
+            "ingredientes": [
+                {
+                    "nombre": "Dorada",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 40,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "estofado_ternera_patata": {
+            "protein": 37,
+            "fat": 15,
+            "carbs": 34,
+            "kcal": 430,
+            "ingredientes": [
+                {
+                    "nombre": "Ternera",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Guisantes",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 55,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "ensalada_poke_atun": {
+            "protein": 18,
+            "fat": 8,
+            "carbs": 36,
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Atun en conserva",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "merluza_microondas_verduras": {
+            "protein": 30,
+            "fat": 6,
+            "carbs": 14,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Limon",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "ensalada_quinoa_garbanzos": {
+            "protein": 14,
+            "fat": 9,
+            "carbs": 38,
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Quinoa cocida",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Garbanzos cocidos",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "curry_verduras_tofu": {
+            "protein": 18,
+            "fat": 12,
+            "carbs": 28,
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Tofu",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche de coco ligera",
+                    "cantidad": 120.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "vegano",
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         }
     },
     "merienda": {
@@ -256,37 +2370,483 @@
             "protein": 20,
             "fat": 2,
             "carbs": 8,
-            "kcal": 140
+            "kcal": 140,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur griego 0%",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "tortitas_arroz_pavo": {
             "protein": 12,
             "fat": 3,
             "carbs": 20,
-            "kcal": 160
+            "kcal": 160,
+            "ingredientes": [
+                {
+                    "nombre": "Tortitas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pechuga de pavo",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "smoothie_frutas": {
             "protein": 6,
             "fat": 1,
             "carbs": 45,
-            "kcal": 200
+            "kcal": 200,
+            "ingredientes": [
+                {
+                    "nombre": "Platano",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "galletas_arroz_mantequilla_cacahuete": {
             "protein": 6,
             "fat": 10,
             "carbs": 18,
-            "kcal": 180
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Galletas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mantequilla de cacahuete",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "pan_integral_queso_fresco": {
             "protein": 14,
             "fat": 6,
             "carbs": 28,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "frutos_rojos_queso_batido": {
             "protein": 16,
             "fat": 4,
             "carbs": 22,
-            "kcal": 180
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Frutos rojos",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco batido",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "barrita_datil_mani": {
+            "protein": 6,
+            "fat": 10,
+            "carbs": 30,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Datiles",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cacahuete",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "batido_platano_avena": {
+            "protein": 12,
+            "fat": 6,
+            "carbs": 42,
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Platano",
+                    "cantidad": 110.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Avena",
+                    "cantidad": 35.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 8.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "queso_fresco_miel": {
+            "protein": 17,
+            "fat": 6,
+            "carbs": 13,
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 12.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "tortitas_atun": {
+            "protein": 15,
+            "fat": 5,
+            "carbs": 18,
+            "kcal": 190,
+            "ingredientes": [
+                {
+                    "nombre": "Tortitas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Atun en conserva",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "fruta_batida_proteica": {
+            "protein": 18,
+            "fat": 3,
+            "carbs": 26,
+            "kcal": 210,
+            "ingredientes": [
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur griego 0%",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "pan_integral_pavo": {
+            "protein": 15,
+            "fat": 5,
+            "carbs": 26,
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Pan integral",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pechuga de pavo",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "kefir_frutos_rojos": {
+            "protein": 11,
+            "fat": 5,
+            "carbs": 20,
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Kefir",
+                    "cantidad": 220.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Frutos rojos",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "galletas_avena_caseras": {
+            "protein": 7,
+            "fat": 9,
+            "carbs": 32,
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Avena",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Platano",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mantequilla de cacahuete",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano"
+            ]
+        },
+        "hummus_pan_pita": {
+            "protein": 8,
+            "fat": 7,
+            "carbs": 28,
+            "kcal": 215,
+            "ingredientes": [
+                {
+                    "nombre": "Hummus",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pan de pita",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegano"
+            ]
+        },
+        "smoothie_verde": {
+            "protein": 6,
+            "fat": 2,
+            "carbs": 24,
+            "kcal": 140,
+            "ingredientes": [
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Manzana verde",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Limon",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "bocadillo_queso_pequeno": {
+            "protein": 13,
+            "fat": 9,
+            "carbs": 27,
+            "kcal": 250,
+            "ingredientes": [
+                {
+                    "nombre": "Pan",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso tierno",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "yogurt_muesli_miel": {
+            "protein": 14,
+            "fat": 7,
+            "carbs": 34,
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Muesli",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Miel",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano"
+            ]
         }
     },
     "cena": {
@@ -294,103 +2854,967 @@
             "protein": 30,
             "fat": 6,
             "carbs": 18,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "tortilla_francesa_verduras": {
             "protein": 20,
             "fat": 10,
             "carbs": 12,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "ensalada_pollo_aguacate": {
             "protein": 28,
             "fat": 12,
             "carbs": 15,
-            "kcal": 290
+            "kcal": 290,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "sopa_verduras_huevo": {
             "protein": 18,
             "fat": 6,
             "carbs": 22,
-            "kcal": 240
+            "kcal": 240,
+            "ingredientes": [
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 200.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 300.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "merluza_patata_cocida": {
             "protein": 26,
             "fat": 4,
             "carbs": 32,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Patata",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "atun_tomate_aceite": {
             "protein": 32,
             "fat": 12,
             "carbs": 10,
-            "kcal": 300
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Atun en conserva",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 8,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "salmon_horno_verduras": {
             "protein": 34,
             "fat": 18,
             "carbs": 14,
-            "kcal": 360
+            "kcal": 360,
+            "ingredientes": [
+                {
+                    "nombre": "Salmon",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "pollo_plancha_calabacin": {
             "protein": 35,
             "fat": 8,
             "carbs": 14,
-            "kcal": 290
+            "kcal": 290,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 5.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "wok_verduras_tofu": {
             "protein": 20,
             "fat": 10,
             "carbs": 22,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Tofu",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salsa de soja",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Fideos de arroz",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         },
         "tacos_pescado_ligeros": {
             "protein": 26,
             "fat": 8,
             "carbs": 35,
-            "kcal": 320
+            "kcal": 320,
+            "ingredientes": [
+                {
+                    "nombre": "Tortillas de maiz",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "ensalada_griega_pollo": {
             "protein": 24,
             "fat": 14,
             "carbs": 10,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso feta",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Olivas",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-gluten"
+            ]
         },
         "crema_calabacin": {
             "protein": 8,
             "fat": 6,
             "carbs": 20,
-            "kcal": 150
+            "kcal": 150,
+            "ingredientes": [
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 300.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso fresco",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "verduras_horno_feta": {
             "protein": 10,
             "fat": 12,
             "carbs": 20,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Berenjena",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Calabacin",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso feta",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 35,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "pavo_espinacas_salteadas": {
             "protein": 32,
             "fat": 8,
             "carbs": 12,
-            "kcal": 260
+            "kcal": 260,
+            "ingredientes": [
+                {
+                    "nombre": "Pavo",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 10.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "sopa_pollo_fideos": {
             "protein": 22,
             "fat": 8,
             "carbs": 32,
-            "kcal": 300
+            "kcal": 300,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fideos",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 350.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "sin-lactosa"
+            ]
         },
         "revuelto_gambas_verduras": {
             "protein": 28,
             "fat": 10,
             "carbs": 10,
-            "kcal": 280
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Gambas",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "cena_poke_light": {
             "protein": 30,
             "fat": 10,
             "carbs": 26,
-            "kcal": 310
+            "kcal": 310,
+            "ingredientes": [
+                {
+                    "nombre": "Salmon",
+                    "cantidad": 110.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aguacate",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "sin-lactosa"
+            ]
+        },
+        "crema_calabaza_jengibre": {
+            "protein": 8,
+            "fat": 7,
+            "carbs": 26,
+            "kcal": 210,
+            "ingredientes": [
+                {
+                    "nombre": "Calabaza",
+                    "cantidad": 300.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Jengibre",
+                    "cantidad": 8.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche de coco ligera",
+                    "cantidad": 80.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "tortilla_espinacas_queso": {
+            "protein": 20,
+            "fat": 13,
+            "carbs": 6,
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso rallado",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "wok_tofu_fideos": {
+            "protein": 22,
+            "fat": 11,
+            "carbs": 38,
+            "kcal": 350,
+            "ingredientes": [
+                {
+                    "nombre": "Tofu",
+                    "cantidad": 160.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Fideos de arroz",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Verduras variadas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Salsa de soja",
+                    "cantidad": 15.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 20,
+            "tags": [
+                "vegano"
+            ]
+        },
+        "ensalada_atun_huevo": {
+            "protein": 32,
+            "fat": 12,
+            "carbs": 8,
+            "kcal": 280,
+            "ingredientes": [
+                {
+                    "nombre": "Atun en conserva",
+                    "cantidad": 110.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "ensalada_quinoa_merluza": {
+            "protein": 34,
+            "fat": 10,
+            "carbs": 36,
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Quinoa cocida",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten"
+            ]
+        },
+        "pollo_curry_ligero": {
+            "protein": 36,
+            "fat": 13,
+            "carbs": 28,
+            "kcal": 380,
+            "ingredientes": [
+                {
+                    "nombre": "Pollo",
+                    "cantidad": 170.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Leche de coco ligera",
+                    "cantidad": 140.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Curry",
+                    "cantidad": 8.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Arroz cocido",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 30,
+            "tags": [
+                "sin-gluten"
+            ]
+        },
+        "revuelto_champinones": {
+            "protein": 17,
+            "fat": 12,
+            "carbs": 6,
+            "kcal": 200,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Champinones",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "sopa_miso_tofu": {
+            "protein": 14,
+            "fat": 6,
+            "carbs": 12,
+            "kcal": 170,
+            "ingredientes": [
+                {
+                    "nombre": "Tofu",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pasta miso",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Alga wakame",
+                    "cantidad": 10.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Caldo",
+                    "cantidad": 300.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 15,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "tacos_merluza_ligeros": {
+            "protein": 28,
+            "fat": 8,
+            "carbs": 30,
+            "kcal": 320,
+            "ingredientes": [
+                {
+                    "nombre": "Tortillas de maiz",
+                    "cantidad": 55.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Merluza",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lechuga",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 18,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "berenjena_parmesana_ligera": {
+            "protein": 16,
+            "fat": 11,
+            "carbs": 18,
+            "kcal": 250,
+            "ingredientes": [
+                {
+                    "nombre": "Berenjena",
+                    "cantidad": 250.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 130.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mozzarella",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Albahaca",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 40,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "salmon_lentejas_ensalada": {
+            "protein": 35,
+            "fat": 14,
+            "carbs": 30,
+            "kcal": 390,
+            "ingredientes": [
+                {
+                    "nombre": "Salmon",
+                    "cantidad": 140.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Lentejas cocidas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Cebolla",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "huevos_espinacas_salteadas": {
+            "protein": 18,
+            "fat": 11,
+            "carbs": 5,
+            "kcal": 190,
+            "ingredientes": [
+                {
+                    "nombre": "Huevos",
+                    "cantidad": 2.0,
+                    "unidad": "ud"
+                },
+                {
+                    "nombre": "Espinacas",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 5.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 12,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "pizza_integral_verduras": {
+            "protein": 18,
+            "fat": 10,
+            "carbs": 44,
+            "kcal": 350,
+            "ingredientes": [
+                {
+                    "nombre": "Masa integral",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Tomate triturado",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mozzarella",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pimiento",
+                    "cantidad": 50.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Champinones",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 25,
+            "tags": [
+                "vegetariano"
+            ]
         }
     },
     "snacks": {
@@ -398,49 +3822,404 @@
             "protein": 6,
             "fat": 9,
             "carbs": 28,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Manzana",
+                    "cantidad": 150.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Mantequilla de cacahuete",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "huevo_cocido": {
             "protein": 6,
             "fat": 5,
             "carbs": 1,
-            "kcal": 70
+            "kcal": 70,
+            "ingredientes": [
+                {
+                    "nombre": "Huevo",
+                    "cantidad": 1.0,
+                    "unidad": "ud"
+                }
+            ],
+            "tiempo": 10,
+            "tags": [
+                "vegetariano",
+                "sin-gluten",
+                "sin-lactosa"
+            ]
         },
         "barrita_proteica": {
             "protein": 18,
             "fat": 5,
             "carbs": 20,
-            "kcal": 220
+            "kcal": 220,
+            "ingredientes": [
+                {
+                    "nombre": "Barrita proteica comercial",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 1,
+            "tags": [
+                "vegetariano"
+            ]
         },
         "frutos_secos": {
             "protein": 6,
             "fat": 14,
             "carbs": 8,
-            "kcal": 180
+            "kcal": 180,
+            "ingredientes": [
+                {
+                    "nombre": "Frutos secos variados",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 1,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         },
         "yogurt_natural": {
             "protein": 6,
             "fat": 3,
             "carbs": 8,
-            "kcal": 90
+            "kcal": 90,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur natural",
+                    "cantidad": 180.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 1,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
         },
         "hummus_verduras": {
             "protein": 4,
             "fat": 6,
             "carbs": 12,
-            "kcal": 120
+            "kcal": 120,
+            "ingredientes": [
+                {
+                    "nombre": "Hummus",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Zanahoria",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegano"
+            ]
         },
         "datiles_nueces": {
             "protein": 4,
             "fat": 8,
             "carbs": 28,
-            "kcal": 190
+            "kcal": 190,
+            "ingredientes": [
+                {
+                    "nombre": "Datiles",
+                    "cantidad": 40.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 2,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         },
         "palitos_pepino_tzatziki": {
             "protein": 4,
             "fat": 5,
             "carbs": 10,
-            "kcal": 90
+            "kcal": 90,
+            "ingredientes": [
+                {
+                    "nombre": "Pepino",
+                    "cantidad": 100.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Yogur griego",
+                    "cantidad": 80.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Ajo",
+                    "cantidad": 3.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Eneldo",
+                    "cantidad": 2.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 6,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "pipas_calabaza": {
+            "protein": 7,
+            "fat": 10,
+            "carbs": 5,
+            "kcal": 150,
+            "ingredientes": [
+                {
+                    "nombre": "Semillas de calabaza",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 1,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "edamame_sal": {
+            "protein": 9,
+            "fat": 4,
+            "carbs": 7,
+            "kcal": 120,
+            "ingredientes": [
+                {
+                    "nombre": "Edamame cocido",
+                    "cantidad": 120.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Sal",
+                    "cantidad": 2.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 8,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "aceitunas_queso": {
+            "protein": 6,
+            "fat": 12,
+            "carbs": 3,
+            "kcal": 160,
+            "ingredientes": [
+                {
+                    "nombre": "Olivas",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Queso curado",
+                    "cantidad": 30.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "palomitas_caseras": {
+            "protein": 4,
+            "fat": 3,
+            "carbs": 26,
+            "kcal": 150,
+            "ingredientes": [
+                {
+                    "nombre": "Maiz para palomitas",
+                    "cantidad": 35.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Aceite de oliva",
+                    "cantidad": 5.0,
+                    "unidad": "ml"
+                }
+            ],
+            "tiempo": 8,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "bebida_yogurt_proteica": {
+            "protein": 16,
+            "fat": 3,
+            "carbs": 12,
+            "kcal": 150,
+            "ingredientes": [
+                {
+                    "nombre": "Yogur bebible",
+                    "cantidad": 200.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Proteina en polvo",
+                    "cantidad": 15.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "nueces_pasas": {
+            "protein": 5,
+            "fat": 11,
+            "carbs": 20,
+            "kcal": 200,
+            "ingredientes": [
+                {
+                    "nombre": "Nueces",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pasas",
+                    "cantidad": 25.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 2,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
+        },
+        "kefir_fresa": {
+            "protein": 9,
+            "fat": 4,
+            "carbs": 16,
+            "kcal": 140,
+            "ingredientes": [
+                {
+                    "nombre": "Kefir",
+                    "cantidad": 220.0,
+                    "unidad": "ml"
+                },
+                {
+                    "nombre": "Fresas",
+                    "cantidad": 70.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "galletas_arroz_pavo": {
+            "protein": 11,
+            "fat": 3,
+            "carbs": 20,
+            "kcal": 155,
+            "ingredientes": [
+                {
+                    "nombre": "Galletas de arroz",
+                    "cantidad": 20.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pechuga de pavo",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 3,
+            "tags": [
+                "sin-gluten",
+                "sin-lactosa"
+            ]
+        },
+        "queso_tierno_fruta": {
+            "protein": 10,
+            "fat": 8,
+            "carbs": 14,
+            "kcal": 170,
+            "ingredientes": [
+                {
+                    "nombre": "Queso tierno",
+                    "cantidad": 60.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Pera",
+                    "cantidad": 90.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 4,
+            "tags": [
+                "vegetariano",
+                "sin-gluten"
+            ]
+        },
+        "chips_manzana_canela": {
+            "protein": 2,
+            "fat": 1,
+            "carbs": 28,
+            "kcal": 130,
+            "ingredientes": [
+                {
+                    "nombre": "Manzana deshidratada",
+                    "cantidad": 45.0,
+                    "unidad": "g"
+                },
+                {
+                    "nombre": "Canela",
+                    "cantidad": 2.0,
+                    "unidad": "g"
+                }
+            ],
+            "tiempo": 5,
+            "tags": [
+                "vegano",
+                "sin-gluten"
+            ]
         }
     }
 }

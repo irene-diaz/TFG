@@ -224,6 +224,17 @@
               <p class="field-note">El multiplicador exacto se ve en tu ficha y en la tabla «Tu TDEE según actividad».</p>
             </fieldset>
 
+            <fieldset class="tool-fieldset">
+              <legend><span class="step-num">4</span> Preferencias del menú <span class="small-muted fw-normal">(opcional)</span></legend>
+              <div class="segmented wrap" aria-label="Preferencias del menú">
+                <label class="segmented-opt"><input type="checkbox" id="dietVegetariano" class="visually-hidden"><span>Vegetariano</span></label>
+                <label class="segmented-opt"><input type="checkbox" id="dietSinGluten" class="visually-hidden"><span>Sin gluten</span></label>
+                <label class="segmented-opt"><input type="checkbox" id="dietRapido" class="visually-hidden"><span>En 20 min o menos</span></label>
+              </div>
+              <p class="field-note">El menú de la semana y el botón ↻ respetan estas preferencias. Si una comida no
+                tuviera opciones que encajen, se usa la más cercana disponible.</p>
+            </fieldset>
+
             <div class="tool-actions">
               <button class="btn btn-primary-ink btn-lg" type="submit">Calcular mi plan</button>
               <button id="resetBtn" type="button" class="btn btn-outline-ink btn-lg">Limpiar</button>
@@ -601,7 +612,8 @@
           <h3>Limitaciones honestas</h3>
           <ul>
             <li>Son estimaciones poblacionales: dos personas con los mismos datos pueden gastar distinto.</li>
-            <li>El menú sale de una base de 72 platos; las kcal son orientativas por plato.</li>
+            <li>El menú sale de una base de 140 platos con ingredientes, tiempo y etiquetas (vegetariano,
+              sin gluten); las kcal son orientativas por plato.</li>
             <li>Esto no sustituye consejo médico ni de un dietista-nutricionista titulado.</li>
           </ul>
         </div>

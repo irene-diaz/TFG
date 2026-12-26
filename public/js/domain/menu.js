@@ -93,11 +93,71 @@ export function generarListaPlatos(menuSemanal) {
   return lista;
 }
 
+// Filtros opcionales del menu: { vegetariano, sinGluten, maxMinutos }.
+// Un plato sin `tags`/`tiempo` (datos antiguos) se considera que cumple:
+// filtrar solo puede excluir lo que consta que no encaja.
+export function platoCumpleFiltros(plato, filtros = {}) {
+  if (!plato) return false;
+  const tags = Array.isArray(plato.tags) ? plato.tags : [];
+  if (filtros.vegetariano && !tags.includes('vegetariano')) return false;
+  if (filtros.sinGluten && !tags.includes('sin-gluten')) return false;
+  if (filtros.maxMinutos && Number(plato.tiempo) > Number(filtros.maxMinutos)) return false;
+  return true;
+}
+
+// Lista de la compra real: agrega ingredientes de los platos del menu,
+// escalando cada cantidad por la racion aplicada a ese plato.
+// Devuelve [] si foodData no trae ingredientes (ahi manda generarListaPlatos).
+export function generarListaCompra(menuSemanal, foodData) {
+  if (!foodData || !menuSemanal) return [];
+  const porNombre = new Map(); // categoria -> Map(nombrePlato -> datos)
+  const mapaDe = (categoria) => {
+    if (!porNombre.has(categoria)) {
+      const mapa = new Map();
+      for (const [key, datos] of Object.entries(foodData[categoria] || {})) {
+        mapa.set(nombrePlato(key), datos);
+      }
+      porNombre.set(categoria, mapa);
+    }
+    return porNombre.get(categoria);
+  };
+
+  const totales = new Map(); // "nombre|unidad" -> fila
+  for (const [dia, comidas] of Object.entries(menuSemanal)) {
+    void dia;
+    for (const [categoria, platos] of Object.entries(comidas || {})) {
+      for (const plato of platos || []) {
+        const datos = mapaDe(categoria).get(plato?.nombre);
+        const factor = Number(plato?.porciones) || 1;
+        for (const ing of datos?.ingredientes || []) {
+          const clave = `${ing.nombre.toLowerCase()}|${ing.unidad}`;
+          const fila = totales.get(clave) || {
+            nombre: ing.nombre,
+            unidad: ing.unidad,
+            cantidad: 0,
+            veces: 0,
+          };
+          fila.cantidad += (Number(ing.cantidad) || 0) * factor;
+          fila.veces += 1;
+          totales.set(clave, fila);
+        }
+      }
+    }
+  }
+  return [...totales.values()]
+    .map((f) => ({
+      ...f,
+      // Las unidades discretas (huevos, tortillas) se compran enteras.
+      cantidad: f.unidad === 'ud' ? Math.ceil(f.cantidad) : Math.round(f.cantidad * 10) / 10,
+    }))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre));
+}
+
 // Cambia un plato por otro de la misma categoria, sin repetir ninguno de los
 // que ya salen esa semana en esa categoria. Elige el de kcal mas cercano a
 // targetKcal (o al plato actual si no se pasa objetivo). Devuelve un menu
 // nuevo; nunca muta el recibido. Si no hay alternativa, devuelve copia igual.
-export function sustituirPlato(menuSemanal, dia, comida, foodData, targetKcal) {
+export function sustituirPlato(menuSemanal, dia, comida, foodData, targetKcal, filtros = {}) {
   const copia = JSON.parse(JSON.stringify(menuSemanal || {}));
   const platos = foodData?.[comida];
   const actual = copia[dia]?.[comida]?.[0];
@@ -110,10 +170,13 @@ export function sustituirPlato(menuSemanal, dia, comida, foodData, targetKcal) {
   }
 
   const objetivo = Number(targetKcal) || Number(actual.macros?.kcal) || 0;
+  const candidatas = Object.entries(platos)
+    .map(([key, macros]) => ({ nombre: nombrePlato(key), macros }))
+    .filter((c) => !usados.has(c.nombre));
+  const queCumplen = candidatas.filter((c) => platoCumpleFiltros(c.macros, filtros));
+  const pool = queCumplen.length ? queCumplen : candidatas;
   let mejor = null;
-  for (const [key, macros] of Object.entries(platos)) {
-    const nombre = nombrePlato(key);
-    if (usados.has(nombre)) continue;
+  for (const { nombre, macros } of pool) {
     const distancia = Math.abs((Number(macros.kcal) || 0) - objetivo);
     if (!mejor || distancia < mejor.distancia) mejor = { nombre, macros, distancia };
   }
@@ -143,16 +206,20 @@ export async function loadFoodData(url = '/foodData.json') {
   }
 }
 
-function pickDish(categoria, foodData, usedInCategory, targetKcal) {
+function pickDish(categoria, foodData, usedInCategory, targetKcal, filtros = {}) {
   const platos = foodData[categoria];
   if (!platos || Object.keys(platos).length === 0) {
     return { nombre: 'Plato no disponible', macros: { protein: 0, fat: 0, carbs: 0, kcal: 0 } };
   }
-  let keys = Object.keys(platos).filter((k) => !usedInCategory.has(k));
-  if (keys.length === 0) {
-    usedInCategory.clear();
-    keys = Object.keys(platos);
-  }
+  const todas = Object.keys(platos);
+  const sinUsar = todas.filter((k) => !usedInCategory.has(k));
+  // Orden de relajacion: sin repetir cumpliendo filtros -> repetir cumplen
+  // los filtros (mejor repetir un plato vegetariano que meter carne) ->
+  // sin repetir cualquiera -> cualquiera. Nunca se salta la categoria.
+  const queCumplen = sinUsar.filter((k) => platoCumpleFiltros(platos[k], filtros));
+  let keys = queCumplen.length ? queCumplen : todas.filter((k) => platoCumpleFiltros(platos[k], filtros));
+  if (!keys.length) keys = sinUsar.length ? sinUsar : todas;
+  if (sinUsar.length === 0) usedInCategory.clear();
   // Muestra aleatoria de hasta 3 candidatas; gana la de kcal mas parecida al objetivo.
   const sample = keys.sort(() => Math.random() - 0.5).slice(0, 3);
   let best = sample[0];
@@ -165,21 +232,21 @@ function pickDish(categoria, foodData, usedInCategory, targetKcal) {
   return escalarAObjetivo({ nombre: nombrePlato(best), macros: platos[best] }, targetKcal);
 }
 
-export function generarMenuDiario(macrosObjetivo, foodData, usedByCategory = {}) {
+export function generarMenuDiario(macrosObjetivo, foodData, usedByCategory = {}, filtros = {}) {
   const menu = {};
   for (const categoria of MEAL_ORDER) {
     if (!usedByCategory[categoria]) usedByCategory[categoria] = new Set();
     const target = (macrosObjetivo?.calories || 0) * (MEAL_SHARE[categoria] || 0);
-    menu[categoria] = [pickDish(categoria, foodData, usedByCategory[categoria], target)];
+    menu[categoria] = [pickDish(categoria, foodData, usedByCategory[categoria], target, filtros)];
   }
   return menu;
 }
 
-export function generarMenuSemanal(macrosObjetivo, foodData) {
+export function generarMenuSemanal(macrosObjetivo, foodData, filtros = {}) {
   const usedByCategory = {};
   const semana = {};
   for (let dia = 1; dia <= 7; dia++) {
-    semana[`Día ${dia}`] = generarMenuDiario(macrosObjetivo, foodData, usedByCategory);
+    semana[`Día ${dia}`] = generarMenuDiario(macrosObjetivo, foodData, usedByCategory, filtros);
   }
   return semana;
 }

@@ -1,5 +1,5 @@
 import { escapeHtml } from './dom.js';
-import { MEAL_LABELS, MEAL_ORDER, generarListaPlatos, totalesDia } from '../domain/menu.js';
+import { MEAL_LABELS, MEAL_ORDER, generarListaCompra, generarListaPlatos, totalesDia } from '../domain/menu.js';
 
 // Renderizado de resultados. Todo valor que venga de API/datos se escapa;
 // nunca se guarda ni se inyecta HTML generado en versiones anteriores.
@@ -249,8 +249,23 @@ export function trainingHtml(planEntrenamiento) {
   return html + '</div></div>';
 }
 
-// Lista de platos de la semana por comida (no hay ingredientes en los datos).
-export function shoppingHtml(menuSemanal) {
+// Lista de la compra: ingredientes agregados si hay datos (Fase 5);
+// si no, platos unicos por comida (planes antiguos sin ingredientes).
+export function shoppingHtml(menuSemanal, foodData = null) {
+  const compra = generarListaCompra(menuSemanal, foodData);
+  if (compra.length) {
+    const fmtCantidad = (n) => String(n).replace('.', ',');
+    const rows = compra
+      .map(
+        (ing) =>
+          `<li><span class="shopping-name">${escapeHtml(ing.nombre)}${ing.veces > 1 ? ` <span class="shopping-times">×${ing.veces}</span>` : ''}</span>` +
+          `<span class="shopping-times">${fmtCantidad(ing.cantidad)} ${escapeHtml(ing.unidad)}</span></li>`,
+      )
+      .join('');
+    return `<div class="shopping-list"><p class="shopping-note">Ingredientes de tu semana, con cantidades segun la racion escalada de cada plato. ` +
+      `El ×N es en cuantos platos aparece.</p><ul class="shopping-items">${rows}</ul></div>`;
+  }
+
   const lista = generarListaPlatos(menuSemanal);
   let html = '<div class="shopping-list"><p class="shopping-note">Platos únicos de tu semana, agrupados por comida. ' +
     'Úsala como lista de partida: compra la proteína, la verdura y la despensa que cada plato necesita.</p>';
@@ -276,5 +291,5 @@ export function planHtml(menuSemanal, planEntrenamiento, options = {}) {
     </div>
     <div class="tab-pane" data-pane="menu">${menuHtml(menuSemanal, options.targetKcal, options)}</div>
     <div class="tab-pane d-none" data-pane="training">${trainingHtml(planEntrenamiento)}</div>
-    <div class="tab-pane d-none" data-pane="shopping">${shoppingHtml(menuSemanal)}</div>`;
+    <div class="tab-pane d-none" data-pane="shopping">${shoppingHtml(menuSemanal, options.foodData || null)}</div>`;
 }

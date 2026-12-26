@@ -223,6 +223,23 @@ describe('generatedHtml', () => {
 });
 
 describe('shoppingHtml', () => {
+  test('con foodData lista ingredientes agregados escalados, no platos', () => {
+    const food = {
+      cena: {
+        plato_a: {
+          kcal: 300, ingredientes: [{ nombre: 'Pollo', cantidad: 100, unidad: 'g' }],
+        },
+      },
+    };
+    const html = shoppingHtml(
+      { 'Día 1': { cena: [{ nombre: 'plato a', macros: { kcal: 600 }, porciones: 2 }] } },
+      food,
+    );
+    assert.match(html, /Ingredientes de tu semana/);
+    assert.match(html, /Pollo/);
+    assert.match(html, /200 g/);
+  });
+
   test('agrupa platos únicos por comida con su conteo semanal', () => {
     const html = shoppingHtml({
       'Día 1': { desayuno: [{ nombre: 'Tostadas', macros: { kcal: 300 } }] },

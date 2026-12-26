@@ -103,6 +103,7 @@ function renderPlan(plan, { scroll = false } = {}) {
       consumed: consumedHoy,
       checklist: true,
       hoy: hoyISO(),
+      foodData: foodDataCache,
     });
   }
   setHoyDatos({
@@ -128,6 +129,11 @@ function readFormData() {
     weight: Number($id('weight')?.value || 0),
     height: Number($id('height')?.value || 0),
     activityFactor: Number(radio('activity', '1.55')),
+    diets: {
+      vegetariano: Boolean($id('dietVegetariano')?.checked),
+      sinGluten: Boolean($id('dietSinGluten')?.checked),
+      maxMinutos: $id('dietRapido')?.checked ? 20 : null,
+    },
   };
 }
 
@@ -208,7 +214,7 @@ function initMacrosForm(foodData) {
       form: formData,
       fechaInicio: hoyISO(),
       macros: res,
-      menu: generarMenuSemanal(res, foodData),
+      menu: generarMenuSemanal(res, foodData, formData.diets),
       entrenamiento: generarPlanEntrenamiento(formData),
     };
     renderPlan(plan, { scroll: true });
@@ -304,7 +310,14 @@ function handleSwap(btn) {
   if (!lastPlan || !foodDataCache) return showToast('Calcula un plan primero.');
   const { dia, comida } = btn.dataset;
   const targetKcal = (lastPlan.macros.calories || 0) * (MEAL_SHARE[comida] || 0);
-  const menuNuevo = sustituirPlato(lastPlan.menu, dia, comida, foodDataCache, targetKcal);
+  const menuNuevo = sustituirPlato(
+    lastPlan.menu,
+    dia,
+    comida,
+    foodDataCache,
+    targetKcal,
+    lastPlan.form?.diets || {},
+  );
   if (menuNuevo[dia]?.[comida]?.[0]?.nombre === lastPlan.menu[dia]?.[comida]?.[0]?.nombre) {
     return showToast('No hay otro plato disponible para esa comida esta semana.');
   }
