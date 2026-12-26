@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import { macrosHtml, menuHtml, trainingHtml, planHtml, shoppingHtml } from '../public/js/ui/render.js';
 import { activitiesHtml } from '../public/js/ui/activities.js';
+import { draftHtml, exerciseCardHtml, routinesListHtml } from '../public/js/ui/routines.js';
+import { getExercise } from '../public/js/domain/exercises.js';
 
 const res = {
   calories: 2378,
@@ -124,6 +126,33 @@ describe('activitiesHtml', () => {
 
   test('lista vacia -> mensaje de estado', () => {
     assert.match(activitiesHtml([]), /Aun no hay actividades/);
+  });
+});
+
+describe('rutinas UI', () => {
+  test('exerciseCardHtml muestra grupo/entorno/sugerido y boton añadir escapado', () => {
+    const html = exerciseCardHtml(getExercise('flexiones'));
+    assert.match(html, /Flexiones/);
+    assert.match(html, /Casa/);
+    assert.match(html, /data-id="flexiones"/);
+    assert.doesNotMatch(html, /<script>/);
+  });
+
+  test('draftHtml pinta inputs de series/reps/kg con data-idx y controles', () => {
+    const html = draftHtml([{ exerciseId: 'flexiones', nombre: 'Flexiones', sets: 3, reps: '10-20', weightKg: null }]);
+    assert.match(html, /data-field="sets" value="3"/);
+    assert.match(html, /data-field="reps" value="10-20"/);
+    assert.match(html, /draft-remove/);
+    assert.match(draftHtml([]), /Aun no hay ejercicios/);
+  });
+
+  test('routinesListHtml muestra nombre, conteo y botones editar/borrar', () => {
+    const html = routinesListHtml([{ id: 7, name: 'Empuje <b>casa</b>', location: 'casa', exercise_count: 4 }]);
+    assert.match(html, /routine-load" data-id="7"/);
+    assert.match(html, /routine-delete" data-id="7"/);
+    assert.match(html, /4 ejercicios/);
+    assert.ok(!html.includes('<b>casa</b>'));
+    assert.match(routinesListHtml([]), /Todavia no tienes rutinas/);
   });
 });
 

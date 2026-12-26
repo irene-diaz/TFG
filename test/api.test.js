@@ -31,7 +31,7 @@ async function waitForDb(retries = 60) {
 before(async () => {
   await waitForDb();
   await runMigrations(queryFn);
-  await pool.query('TRUNCATE users, profiles, results RESTART IDENTITY CASCADE');
+  await pool.query('TRUNCATE users, profiles, results, activities, daily_logs, routines RESTART IDENTITY CASCADE');
 });
 
 after(async () => {
@@ -271,4 +271,67 @@ test('daily-logs: PUT upsert + GET por fecha, ownership y fecha invalida', async
     .get('/api/daily-logs/15-01-2026')
     .set('Authorization', `Bearer ${token}`)
     .expect(400);
+});
+
+test('rutinas: CRUD completo con ownership y validacion', async () => {
+  const tokenA = await loginToken(validUser.email, validUser.password);
+  const other = await request(app)
+    .post('/api/register')
+    .send({ email: 'cuarta@example.com', password: 'secreto123' })
+    .expect(201);
+  const tokenB = other.body.token;
+  const authA = { Authorization: `Bearer ${tokenA}` };
+
+  const payload = {
+    name: 'Empuje en casa',
+    location: 'casa',
+    exercises: [
+      { exerciseId: 'flexiones', nombre: 'Flexiones', sets: 3, reps: '10-20', weightKg: null },
+      { exerciseId: 'press-hombro-mancuernas', nombre: 'Press de hombro con mancuernas', sets: 3, reps: 12, weightKg: 10 },
+    ],
+  };
+
+  const created = await request(app).post('/api/routines').set(authA).send(payload).expect(201);
+  assert.equal(created.body.name, 'Empuje en casa');
+  assert.equal(created.body.exercises.length, 2);
+  assert.equal(created.body.exercises[1].reps, '12'); // reps numerico se normaliza a texto
+  const rid = created.body.id;
+
+  const list = await request(app).get('/api/routines').set(authA).expect(200);
+  assert.equal(list.body.routines.length, 1);
+  assert.equal(list.body.routines[0].exercise_count, 2);
+  assert.equal(list.body.routines[0].exercises, undefined);
+
+  // Otro usuario no ve, actualiza ni borra la rutina ajena
+  const listB = await request(app).get('/api/routines').set('Authorization', `Bearer ${tokenB}`).expect(200);
+  assert.equal(listB.body.routines.length, 0);
+  await request(app).get(`/api/routines/${rid}`).set('Authorization', `Bearer ${tokenB}`).expect(404);
+  await request(app).put(`/api/routines/${rid}`).set('Authorization', `Bearer ${tokenB}`).send(payload).expect(404);
+
+  const updated = await request(app)
+    .put(`/api/routines/${rid}`)
+    .set(authA)
+    .send({ ...payload, name: 'Empuje en casa v2' })
+    .expect(200);
+  assert.equal(updated.body.name, 'Empuje en casa v2');
+
+  // Validaciones
+  await request(app)
+    .post('/api/routines')
+    .set(authA)
+    .send({ name: 'Vacia', location: 'casa', exercises: [] })
+    .expect(400);
+  await request(app)
+    .post('/api/routines')
+    .set(authA)
+    .send({ name: 'Sets mal', location: 'casa', exercises: [{ exerciseId: 'flexiones', nombre: 'Flexiones', sets: 0, reps: '10' }] })
+    .expect(400);
+  await request(app)
+    .post('/api/routines')
+    .set(authA)
+    .send({ name: 'Lugar mal', location: 'marte', exercises: payload.exercises })
+    .expect(400);
+
+  await request(app).delete(`/api/routines/${rid}`).set(authA).expect(200);
+  await request(app).get('/api/routines').expect(401);
 });

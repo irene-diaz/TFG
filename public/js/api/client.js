@@ -65,6 +65,15 @@ export const dailyLogsApi = {
     apiRequest(`/daily-logs/${date}`, { method: 'PUT', body: { consumed }, auth: true }),
 };
 
+export const routinesApi = {
+  create: (payload) => apiRequest('/routines', { method: 'POST', body: payload, auth: true }),
+  list: () => apiRequest('/routines', { auth: true }),
+  get: (id) => apiRequest(`/routines/${id}`, { auth: true }),
+  update: (id, payload) =>
+    apiRequest(`/routines/${id}`, { method: 'PUT', body: payload, auth: true }),
+  remove: (id) => apiRequest(`/routines/${id}`, { method: 'DELETE', auth: true }),
+};
+
 export const resultsApi = {
   create: (payload) => apiRequest('/results', { method: 'POST', body: payload, auth: true }),
   list: (page = 1, perPage = 20) =>

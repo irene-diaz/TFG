@@ -7,6 +7,7 @@ import { initAuth, saveProfile } from './ui/auth.js';
 import { initMyPlans } from './ui/myPlans.js';
 import { initReveal } from './ui/reveal.js';
 import { initActivities, setHoyDatos, setActivityWeight } from './ui/activities.js';
+import { initRoutines } from './ui/routines.js';
 import { hoyISO, macrosHtml, planHtml } from './ui/render.js';
 import { $id, showToast } from './ui/dom.js';
 
@@ -377,6 +378,7 @@ async function init() {
   initSavePlan();
   initRestoreLastPlan();
   initActivities();
+  initRoutines();
   window.addEventListener('miplan-auth-change', (e) => {
     if (e.detail?.loggedIn) loadConsumedHoy();
     else {

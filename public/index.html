@@ -47,6 +47,7 @@
         <div class="collapse navbar-collapse" id="navMain">
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="#hoy">Hoy</a></li>
+            <li class="nav-item"><a class="nav-link" href="#entrenar">Entrenar</a></li>
             <li class="nav-item"><a class="nav-link" href="#calculadora">Calculadora</a></li>
             <li class="nav-item"><a class="nav-link" href="#semana">Mi semana</a></li>
             <li class="nav-item"><a class="nav-link" href="#como">Cómo se calcula</a></li>
@@ -296,6 +297,75 @@
             <h3 class="mt-4">Actividades del día</h3>
             <div id="todayActivities">
               <p class="small-muted mb-0">Inicia sesión para ver y guardar tus actividades.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTRENAR: BIBLIOTECA + RUTINAS -->
+    <section id="entrenar" class="section section--alt" aria-labelledby="entrenarTitle">
+      <div class="container">
+        <p class="eyebrow">Entrenar</p>
+        <h2 id="entrenarTitle" class="section-title">Biblioteca y tus rutinas</h2>
+        <p class="section-lead">72 ejercicios de gimnasio y de casa. Filtra, añade a tu rutina, ajusta series,
+          repeticiones y peso, y guárdala con tu cuenta. Registrar la sesión entrenamiento a entrenamiento
+          llegará en la siguiente fase.</p>
+
+        <div class="hoy-grid">
+          <div class="hoy-card">
+            <h3>Biblioteca de ejercicios</h3>
+            <label class="form-label" for="exSearch">Buscar</label>
+            <input id="exSearch" class="form-control mb-2" type="search" placeholder="Ej. press, sentadilla, bandas…">
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label" for="exGroup">Grupo</label>
+                <select id="exGroup" class="form-control"></select>
+              </div>
+              <div class="col-6">
+                <span class="form-label d-block">Entorno</span>
+                <div class="segmented segmented-compact" role="radiogroup" aria-label="Entorno">
+                  <label class="segmented-opt"><input type="radio" name="exEnv" value="todos" class="visually-hidden" checked><span>Todos</span></label>
+                  <label class="segmented-opt"><input type="radio" name="exEnv" value="gimnasio" class="visually-hidden"><span>Gimnasio</span></label>
+                  <label class="segmented-opt"><input type="radio" name="exEnv" value="casa" class="visually-hidden"><span>Casa</span></label>
+                </div>
+              </div>
+            </div>
+            <p class="small-muted" id="exCount"></p>
+            <div id="exList" class="ex-list"></div>
+          </div>
+
+          <div>
+            <div class="hoy-card" id="routineBuilder">
+              <h3>Creador de rutina</h3>
+              <div class="row g-2 mb-2">
+                <div class="col-md-7">
+                  <label class="form-label" for="routineName">Nombre de la rutina</label>
+                  <input id="routineName" class="form-control" type="text" placeholder="Ej. Empuje en casa" maxlength="80">
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label" for="routineLocation">Dónde entrenas</label>
+                  <select id="routineLocation" class="form-control">
+                    <option value="gimnasio">Gimnasio</option>
+                    <option value="casa">Casa</option>
+                    <option value="mixta">Mixta (gimnasio y casa)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="routineDraft"></div>
+              <p class="small-muted mt-2 mb-2" id="routineResumen" aria-live="polite"></p>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary-ink" id="routineSave">Guardar rutina</button>
+                <button type="button" class="btn btn-outline-ink" id="routineNew">Nueva rutina</button>
+              </div>
+              <p class="small-muted mt-2 mb-0">Necesitas cuenta para guardar rutinas. El borrador se guarda en este navegador.</p>
+            </div>
+
+            <div class="hoy-card mt-3">
+              <h3>Mis rutinas</h3>
+              <div id="myRoutines">
+                <p class="small-muted mb-0">Inicia sesión para ver tus rutinas.</p>
+              </div>
             </div>
           </div>
         </div>

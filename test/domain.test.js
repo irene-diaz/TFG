@@ -18,6 +18,13 @@ import {
   resumenDia,
   totalesConsumido,
 } from '../public/js/domain/activity.js';
+import {
+  EXERCISES,
+  crearEntradaRutina,
+  filterExercises,
+  getExercise,
+  resumenRutina,
+} from '../public/js/domain/exercises.js';
 import { generarPlanEntrenamiento } from '../public/js/domain/training.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -212,6 +219,46 @@ describe('actividades (catalogo, kcal y balance)', () => {
     });
     assert.deepEqual(t, { kcal: 560, protein: 44, fat: 16, carbs: 62 });
     assert.deepEqual(totalesConsumido(null), { kcal: 0, protein: 0, fat: 0, carbs: 0 });
+  });
+});
+
+describe('biblioteca de ejercicios', () => {
+  test('hay 70+ ejercicios, ids unicos y grupos validos', () => {
+    assert.ok(EXERCISES.length >= 70, `solo hay ${EXERCISES.length}`);
+    assert.equal(new Set(EXERCISES.map((e) => e.id)).size, EXERCISES.length);
+    const grupos = ['Pierna', 'Empuje', 'Tirón', 'Core', 'Cardio / Full body'];
+    assert.ok(EXERCISES.every((e) => grupos.includes(e.grupo)));
+    assert.ok(EXERCISES.every((e) => e.entorno.length >= 1 && e.series >= 1 && e.reps));
+  });
+
+  test('hay ejercicios de casa sin material y de gimnasio', () => {
+    const casa = filterExercises({ entorno: 'casa' });
+    assert.ok(casa.length >= 25);
+    assert.ok(casa.some((e) => e.id === 'flexiones'));
+    assert.ok(filterExercises({ entorno: 'gimnasio' }).some((e) => e.id === 'press-banca'));
+    assert.ok(!filterExercises({ entorno: 'casa' }).some((e) => e.id === 'prensa-piernas'));
+  });
+
+  test('filtrar por texto ignora tildes y por grupo', () => {
+    assert.deepEqual(filterExercises({ texto: 'banca' }).map((e) => e.id), ['press-banca']);
+    assert.equal(filterExercises({ texto: 'tiron' }).length, filterExercises({ grupo: 'Tirón' }).length);
+    assert.ok(filterExercises({ texto: 'press', grupo: 'Empuje' }).length >= 3);
+  });
+
+  test('crearEntradaRutina y resumenRutina', () => {
+    const entrada = crearEntradaRutina(getExercise('press-banca'));
+    assert.deepEqual(entrada, {
+      exerciseId: 'press-banca',
+      nombre: 'Press de banca con barra',
+      sets: 4,
+      reps: '8-10',
+      weightKg: null,
+    });
+    assert.equal(crearEntradaRutina(null), null);
+    assert.deepEqual(
+      resumenRutina([entrada, { sets: 3 }, { sets: 'x' }]),
+      { ejercicios: 3, seriesTotales: 7 },
+    );
   });
 });
 
